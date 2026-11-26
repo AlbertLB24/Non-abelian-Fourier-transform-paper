@@ -25,7 +25,7 @@ The action of $W_{\aff}$ on $V^{\mathbf{1}}_{q=1}$ can be explained via Springer
 
 \subsection{Reduction to representations over reflection groups}
 
-Given the unipotent representation $V=\pi(x,\phi)$ of $G$, by Corollary \ref{cor:unipotentblock_disjoint} there is a unique proper subset $I$ of $S_{\aff}$ with corresponding standard parahoric $K:=K_I$, such that $V^{U_K}$ contains a cuspidal unipotent representation $\sigma$ of $\overline{K}$. In particular, the vector space 
+Given the unipotent representation $V=\pi(x,\phi)$ of $G$, by Proposition \ref{prop:unip_restriction} there is a unique proper subset $I$ of $S_{\aff}$ with corresponding standard parahoric $K:=K_I$, such that $V^{U_K}$ contains a cuspidal unipotent representation $\sigma$ of $\overline{K}$. In particular, the vector space 
 \begin{equation}\label{eqn:Vsigma}
     V^\sigma:=\Hom_K(\sigma,V^{U_K})=\Hom_K(\sigma,V)=\Hom_G(\cInd_K^G\sigma,V)    
 \end{equation}
@@ -36,7 +36,7 @@ $$\chi^{\sigma'}:=\Hom_{K_{I'}}(\sigma',\chi)=\Hom_{K_J}(\Ind_{K_{I'}}^{K_J}\sig
 is naturally a $\cH(K_J,K_{I'},\sigma')$-module, where $\cH(K_J,K_{I'},\sigma')\cong\End_{K_J}(\Ind_{K_{I'}}^{K_J}\sigma')$ is the subalgebra of functions of $\cH(G,K_{I'},\sigma')$ supported on $K_J$.
 
 \begin{lemma}[First reduction]\label{lem:multiplicity} (\cite{Reeder2000}*{\S 4.2})
-    The multiplicity of the simple $K_J$-module $\chi$ in $V^{U_J}$ is given by 
+    Suppose that $G$ is simply connected. For any $J\subsetneq S_\aff$, the multiplicity of the simple $K_J$-module $\chi$ in $V^{U_J}$ is given by 
     $$\langle\chi,V^{U_J}\rangle_{K_J}=\langle\chi^{\sigma'},V^{\sigma'}\rangle_{\cH(K_J,K_{I'},\sigma')}.$$
     Moreover, $\langle\chi,V^{U_J}\rangle=0$ unless $I=I'$. In particular, if $J$ does not contain $I$, then $V^{U_J}=0$.
 \end{lemma}
@@ -51,7 +51,7 @@ is naturally a $\cH(K_J,K_{I'},\sigma')$-module, where $\cH(K_J,K_{I'},\sigma')\
     \begin{equation*}
         \langle\chi^{\sigma'},V^{\sigma'}\rangle_{\cH(K_J,K_{I'},\sigma')}=\sum_\eta\langle\chi^{\sigma'},\eta^{\sigma'}\rangle_{\cH(K_J,K_{I'},\sigma')}\langle\eta,V^{U_J}\rangle_{K_J}=\langle\chi,V^{U_J}\rangle_{K_J}.
     \end{equation*}
-    To prove the second statement, we note that $V^{\sigma'}\neq0$ if and only if $(K,\sigma)=(K_{I'},\sigma')$ by Corollary \ref{cor:unipotentblock_disjoint}. In other words, $I=I'$ and the last assertion follows immediately from the fact that $J$ contains $I'$.
+    To prove the second statement, we note that $V^{\sigma'}\neq0$ if and only if $(K,\sigma)=(K_{I'},\sigma')$ by Proposition \ref{prop:unip_restriction} and Corollary \ref{cor:unipotentblock_disjoint}. In other words, $I=I'$ and the last assertion follows immediately from the fact that $J$ contains $I'$.
 \end{proof}
 
 \begin{example}
@@ -64,13 +64,13 @@ is naturally a $\cH(K_J,K_{I'},\sigma')$-module, where $\cH(K_J,K_{I'},\sigma')\
     \end{itemize}
 \end{example}
 
-For the second reduction step we consider $R=\CC(v,v^{-1})$, where $v$ is an indeterminate and define $\cH(G,K,\sigma)_v$ to be the \textit{generic Hecke algebra} defined over $R$ with the same generators and relations as $\cH(G,K,\sigma)$, but with $q$ replaced by $v^2$ in the quadratic relations. By specializing this generic Hecke algebra we recover
+For the second reduction step we consider the ring $A$ of rational functions $f\in\CC(v,v^{-1})$ which are holomorphic on the set of positive real numbers, where $v$ is an indeterminate, and define $\cH(G,K,\sigma)_v$ to be the \textit{generic Hecke algebra} defined over $A$ with the same generators and relations as $\cH(G,K,\sigma)$, but with $q$ replaced by $v^2$ in the quadratic relations. By specializing this generic Hecke algebra we recover
 $$\cH(G,K,\sigma)_{\sqrt{q}}=\cH(G,K,\sigma),\quad\quad \cH(G,K,\sigma)_1=\CC[\tilde{W}(K,\sigma)],$$
 where $\tilde{W}(K,\sigma)$ is an explicit affine reflection group associated to the pair $(K,\sigma)$ (see \cite{Lusztig1995} for an explicit list, and \cite{Carter1985}*{\S10} for a detailed construction). When $K=\mathcal{I}$ is the Iwahori subgroup and $\sigma=\mathbf{1}$ is the trivial representation, $\mathcal{H}(G,\mathcal{I},\mathbf{1})_1=\CC[\widetilde{W}]$, where $\widetilde{W}$ is the affine Weyl group. Instead, if $K$ is a maximal parahoric subgroup of $G$, then $\cH(G,K,\sigma)\cong\CC$ so $\tilde{W}(K,\sigma)$ is trivial.
 
 \textbf{Fact:} For any simple $\cH(G,K,\sigma)$-module $E$ \textit{considered in this document}, there is a $\cH(G,K,\sigma)_v$-module $E_v$ such that 
 \[
-    E\simeq E_v\otimes_R\CC, \text{ where }f\in R\text{ acts on $\CC$ by }f(\sqrt{q}).
+    E\simeq E_v\otimes_A\CC, \text{ where }f\in A \text{ acts on $\CC$ by }f(\sqrt{q}).
 \]
 It then follows that we have a $q=1$ operation that takes modules over Hecke algebras to modules over the corresponding reflection groups, obtained by setting $v=1$ in all matrix coefficients of the generic module.
 
@@ -82,7 +82,7 @@ It then follows that we have a $q=1$ operation that takes modules over Hecke alg
         \cH(K_J,K,\sigma)\textrm{-mod} \arrow[r, "q=1"] & \tilde{W}(K,\sigma)_J\textrm{-mod}
         \end{tikzcd}
     \]
-    is commutative, and the bottom arrow is an isometry with respect to the usual inner product of character. That is, for any irreducible $K_J$-module $\chi$, we have that 
+    is commutative, and the bottom arrow is an isometry with respect to the usual inner product of characters. That is, for any irreducible $K_J$-module $\chi$, we have that (cf. \cite{Carter1985}*{Proposition 11.10.4})
     \begin{equation}
         \langle\chi^\sigma,V^\sigma\rangle_{\cH(K_J,K,\sigma)}=\langle\chi^\sigma_{q=1},V^\sigma_{q=1}\rangle_{\tilde{W}(K,\sigma)_J}.
     \end{equation}
@@ -92,7 +92,7 @@ Combining both reduction steps, we obtain the identity
 \begin{equation}\label{eqn:reduction_steps}
     \langle\chi,V^{U_J}\rangle_{K_J}=\langle\chi^\sigma,V^\sigma\rangle_{\mathcal{H}(K_J,K,\sigma)}=\langle\chi^\sigma_{q=1},V^\sigma_{q=1}\rangle_{\tilde{W}(K,\sigma)_J}
 \end{equation}
-Thus, to compute the parahoric restriction $V^{U_J}$, it suffices to study the $\tilde{W}(K,\sigma)_J$-module $V_{q=1}^\sigma$. By calculating its decomposition into $\tilde{W}(K,\sigma)$-irreducible representation, one can directly obtain the decomposition of $V^{U_J}$ into irreducible $\overline{K}_J$-representations. 
+Thus, to compute the parahoric restriction $V^{U_J}$, it suffices to study the $\tilde{W}(K,\sigma)_J$-module $V_{q=1}^\sigma$. For Iwahori-spherical representations, the specialized Hecke module can be studied through the geometry of Springer fibres and the resulting affine Weyl-group representations. For representations belonging to non-Iwahori unipotent Bernstein blocks, the corresponding affine Hecke modules can instead be analyzed through weight diagrams. In both cases, the problem reduces to branching rules for finite reflection groups.
 
 At this point, we restrict our attention to the parahoric restriction of Iwahori-spherical representations, where $\tilde{W}(\cI,\mathbf{1})\cong W_{\aff}$ and $\tilde{W}(\cI,\mathbf{1})_J=\widetilde{W}_J$ is the subgroup of $\widetilde{W}$ generated by the simple reflections of the roots in $J$. 
 
@@ -100,61 +100,272 @@ At this point, we restrict our attention to the parahoric restriction of Iwahori
 
 Given an Iwahori-spherical representation $V=\pi(x,\phi)$ of $G$ and a proper subset $J\subsetneq S_{\aff}$, in the previous subsection we proved that  
 \begin{equation}\label{eqn:multiplicity_Iwahori}
-    \langle\chi,V^{U_J}\rangle_{\overline{K}_J}=\langle\chi^\mathbf{1}_{q=1},V^\mathbf{1}_{q=1}\rangle_{\widetilde{W}_J}.
+    \langle\chi,V^{U_J}\rangle_{\overline{K}_J}=\langle\chi^\mathcal{I}_{q=1},V^\mathcal{I}_{q=1}\rangle_{\widetilde{W}_J}.
 \end{equation}
 for any principal series representation $\chi$ of the reductive quotient $\overline{K}_J$. We use Springer theory to extract the structure of the $\widetilde{W}_J$-module $V^\mathbf{1}_{q=1}$ in terms of the data $(x,\phi)$. Let $x=us$ be the Jordan decomposition of $x$, with $u\in G^\vee$ unipotent and $s\in G^\vee$ semisimple. By conjugating if necessary, we assume that $s\in T^\vee$ for a fixed split maximal torus of $G^\vee$. Let $\mathcal{B}$ and $\mathcal{B}_s$ be the flag varieties of the complex reductive groups $G^\vee$ and $M^\vee:=Z_{G^\vee}(s)^0$, respectively, and consider the Springer fibres $\mathcal{B}^x$ and $\mathcal{B}_s^u$ parametrizing the set of Borel subgroups of $G^\vee$ containing $x$ and the set of Borel subgroups of $M^\vee$ containing $u$. Let $W_M$ be the Weyl group of $M^\vee$, isomorphic to the subgroup of $W$ generated by all reflections of roots trivial on $s$.
 
-While the varieties $\mathcal{B}_x$ and $\mathcal{B}_s^u$ do not admit a natural action of $W$ and $W_M$, respectively, their singular cohomology spaces $H^*(\mathcal{B}_x)$ and $H^*(\mathcal{B}_s^u)$ do. The $W_M$ structure of $H^*(\mathcal{B}_s^u)$ can be easily read from the Springer correspondence for the reductive group $M^\vee$ via the Green tables, which are well understood. Moreover, the module structures are tightly related by the formula (\cite{Kato1983}*{Proposition 2.5}),
+While the varieties $\mathcal{B}^x$ and $\mathcal{B}_s^u$ do not admit a natural action of $W$ and $W_M$, respectively, their singular cohomology spaces $H^*(\mathcal{B}^x)$ and $H^*(\mathcal{B}_s^u)$ do. The $W_M$ structure of $H^*(\mathcal{B}_s^u)$ can be easily read from the Springer correspondence for the reductive group $M^\vee$ via the Green tables, which are well understood. Moreover, the module structures are tightly related by the formula (\cite{Kato1983}*{Proposition 2.5}),
 $$H^*(\mathcal{B}^x)\cong\Ind_{W_M}^W H^*(\mathcal{B}_s^u).$$
-This action can be naturally extended to an action of the affine Weyl group $W_{\aff}=W\ltimes X(T^\vee)$, where $X=X(T^\vee)$ is the character lattice of $T^\vee$. The semisimple element $s\in T^\vee$ is naturally a character of $X$ given by evaluation. Thus, the cohomology spaces $H^*(\mathcal{B}^x)$ carry a natural $W_{\aff}$-action given by 
+This action can be naturally extended to an action of the affine Weyl group $W_{\aff}=W\ltimes X(T^\vee)$, where $X=X(T^\vee)$ is the character lattice of $T^\vee$. The semisimple element $s\in T^\vee$ is naturally a character of $X$ given by evaluation and trivial on Weyl group elements. Thus, the cohomology spaces $H^*(\mathcal{B}^x)$ carry a natural $W_{\aff}$-action given by 
 $$H^*(\mathcal{B}^x)=\Ind_{W_{M,\aff}}^{W_{\aff}} H^*(\mathcal{B}_s^u)\otimes s,$$
 where $W_{M,\aff}=W_M\ltimes X$ (see \cite{Kato1983}*{Proposition 3.2}).
 
-Finally, the component group $A_x$ acts naturally on the varieties $\mathcal{B}^x$ and $\mathcal{B}^u_s$ by conjugation, inducing a natural action on the cohomology spaces $H^*(\mathcal{B}^x)$ and $H^*(\mathcal{B}_s^u)$. While the $A_x$-action on $H^*(\mathcal{B}^x)$ commutes with the $W_{\aff}$-action, thus giving an $A_x\times W_{\aff}$-module structure, the $A_x$-action on $H^*(\mathcal{B}_s^u)$ does not necessarily commute with the $W_{M,\aff}$-action. The precise structure of this action is subtle, and we closely follow the discussion in \cite{Kato1983}*{\S 6} to explain this.
+Finally, the centralizer $Z_{G^\vee}(x)$ acts naturally on $\mathcal{B}^x$ and $\mathcal{B}^u_s$ by conjugation. Since its identity component acts trivially on cohomology, these actions induce natural $A_x$-actions on $H^*(\mathcal{B}^x)$ and $H^*(\mathcal{B}_s^u)$. While the $A_x$-action on $H^*(\mathcal{B}^x)$ commutes with the $W_{\aff}$-action, thus giving an $A_x\times W_{\aff}$-module structure, the $A_x$-action on $H^*(\mathcal{B}_s^u)$ does not necessarily commute with the $W_{M,\aff}$-action. The precise structure of this action is subtle, and we closely follow the discussion in \cite{Kato1983}*{\S 6} to explain this.
 
-Given $x=su$ as above, let $W_s$ be the stabilizer of $s$ in $W$. Then $W_M$ is a normal subgroup of $W_s$, and it fits in the splitting short exact sequence
+Given $x=su$ as above, we fist consider the component group $R_s$ of the centralizer $Z_{G^\vee}(s)$ fitting in the short exact sequence 
+\begin{equation}\label{eqn:R_s}
+    1\longrightarrow M^\vee\longrightarrow Z_{G^\vee}(s)\xrightarrow{\ j\ } R_s\longrightarrow1.
+\end{equation}
+Moreover, let $W_s$ be the stabilizer of $s$ in $W$. Then $W_M$ is a normal subgroup of $W_s$, and by the structure of centralizers of semisimple elements in complex reductive reductive we see that $R_s$ naturally fits in the split short exact sequence 
 $$1\longrightarrow W_M\longrightarrow W_s \longrightarrow R_s\longrightarrow 1,$$
-where $R_s=Z_{G^\vee}(s)/M^\vee$ is the component group of the centralizer of $s$ in $G^\vee$ and the splitting is given by the identification $R_s\cong \{w\in W_s\ | \ w(\Phi_M^+)=\Phi_M^+\}$, where $\Phi_M^+$ are the positive roots of $M^\vee$. In particular, $W_s=W_M\rtimes R_s$ and, by choosing Kac coordinates for $s$, the group $R_s$ can be seen as a subgroup of the fundamental group $\Omega$. To introduce the role of the unipotent element $u\in G^\vee$, Kato defines the canonical subgroup 
+where the splitting is given by the identification $R_s\cong \{w\in W_s\ | \ w(\Phi_M^+)=\Phi_M^+\}$, where $\Phi_M^+$ are the positive roots of $M^\vee$. In particular, $W_s=W_M\rtimes R_s$ and, by choosing Kac coordinates for $s$, the group $R_s$ can be seen as a subgroup of the fundamental group $\Omega$. To introduce the role of the unipotent element $u\in G^\vee$, Kato defines the canonical subgroup 
 $$R_s(u)=\{r\in R_s\ |\ r\cdot\mathcal{O}_u^{M^\vee}=\mathcal{O}_u^{M^\vee}\}\cong\{w\in R_s\ |\ u^{n(w)}\text{ and $u$ are conjugate in $M^\vee$}\}.$$
-Since $Z_{G^\vee}(x)=Z_{G^\vee}(s)\cap Z_{G^\vee}(u)$, we have that $Z_{M^\vee}(u)\triangleleft Z_{G^\vee}(x)$ and $Z_{G^\vee}(x)/Z_{M^\vee}(u)\cong R_s(u)$. In particular, we may regard $A^s_u:=Z_{M^\vee}(u)/Z_{M^\vee}(u)^0$ as a normal subgroup of $A_x$, and we have the isomorphism $A_x/A^s_u\cong R_s(u)$. 
-
-Denote by $j:Z_{G^\vee}(s)\rightarrow R_s$ the canonical surjection and note that each $y\in Z_{G^\vee}(x)\leq Z_{G^\vee}(s)$ defines a map $H^i(\mathcal{B}_s^u)\rightarrow H^i(\mathcal{B}_s^u)$, which we also denote by $y$. Moreover, for each $w\in W_{M,\aff}$, it follows from the definitions of the $W_{M,\aff}$ that \cite{Kato1983}*{(6.1)}
+Since $Z_{G^\vee}(x)=Z_{G^\vee}(s)\cap Z_{G^\vee}(u)$, \eqref{eqn:R_s} induces a short exact sequence
+$$1\longrightarrow Z_{M^\vee}(u)\longrightarrow Z_{G^\vee}(x)\xrightarrow{\ j\ } R_s(u)\longrightarrow 1,$$
+the latter map being surjective because the elements of $R_s(u)$ preserve the $M^\vee$-conjugacy class of $u$.
+Moreover, since $Z_{M^\vee}(u)^\circ=Z_{G^\vee}(x)^\circ$, we can pass to component groups to obtain the short exact sequence
+$$1\longrightarrow A_u^s\longrightarrow A_x\xrightarrow{\ j_0\ } R_s(u)\longrightarrow1,$$
+where $j_0:A_x\rightarrow R_s(u)$ is the induced surjection. We note that each $y\in Z_{G^\vee}(x)\leq Z_{G^\vee}(s)$ defines a map $H^i(\mathcal{B}_s^u)\rightarrow H^i(\mathcal{B}_s^u)$, which we also denote by $y$. Moreover, for each $w\in W_{M,\aff}$, it follows from the definitions of the $W_{M,\aff}$-action \cite{Kato1983}*{(6.1)} that 
 $$y\cdot w=\prescript{j(y)}{}{w}\cdot y:H^i(\mathcal{B}_s^u)\longrightarrow H^i(\mathcal{B}_s^u).$$
-With this in mind, we consider the induced surjection $j_0:A_x\rightarrow R_s(u)$ and, since $R_s(u)$ acts on $W_{M,\aff}$ by conjugation, we can construct the semidirect product $A_x\ltimes W_{M,\aff}$. This group embeds in $A_x\times W_{\aff}$ via the map $(a,w)\mapsto(a,j_0(a)w)$ (the image in fact lands inside $A_x\times W_{s,\aff}$), and Kato shows that the $A_x$-action on $H^*(\mathcal{B}_s^u)$ extends to an $A_x\ltimes W_{M,\aff}$-action. In particular, we have the following result.
+With this in mind, since $R_s(u)$ acts on $W_{M,\aff}$ by conjugation, we can construct the semidirect product $A_x\ltimes W_{M,\aff}$ by precomposing the $R_s(u)$ action with the map $j_0:A_x\rightarrow R_s(u)$. This group embeds in $A_x\times W_{\aff}$ via the map $(a,w)\mapsto(a,j_0(a)w)$ (the image in fact lands inside $A_x\times W_{s,\aff}$), and Kato shows that the $A_x$-action on $H^*(\mathcal{B}_s^u)$ extends to an $A_x\ltimes W_{M,\aff}$-action. In particular, we have the following result.
 
 \begin{proposition}[\cite{Kato1983}*{Proposition 6.2}]
     As $A_x\times W_{\aff}$-modules, we have
     $$H^*(\mathcal{B}^x)\cong\Ind_{A_x\ltimes W_{M,\aff}}^{A_x\times W_{\aff}} H^*(\mathcal{B}_s^u).$$
 \end{proposition}
-Let us now go back to representations of $p$-adic groups. Let $V_{(x,\phi)}$ be an Iwahori-spherical unipotent representation of $G$. Then $V_{(x,\phi)}^\mathcal{I}$ is a simple $\mathcal{H}(G,\mathcal{I},\mathbf{1})$-module, while $V_{(x,\phi),q=1}^\mathbf{1}$ is a simple $W_{\aff}$-module. We then have the following central result, due to Lusztig. We remark that up to this point we have not used the fact that $G$ is of simply connected type, so this result holds more generally by swapping $W_{\aff}$ with an adequate subgroup of the extended affine Weyl group $\widetilde{W}$.
+Let us now go back to representations of $p$-adic groups. Let $V_{(x,\phi)}$ be an Iwahori-spherical unipotent representation of $G$. Then $V_{(x,\phi)}^\mathcal{I}$ is a simple $\mathcal{H}(G,\mathcal{I},\mathbf{1})$-module, while $V_{(x,\phi),q=1}^\mathbf{1}$ is a simple $W_{\aff}$-module. We then have the following central result, due to Lusztig for adjoint groups \cite{Lusztig1995b} and extended by Aubert--Baum--Plymen--Solleveld \cite{AubertBaumPlymenSolleveld2015} for arbitrary isogenies.
 
-\begin{theorem}\label{thm:Kato_module}\cite{Lusztig1995b}
-    Let $V_{x,\phi}$ be an Iwahori-spherical irreducible representation of $G$. After letting $q\rightarrow 1$ and then taking semisimplification, the simple $\mathcal{H}(G,I,\mathbf{1})$-module $V^\mathbf{1}_{x,\phi}$ becomes the $W_{\aff}$-module $\varepsilon\otimes H^*(\mathcal{B}^x)^\phi$, where $\varepsilon$ is the sign representation of $W_{\aff}$.
+\begin{theorem}\label{thm:Kato_module}
+    Let $V_{x,\phi}$ be a tempered Iwahori-spherical irreducible representation of $G$, which we assume is of simply connected type. After letting $q\rightarrow 1$ and then taking semisimplification, the simple $\mathcal{H}(G,I,\mathbf{1})$-module $V^\mathcal{I}_{(x,\phi)}$ becomes 
+    $$V^\mathcal{I}_{(x,\phi),q=1}\cong\varepsilon\otimes H^*(\mathcal{B}^x)^\phi\quad\text{ as $W_{\aff}$-modules,}$$
+    where $H^*(\mathcal{B}^x)^\phi=\Hom_{A_x}(\phi,H^*(\mathcal{B}^x))$ and $\varepsilon$ is the sign representation of $W_{\aff}$.
 \end{theorem}
 
+\textcolor{red}{This is a proof of the first step: associate fixed points with the K-theory of some variety.}
+\begin{theorem}\label{thm:tempered_K_theory}
+    Let $G$ be a simple, split $p$-adic group, and let
+    $V=\pi(x,\phi)$ be an irreducible tempered
+    Iwahori-spherical representation of $G$.
+    Write $x=su$ for the Jordan decomposition of $x$,
+    and let
+    \[
+        \gamma:\mathrm{SL}_2(\CC)\longrightarrow G^\vee_s
+    \]
+    be a Jacobson--Morozov homomorphism such that
+    \[
+        \gamma\begin{pmatrix}1&1\\0&1\end{pmatrix}=u.
+    \]
+    Set
+    \[
+        \tau=s\,\gamma
+        \begin{pmatrix}
+            q^{1/2}&0\\
+            0&q^{-1/2}
+        \end{pmatrix},
+    \]
+    where $q$ is the cardinality of the residue field
+    of $G$. Then, as $\cH(G,\cI,\mathbf{1})$-modules,
+    \[
+        V^{\cI}\cong
+        \Hom_{A_x}\bigl(
+            \phi,K(\mathcal B^{\tau,u})
+        \bigr).
+    \]
+    Here $K(\mathcal B^{\tau,u})$ denotes the
+    specialized equivariant $K$-theory module
+    associated with $(\tau,u)$, and the component
+    group action is understood through the usual
+    identification of enhancements for $(s,u)$
+    and $(\tau,u)$.
+\end{theorem}
+
+\begin{proof}
+    Let $H=G^\vee$, and write $\cH_q(H)$ for the
+    affine Hecke algebra associated with its based
+    root datum, specialized at the parameter $q$.
+    By the Iwahori--Matsumoto correspondence,
+    $\cH(G,\cI,\mathbf{1})\cong\cH_q(H)$.
+
+    The parameter $(x,\phi)$ determines a
+    Kazhdan--Lusztig triple $(\tau,u,\rho)$, where
+    $\rho$ corresponds to $\phi$ under the
+    identification of component groups. Denote by
+    \[
+        M_H(\tau,u,\rho)
+        =\Hom_{A_{\tau,u}}\left(
+            \rho,K(\mathcal B^{\tau,u})
+        \right)
+    \]
+    the associated geometric standard module,
+    where
+    \[
+        A_{\tau,u}=\pi_0(Z_H(\tau,u)).
+    \]
+    Let $L_H(\tau,u,\rho)$ be its unique irreducible
+    quotient. By the Kazhdan--Lusztig classification,
+    extended to arbitrary isogeny types in
+    \cite{Reeder2002}*{Theorem 3.5.4} and
+    \cite{AubertBaumPlymenSolleveld2015}*{Theorem 9.1}, we have
+    \[
+        V^{\cI}\cong L_H(\tau,u,\rho).
+    \]
+    It therefore suffices to show that the
+    geometric standard module $M_H(\tau,u,\rho)$
+    is irreducible.
+
+    If $G$ is of adjoint type, then $H$ is simply
+    connected. In this case, the result follows
+    directly from the tempered irreducibility
+    theorem of Kazhdan--Lusztig
+    \cite{KazhdanLusztig1987}*{\S 8}.
+    Indeed, since $V$ is tempered, the semisimple
+    element $s$ is compact, and the corresponding
+    geometric standard module is irreducible.
+
+    We now consider the general case. Let
+    \[
+        1\longrightarrow C\longrightarrow
+        \widetilde H\xrightarrow{p}H
+        \longrightarrow1
+    \]
+    be the simply connected covering of $H$.
+    By \cite{Reeder2002}*{\S 1.5}, or equivalently
+    \cite{AubertBaumPlymenSolleveld2015}*{(54)--(55)}, the associated
+    affine Hecke algebras satisfy
+    \[
+        \cH_q(H)\cong\cH_q(\widetilde H)^C.
+    \]
+
+    Choose lifts $\widetilde\tau,\widetilde u$
+    of $\tau,u$ to $\widetilde H$, with
+    $\widetilde u$ unipotent. Let
+    \[
+        \widetilde A
+        =\pi_0\bigl(
+            Z_{\widetilde H}(\widetilde\tau,
+            \widetilde u)
+        \bigr),
+    \]
+    and choose an irreducible constituent
+    $\widetilde\rho$ of the restriction of $\rho$
+    to the corresponding component subgroup.
+
+    Consider the geometric standard module
+    \[
+        \widetilde M=
+        M_{\widetilde H}
+        (\widetilde\tau,\widetilde u,
+        \widetilde\rho),
+    \]
+    and denote its unique irreducible quotient
+    by $\widetilde L$.
+
+    Since $V$ is tempered, $s$ belongs to a
+    compact subgroup of $H$. The inverse image
+    of a compact subgroup under a finite central
+    isogeny is compact. Consequently, the lifted
+    parameter is also tempered. As $\widetilde H$
+    is simply connected, the Kazhdan--Lusztig
+    tempered irreducibility theorem applies,
+    giving
+    \begin{equation}\label{eqn:KL_tempered_upstairs}
+        \widetilde M\cong\widetilde L.
+    \end{equation}
+
+    It remains to identify the corresponding
+    standard module and irreducible quotient
+    for $H$. This is precisely the content of
+    Reeder's Clifford-theoretic construction,
+    as reformulated in
+    \cite{AubertBaumPlymenSolleveld2015}*{\S 9, (61)--(65)}.
+
+    More explicitly, let $R_{\widetilde\rho}$
+    denote the stabilizer of the isomorphism
+    class of $\widetilde\rho$ in the finite
+    quotient of component groups associated
+    with the central isogeny. Clifford theory
+    identifies $\rho$ with the data of
+    $\widetilde\rho$ together with an irreducible
+    representation $\psi$ of
+    $R_{\widetilde\rho}$.
+
+    By \cite{AubertBaumPlymenSolleveld2015}*{(64)}, the geometric
+    standard module for $H$ is given by
+    \begin{equation}\label{eqn:standard_Clifford}
+        M_H(\tau,u,\rho)
+        \cong
+        \Hom_{R_{\widetilde\rho}}
+        (\psi,\widetilde M).
+    \end{equation}
+    On the other hand, Reeder's description of
+    the irreducible constituents under restriction
+    of scalars, given in
+    \cite{Reeder2002}*{Lemma 3.5.2}, yields
+    \begin{equation}\label{eqn:simple_Clifford}
+        L_H(\tau,u,\rho)
+        \cong
+        \Hom_{R_{\widetilde\rho}}
+        (\psi,\widetilde L),
+    \end{equation}
+    as stated explicitly in
+    \cite{AubertBaumPlymenSolleveld2015}*{(65)}.
+
+    Combining
+    \eqref{eqn:KL_tempered_upstairs},
+    \eqref{eqn:standard_Clifford}, and
+    \eqref{eqn:simple_Clifford}, we obtain
+    \[
+        \begin{aligned}
+        M_H(\tau,u,\rho)
+        &\cong
+        \Hom_{R_{\widetilde\rho}}
+        (\psi,\widetilde M)\\
+        &\cong
+        \Hom_{R_{\widetilde\rho}}
+        (\psi,\widetilde L)\\
+        &\cong L_H(\tau,u,\rho).
+        \end{aligned}
+    \]
+    Hence the geometric standard module is
+    irreducible. In particular,
+    \[
+        V^{\cI}
+        \cong L_H(\tau,u,\rho)
+        \cong M_H(\tau,u,\rho)
+        \cong
+        \Hom_{A_x}\left(
+            \phi,K(\mathcal B^{\tau,u})
+        \right),
+    \]
+    as required.
+\end{proof}
+
+
+
+
 \begin{remark}\label{rem:Weylgroups}
-    An important remark is due at this point. The above theorem relates the structure of $V^\mathbf{1}_{(x,\phi),q=1}$ with the structure of $H^*(\mathcal{B}^x)^\phi$ as $W_{\aff}$-modules. However, the former object is naturally $p$-adic, while the latter is complex analytic. The Weyl groups of $G$ and $G^\vee$ are canonically isomorphic, but not equal if the group is not simply laced, since the isomorphism swaps short with long roots. It is a standard abuse of notation to denote both Weyl groups with the same symbol, but one needs to be careful during explicit calculations inside which Weyl group one is working. We are ultimately interested in the $p$-adic side, but most computations involving cohomology groups and the Springer correspondence take place in the complex side. In particular, the reflection $s_0$ inside $W$ will be a \textbf{short} reflection, corresponding to the highest short root. At the very end, we then trace the representations back to the $p$-adic side by swapping long and short roots. 
+    An important remark is due at this point. The above theorem relates the structure of $V^\mathcal{I}_{(x,\phi),q=1}$ with the structure of $H^*(\mathcal{B}^x)^\phi$ as $W_{\aff}$-modules. However, the former object is naturally $p$-adic, while the latter is complex analytic. The Weyl groups of $G$ and $G^\vee$ are canonically isomorphic, but not equal if the group is not simply laced, since the isomorphism swaps short with long roots. It is a standard abuse of notation to denote both Weyl groups with the same symbol, but one needs to be careful during explicit calculations inside which Weyl group one is working. We are ultimately interested in the $p$-adic side, but most computations involving cohomology groups and the Springer correspondence take place in the complex side. In particular, the reflection $s_0$ inside $W$ will be a \textbf{short} reflection, corresponding to the highest short root. At the very end, we then trace the representations back to the $p$-adic side by swapping long and short roots. 
 \end{remark}
 
-Let us discuss some consequences of Theorem \ref{thm:Kato_module}. When $R(u)=\{1\}$, the semidirect product $A_x\ltimes W_{M,\aff}$ is simply the direct product $A_x\times W_{M,\aff}$, and we have that 
+Let us discuss some consequences of Theorem \ref{thm:Kato_module}. When $R_s(u)=\{1\}$, the semidirect product $A_x\ltimes W_{M,\aff}$ is simply the direct product $A_x\times W_{M,\aff}$, and we have that 
 \begin{equation}\label{eqn:Kato_isotropic}
     H^*(\mathcal{B}^x)^\phi=\left(\Ind_{A_x\times W_{M,\aff}}^{A_x\times W_{\aff}}H^*(\mathcal{B}_s^u)\right)^\phi=\Ind_{W_{M,\aff}}^{W_{\aff}}H^*(\mathcal{B}_s^u)^\phi.
 \end{equation}
 From \eqref{eqn:multiplicity_Iwahori} and Theorem \ref{thm:Kato_module}, the computation of the parahoric restriction of $V_{(x,\phi)}$ is then reduced to the computation of the $\widetilde{W}_J$-module structure of $H^*(\mathcal{B}^x)^\phi$. The difficulty of this case comes from simultaneously controlling the action of the character lattice $X$ on $H^*(\mathcal{B}_s^u)^\phi$. In \cite{Reeder2000}, Reeder observes that the canonical projection from $W_{\aff}$ to $W$ is injective on each $\widetilde{W}_J$ with image $W_J$. If $\psi_J:W_J\rightarrow \widetilde{W}_J$ is the inverse of this map, then we can consider the pullback $\psi_J^*$ of representations of $\widetilde{W}_J$ to representations of $W_J$. By \eqref{eqn:Kato_isotropic} and Mackey theory, we have that 
 
 \begin{equation}\label{eqn:mackey_generalcase}
-    \psi_J^*\left[\left(\Ind_{\widetilde{W}_M}^{\widetilde{W}}H^*(\mathcal{B}^u_s)^\phi\right)|_{\widetilde{W}_J}\right]\cong\bigoplus_{w\in W_M\backslash W/W_J}\Ind_{W_{J,s^w}}^{W_J}\chi_{s^w}^J\otimes\left[H^*(\mathcal{B}^u_s)^\phi\right]^w,
+    \psi_J^*\left[\left(\Ind_{W_{M,\aff}}^{W_\aff}H^*(\mathcal{B}^u_s)^\phi\right)|_{\widetilde{W}_J}\right]\cong\bigoplus_{w\in W_M\backslash W/W_J}\Ind_{W_{J,s^w}}^{W_J}\chi_{s^w}^J\otimes\left[H^*(\mathcal{B}^u_s)^\phi\right]^w,
 \end{equation}
 
-where $W_{J,s^w}=W_M^w\cap W_J$ and $\chi_{s^w}^J=\chi_{s^w}\circ\chi_J:W_{J,s^w}\rightarrow \mathbb{C}^\times$. To use this formula we need an understanding of the groups $W_{J,s^w}$ and the characters $\chi_{s^w}^J$. The groups $W_{J,t}$ have been studied in the literature, and they can be decomposed into 
+where $W_{J,s^w}=W_M^w\cap W_J$ and $\chi_{s^w}^J=s^w\circ\psi_J:W_{J,s^w}\rightarrow \mathbb{C}^\times$. As before, $s^w$ is the natural character of $X$ given by evaluation. To use this formula we need an understanding of the groups $W_{J,s^w}$ and the characters $\chi_{s^w}^J$. The groups $W_{J,t}$ have been studied in the literature, and they can be decomposed into 
 $$W_{J,t}=W_{J,t}^0\rtimes R_{J,t},$$
 where $W_{J,t}^0$ is a ``large" reflection subgroup of $W$ generated by the reflections in $J$ that fix $t$, and $R_{J,t}$ is a ``small'' group that normalizes $W_{J,t}^0$. The character $\chi_t^J$ is trivial on $W_{J,t}^0$ and is determined by its restriction to $R_{J,t}$. As a result, the characters $\chi_t^J$ are trivial in many cases. 
 %For example, if $W_{J,t}=W_{J,t}^0$ is a reflection subgroup of $W$, then $\chi_t^J$ is trivial.
 %In addition, one can associate to $J$ a subgroup $Z_J$ of the center of the simply connected cover of the pseudo-Levi subgroup $G^\vee_J$ generated by the torus and the roots $J$, and if the order of $s$ is relatively prime to the order of $Z_J$, then $\chi_s^J$ is trivial as well (\cite{Reeder2000}*{Lemma 8.3}). 
 We refer to \cite{Reeder2000}*{\S 8} for a detailed discussion on the structure of these characters, where explicit formulas to compute them are provided. If all characters $\chi_{s^w}^{J}$ appearing in \eqref{eqn:mackey_generalcase} are trivial, then computations are greatly simplified.
 \begin{lemma}\label{lem:mackey_restriction}
-    With the same notation as in \eqref{eqn:mackey_generalcase}, if the characters $\chi_{s^w}^{J}$ are trivial for all $w\in W_s\backslash W/W_J$, then
-    $$\psi_J^*\left[\left(\Ind_{\widetilde{W}_s}^{\widetilde{W}}H^*(\mathcal{B}^u_s)^\phi\right)|_{\widetilde{W}_J}\right]\cong\left(\Ind_{W_s}^W H^*(\mathcal{B}^u_s)^\phi\right)|_{W_J}$$
+    Assume that $R_s(u)=\{1\}$. With the same notation as in \eqref{eqn:mackey_generalcase}, if the characters $\chi_{s^w}^{J}$ are trivial for all $w\in W_M\backslash W/W_J$, then
+    $$\psi_J^*\left[\left(\Ind_{W_{M,\aff}}^{W_\aff}H^*(\mathcal{B}^u_s)^\phi\right)|_{\widetilde{W}_J}\right]\cong\left(\Ind_{W_M}^W H^*(\mathcal{B}^u_s)^\phi\right)|_{W_J}$$
 \end{lemma}
 \begin{proof}
     This is an immediate consequence of Mackey's formula applied to the right hand side of \eqref{eqn:mackey_generalcase}.
@@ -167,14 +378,14 @@ $$(T_s+1)(T_s-q^{c(s)})=0,$$
 where $c(s)$ is an explicit positive integer depending on the simple root corresponding to $s$.
 The structure of a modules over $\cH(G,K,\sigma)$ can then be largely understood by studying the action of the basis elements $T_s$ corresponding to the simple reflections.
 
-On the other hand, the extended affine Weyl group $\tilde{W}(K,\sigma)$ can be decomposed as a semidirect product $W(K,\sigma)\ltimes X(K,\sigma)$, where $W(K,\sigma)$ can be realized as the Weyl group of an associated complex reductive group $\mathbf{G}$ and $X(K,\sigma)$ as the character lattice of a maximal torus $\mathbf{T}$ of $\mathbf{G}$. The subalgebra spanned by $\{T_w, w\in W(K,\sigma)\}$ is naturally isomorphic to the subalgebra $\cH(K_{J_0},K,\sigma)$ of functions supported on a hyperspecial maximal compact subgroup $K_{J_0}$ of $G$. We then have an explicit isomorphism (\cite{Solleveld2021}*{Theorem 1.10}, \cite{Lusztig1989}*{\S3})
+On the other hand, the extended affine Weyl group $\tilde{W}(K,\sigma)$ can be decomposed as a semidirect product $W(K,\sigma)\ltimes X(K,\sigma)$, where $W(K,\sigma)$ can be realized as the Weyl group of an associated complex reductive group $\mathbf{G}$ and $X(K,\sigma)$ as the character lattice of a maximal torus $\mathbf{T}$ of $\mathbf{G}$. The subalgebra spanned by $\{T_w, w\in W(K,\sigma)\}$ is naturally isomorphic to the subalgebra $\cH(K_{J_0},K,\sigma)$ of functions supported on a suitable maximal parahoric subgroup $K_{J_0}$ of $G$. We then have an explicit isomorphism (\cite{Solleveld2021}*{Theorem 1.10}, \cite{Lusztig1989}*{\S3})
 \begin{equation}
     \cH(G,K,\sigma)\cong\cH(K_{J_0},K,\sigma)\ \tilde\otimes\ \mathcal{O}[\mathbf{T}],
 \end{equation}
 where $\tilde\otimes$ is a twisted tensor product of $\CC$-vector space with a twisted multiplication given by 
 $$(T_s-q^{c(s)})f-f^{s}(T_s-q^{c(s)})=(f^s-f)\zeta_s\in\mathcal{O}[\mathbf{T}]$$
 where $\zeta_s\in(f^s-f)^{-1}\mathcal{O}[\mathbf{T}]$ is a rational function on $\mathbf{T}$. 
-\begin{example}\label{ex:F4_B2_algebra}
+\begin{example}\cite{Reeder2000}*{\S9.1}\label{ex:F4_B2_algebra}
     Consider the case of $G=F_4(F)$, $K$ a parahoric subgroup of type $B_2$ and $\sigma$ the unique cuspidal unipotent representation of $B_2(\FF_q)$. Then $\tilde{W}(K,\sigma)$ is the affine Weyl group of type $C_2$ and the Hecke algebra $\cH(G,K,\sigma)$ is generated by the elements $T_{s_0}, T_{s_1}, T_{s_2}$ satisfying the quadratic relations
     $$(T_{s_0}+1)(T_{s_0}-q)=0,\quad (T_{s_i}+1)(T_{s_i}-q^{3})=0,\quad\text{for }i=1,2.$$
     Moreover, $\mathbf{G}=\SO_5(\CC)$ and $\mathbf{T}=(\CC^\times)^2$, with simple roots 
@@ -193,84 +404,3 @@ where $V^\sigma(\tau)$ consists of those vectors in $V^\sigma$ killed by some po
 
 \newpage
 
-\subsection{Parahoric restriction for type \texorpdfstring{$G_2$}{PDFstring}}
-We end this section with the explicit calculation of the parahoric restrictions for some representations $\pi(x,\phi)$ of the $p$-adic group $G=G_2(F)$, highlighting the methods described above with a concrete example. This group is both simply connected and adjoint, with dual group $G^\vee=G_2(\CC)$. Let $\alpha_1,\alpha_2$ be a choice of simple roots with $\alpha_1$ short and let $\alpha_0=2\alpha_1+\alpha_2,\ \alpha^0=3\alpha_1+2\alpha_2$ be the highest short and long root, respectively. The affine Dynkin diagram of $G_2(F)$ is 
-\begin{center}
-    \begin{tikzpicture}[scale=1, baseline=-3pt, circ/.style={draw, circle, inner sep=2pt, minimum size=2.5mm}]
-        \node[circ, label=below:$\alpha^\vee_2$] (0) at (0,0) {}; 
-        \node[circ, label=below:$\alpha^\vee_1$] (1) at (1.5,0) {}; 
-        \node[circ, label=below:$-\alpha^\vee_0$] (2) at (3,0) {}; 
-        \draw (1)--(2);
-        \draw[double, double distance=2pt] (0) -- (1);
-        \draw (0.85,0.15) -- (0.65,0) -- (0.85,-0.15);% Arrow
-    \end{tikzpicture}
-\end{center}
-Thus $G_2(F)$ has $3$ classes of maximal parahoric subgroups $K_0$, $K_1$, $K_2$ corresponding to the subsets of affine simple roots $J_0=\{\alpha^\vee_1,\alpha^\vee_2\}, J_1=\{-\alpha^\vee_0,\alpha^\vee_2\}$ and $J_2=\{-\alpha^\vee_0,\alpha^\vee_1\}$ and with reductive types $G_2$, $A_1\times \tilde{A}_1$ and $A_2$, respectively. We now compute these parahoric restrictions for all representations $\pi(us,\phi)$ of $G=G_2(F)$, where $u$ is a subregular unipotent element of $G_2(\CC)$, labelled by $G_2(a_1)$. This is an interesting case since $u$ is a distinguished unipotent element and $\Gamma_u=A_u\cong S_3$. There are $8$ such representations, given by 
-$$\pi(G_2(a_1),1,\phi),\phi\in\{\mathbf{1},\varepsilon,r\},\quad\pi(G_2(a_1),g_2,\phi),\phi\in\{\mathbf{1},\varepsilon\},\quad\pi(G_2(a_1),g_3,\phi),\phi\in\{\mathbf{1},\theta,\theta^2\}.$$
-Lusztig's arithmetic-geometric correspondence directly implies that $4$ of them are unipotent supercuspidal representations of $G_2(F)$ given by 
-\begin{align*}
-    \pi(G_2(a_1),1,\epsilon)=\cInd_{K_0}^{G}G_2[1],\quad&\pi(G_2(a_1),g_2,\epsilon)=\cInd_{K_0}^{G}G_2[-1]\quad\text{and}\\
-    \quad\pi(G_2(a_1),g_3,\theta^k)=&\cInd_{K_0}^{G}G_2[\theta^k], k=1,2,
-\end{align*}
-while the remaining $4$ are Iwahori-spherical. 
-For the supercuspidal representations, their restrictions can be easily computed. By Frobenius reciprocity, their parahoric restrictions to $K_0$ are irreducible, while the remaining parahoric restrictions are $0$.
-
-To compute parahoric restriction of Iwahori-spherical representations, we recall that we work inside \textit{complex} Weyl group $W$ and consequently $s_0$ is as a short reflection along $\alpha_0$, while $s^0$ is the long reflection along $\alpha^0$. The unipotent element $u\in G^\vee=G_2(\CC)$ is subregular, so by Springer theory
-$$H^*(\mathcal{B}^u)^\mathbf{1}=H^0(\mathcal{B}^u)^\mathbf{1}+H^2(\mathcal{B}^u)^\mathbf{1}=\phi_{1,0}+\phi_{2,1},\quad\text{and}\quad H^*(\mathcal{B}^u)^r=H^0(\mathcal{B}^u)^r+H^2(\mathcal{B}^u)^r=\phi_{1,3}'$$
-as $W$-modules. On the other hand, $u$ is a regular unipotent element in $G^\vee_{g_2}=\GL_2(\CC)$ and $G^\vee_{g_3}=\SL_3(\CC)$, so $H^0(\mathcal{B}_{g_2}^u)$ and $H^0(\mathcal{B}_{g_3}^u)$ afford the trivial representations of $W_{g_2}=\langle s^0,s_1\rangle$ and $W_{g_3}=\langle s^0,s_2\rangle$ respectively, and
-$$\Ind_{W_{g_2}}^W\mathbf{1}=\phi_{1,0}+\phi_{1,3}''\quad\text{and}\quad\Ind_{W_{g_3}}^W\mathbf{1}=\phi_{1,0}+\phi_{2,2}.$$
-To obtain the parahoric restrictions to $K_0$, we note that all characters $\chi_t^{J_0}$ are trivial so it remains to twist by $\varepsilon=\phi_{1,6}$ (swapping $\phi_{1,0}\leftrightarrow\phi_{1,6}$ and $\phi_{1,3}'\leftrightarrow\phi_{1,3}''$) and then by the outer automorphism of $W$ exchanging short and long roots (swapping $\phi_{1,3}'\leftrightarrow\phi_{1,3}''$ only). 
-
-To compute the parahoric restrictions with respect to $K_1$ and $K_2$ in Table \ref{tbl:G2_restriction} we compute the remaining characters $\chi_t^J$. Using their properties above, one can check that all characters are trivial except for the pairs $(s,J)=(g_3,J_2)$ and $(s,J)=(g_2,J_1)$. When the characters are trivial, Lemma \ref{lem:mackey_restriction} and Alvis' tables immediately yield the results. The last two cases must be dealt with separately.
-\begin{itemize}
-    \item \textbf{Restriction of $\pi(G_2(a_1),g_3,1)$ to $K_{J_2}$.} In this case, $W_{J_2}=\langle s_0,s_1\rangle$ (where $s_0$ is the reflection along the highest short root) and $W_{g_3}=\langle s^0,s_2\rangle$ (where $s^0$ is the reflection along the highest root). Then $W_{g_3}\backslash W/W_{J_2}=\{1\}$, $W_{J_2,g_3}\cong C_3$ and $\chi_{g_3}^{J_2}$ is a primitive character. Thus, 
-    $$\Ind_{W_{J_2,g_3}}^{W_{J_2}}\chi_{g_3}^{J_2}=r.$$ 
-    \item \textbf{Restriction of $\pi(G_2(a_1),g_2,1)$ to $K_{J_1}$.} In this case, $W_{J_1}=\langle s_0,s_2\rangle$ and $W_{g_2}=\langle s^0,s_1\rangle$, so $W_{g_2}\backslash W/W_{J_1}=\{1,w\}$ has two elements. Then, $W_{J_1,g_2}\cong C_2$ with $\chi_{g_2}^{J_1}$ non-trivial character and $W_{J_1,g_2^w}=W_{J_1}$ with $\chi_{g_2^w}^{J_1}$ the trivial character. Thus,
-    $$\Ind_{W_{J_1,g_2}}^{W_{J_1}}\chi_{g_2}^{J_1}+\Ind_{W_{J_1,g_2^w}}^{W_{J_1}}\chi_{g_2^w}^{J_1}=\varepsilon\boxtimes\mathbf{1}+\mathbf{1}\boxtimes\varepsilon+\mathbf{1}\boxtimes\mathbf{1}.$$ 
-\end{itemize}
-
-\iffalse
-\begin{figure}[ht]
-    \centering
-    \includegraphics[scale=0.7]{subregular_element.png}
-    \caption{Restrictions of $G_2$-representations $\pi(G_2(a_1),s,\phi)$}
-    \label{tbl:G2_restriction_deleted}
-\end{figure}
-\fi
-
-Twisting by the sign character yields the desired result. The proof of Conjecture \ref{conj:main} is now just a matter of putting all the pieces together. The parahoric restrictions of the virtual characters $\Pi(u,s,h)$ can be computed by linearity from the parahoric restrictions of the representations $\pi(u,s,\phi)$, which are given in Table \ref{tbl:G2_restriction}. 
-\begin{table}[ht]
-    \centering
-    \begin{tabular}{|c|c|c|c|}
-        \hline
-        & $K_0\longrightarrow G_2$ & $K_1\longrightarrow A_1\times\tilde{A}_1$ & $K_2\longrightarrow A_2$ \\\hline
-        $\Pi(G_2,1,1)$ & $\phi_{1,6}$ & $\epsilon\boxtimes\epsilon$ & $\epsilon$ \\\hline
-        $\Pi(G_2(a_1),1,1)$ & $\phi_{2,1}+G_2[1]+2\phi_{1,3}'+\phi_{1,6}$ & $\mathbf{1}\boxtimes\epsilon+3\epsilon\boxtimes\mathbf{1}+\epsilon\boxtimes\epsilon$ & $3\epsilon+r$ \\\hline
-        $\Pi(G_2(a_1),1,g_2)$ & $\phi_{2,1}-G_2[1]+\phi_{1,6}$ & $\mathbf{1}\boxtimes\epsilon+\epsilon\boxtimes\mathbf{1}+\epsilon\boxtimes\epsilon$ & $\epsilon+r$ \\\hline
-        $\Pi(G_2(a_1),g_2,1)$ & $\phi_{2,1}+\phi_{2,2}+G_2[-1]+\phi_{1,6}$ & $\mathbf{1}\boxtimes\epsilon+\epsilon\boxtimes\mathbf{1}+\epsilon\boxtimes\epsilon$ & $\epsilon+r$ \\\hline
-        $\Pi(G_2(a_1),1,g_3)$ & $\phi_{2,1}+G_2[1]-\phi_{1,3}'+\phi_{1,6}$ & $\mathbf{1}\boxtimes\epsilon+\epsilon\boxtimes\epsilon$ & $r$ \\\hline
-        $\Pi(G_2(a_1),g_3,1)$ & $\phi_{1,3}''+G_2[\theta]+G_2[\theta^2]+\phi_{1,6}$ & $\mathbf{1}\boxtimes\epsilon+\epsilon\boxtimes\epsilon$ & $r$ \\\hline
-        $\Pi(G_2(a_1),g_2,g_2)$ & $\phi_{2,1}+\phi_{2,2}-G_2[-1]+\phi_{1,6}$ & $\mathbf{1}\boxtimes\epsilon+\epsilon\boxtimes\mathbf{1}+\epsilon\boxtimes\epsilon$ & $\epsilon+r$ \\\hline
-        $\Pi(G_2(a_1),g_3,g_3)$ & $\phi_{1,3}''+\theta G_2[\theta]+\theta^2 G_2[\theta^2]+\phi_{1,6}$ & $\mathbf{1}\boxtimes\epsilon+\epsilon\boxtimes\epsilon$ & $r$ \\\hline
-        $\Pi(G_2(a_1),g_3,g_3^{-1})$ & $\phi_{1,3}''+\theta^2 G_2[\theta]+\theta G_2[\theta^2]+\phi_{1,6}$ & $\mathbf{1}\boxtimes\epsilon+\epsilon\boxtimes\epsilon$ & $r$ \\\hline
-    \end{tabular}
-    \caption{Restrictions of $G_2$-representations $\pi(G_2(a_1),s,\phi)$}
-    \label{tbl:G2_restriction}
-\end{table}
-
-Finally, Lusztig's nonabelian Fourier transform acts trivially on every representation, except for the $G_2(\FF_q)$ family 
-$$\{\phi_{2,1},\phi_{1,3}',G_2[1],\phi_{2,2},G_2[-1],\phi_{1,3}'',G_2[\theta],G_2[\theta^2]\},$$
-where the action is given by the $8\times 8$ matrix
-\begin{equation*}
-    \begin{pmatrix}
-        \frac{1}{6} & \frac{1}{3} & \frac{1}{6} & \frac{1}{2} & \frac{1}{2} & \frac{1}{3} & \frac{1}{3} & \frac{1}{3} &\\
-        \frac{1}{3} & \frac{2}{3} & \frac{1}{3} & 0 & 0 & -\frac{1}{3} & -\frac{1}{3} & -\frac{1}{3} \\
-        \frac{1}{6} & \frac{1}{3} & \frac{1}{6} & -\frac{1}{2} & -\frac{1}{2} & \frac{1}{3} & \frac{1}{3} & \frac{1}{3} &\\
-        \frac{1}{2} & 0 & -\frac{1}{2} & \frac{1}{2} & -\frac{1}{2} & 0 & 0 & 0\\
-        \frac{1}{2} & 0 & -\frac{1}{2} & -\frac{1}{2} & \frac{1}{2} & 0 & 0 & 0\\
-        \frac{1}{3} & -\frac{1}{3} & \frac{1}{3} & 0 & 0 & \frac{2}{3} & -\frac{1}{3} & -\frac{1}{3} \\
-        \frac{1}{3} & -\frac{1}{3} & \frac{1}{3} & 0 & 0 & -\frac{1}{3} & \frac{2}{3} & -\frac{1}{3} \\
-        \frac{1}{3} & -\frac{1}{3} & \frac{1}{3} & 0 & 0 & -\frac{1}{3} & -\frac{1}{3} & \frac{2}{3} 
-    \end{pmatrix}
-\end{equation*}
-It is now a routine calculation to see that the square in Conjecture \ref{conj:main} commutes.

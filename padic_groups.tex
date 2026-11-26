@@ -7,8 +7,8 @@ Let $\Irr(G)$ be the set of irreducible smooth representations of $G$ and $\Irr_
 \begin{align*}
     \mathrm{LLC}_{\un}:\left\{
     \begin{array}{c}
-        \text{Unipotent representations} \\
-        \text{of } G(F)
+        \text{Unipotent } \\
+        \text{representations of } G
     \end{array}
     \right\}_{/\cong}
     &\longleftrightarrow
@@ -20,19 +20,20 @@ Let $\Irr(G)$ be the set of irreducible smooth representations of $G$ and $\Irr_
     \right\}_{/G^\vee},
 \end{align*}
 
-By the work of Lusztig, unipotent representations of $G$ can also be characterized directly in terms of the topology of $G$ and the representation theory of finite groups of Lie type. For each facet $c$ in the Bruhat--Tits building $\mathcal{B}(G,F)$, consider the parahoric subgroup $K_c:=\Stab_G(c)$. Since, by assumption, $G$ is simply connected, $K_c$ is a connected open compact subgroup of $G$ fitting in a short exact sequence
+By the work of Lusztig, unipotent representations of $G$ can also be characterized directly in terms of the topology of $G$ and the representation theory of finite groups of Lie type. For each facet $c$ in the Bruhat--Tits building $\mathcal{B}(G,F)$, consider the parahoric subgroup $K_c:=\Stab_G(c)$. Since, by assumption, $G$ is simply connected, $K_c$ is a compact open parahoric subgroup of $G$ with connected reductive quotient fitting in a short exact sequence
 $$1\longrightarrow U_c\longrightarrow K_c\longrightarrow \overline{K}_c\longrightarrow 1,$$
 where $U_c$ is the pro-unipotent radical of $K_c$ and $\overline{K}_c$ is the group of $\FF_q$-rational points of a connected reductive group $\mathbf{\overline{K}_c}$. Since $K_{g\cdot c}=gK_cg^{-1}$ for all facets $c$ of $\mathcal{B}(G,F)$ and $g\in G$, conjugacy classes of parahoric subgroups are in bijection with $G$-orbits of facets in $\mathcal{B}(G)$. Furthermore, after fixing a set of simple affine roots $S_{\aff}$ of $G$ with corresponding fundamental alcove $\mathcal{C}_0$, there is a bijection
 \begin{align*}
     \{\text{Subsets }J\subsetneq S_{\aff}\}&\longleftrightarrow\{G\text{-orbits of facets in }\mathcal{B}(G)\}\longleftrightarrow\{\text{Conj. classes of parahoric subgroups}\}\\
     J&\longmapsto c_J=\{x\in\overline{\mathcal{C}_0}\ |\ \langle\alpha,x\rangle\in\ZZ\iff\alpha\in J,\text{ for any }\alpha\in S_{\aff}\}\longmapsto K_{c_J}
 \end{align*}
-satisfying that $J_1\subseteq J_2$ if and only if $c_{J_2}\subset \overline{c_{J_1}}$ if and only if $K_{c_{J_1}}\subseteq K_{c_{J_2}}$. Throughout, we denote by $(K_J,U_J,\overline{K}_J)$ the parahoric subgroup corresponding to the facet $c_J$. In particular, maximal parahoric subgroups correspond to facets of minimal dimension and maximal subsets $J\subsetneq S_{\aff}$. When $G$ is simply connected, we recall that the set of maximal parahoric subgroups coincides with the set of maximal open compact groups. We define $$\max(G):=\{K_x\ |\ \{x\}\subset\mathcal{B}(G)\text{ facet of minimal dimenson}\}$$
-to be the set containing each orbit of maximal parahoric subgroups.
+satisfying that $J_1\subseteq J_2$ if and only if $c_{J_2}\subset \overline{c_{J_1}}$ if and only if $K_{c_{J_1}}\subseteq K_{c_{J_2}}$. Throughout, we denote by $(K_J,U_J,\overline{K}_J)$ the parahoric subgroup corresponding to the facet $c_J$. In particular, maximal parahoric subgroups correspond to facets of minimal dimension and maximal subsets $J\subsetneq S_{\aff}$. When $G$ is simply connected, we recall that the set of maximal parahoric subgroups coincides with the set of maximal open compact groups. We define 
+$$\max(G):=\{K_J\ |\ J\subsetneq S_{\mathrm{aff}},\ |J|=|S_{\mathrm{aff}}|-1\}\cong G\backslash\{K_x\ |\ \{x\}\subset\mathcal{B}(G)\text{ a vertex}\}$$
+to be the set containing one element for each orbit of maximal parahoric subgroups.
 
 Next, let $(\pi,V)$ a smooth admissible complex representation of $G$ and let $(K,U,\overline{K})$ be a parahoric subgroup. The space $V^{U_K}$ of fixed points under the pro-unipotent radical is naturally a representation of $\overline{K}=K/U_K$. This induces the \textit{parahoric restriction functor}
 \begin{equation}\label{eqn:par_restriction}
-    \res_K:R(G)\longrightarrow R(\overline{K}),\quad V\longmapsto V^{U_K},\quad\text{for all }V\in\Irr(G),
+    \res^K:R(G)\longrightarrow R(\overline{K}),\quad V\longmapsto V^{U_K},\quad\text{for all }V\in\Irr(G),
 \end{equation}
 where $R(G)$ and $R(\overline{K})$ are the complexification of the Grothendieck group of $\Irr(G)$ and $\Irr(\overline{K})$, respectively. If $(\sigma,E)$ is a cuspidal representation of $\overline{K}$, we define
 $$\Irr(G,K,E)=\{(\pi,V)\in\Irr(G)\ |\ \text{ the }\overline{K}\text{-module $V^{U_K}$ contains }E\}.$$
@@ -44,8 +45,8 @@ $$\Irr_{\un}(G)=\bigcup_{\substack{J\subsetneq S_{\aff}\\ E \text{ cusp. unip. $
 Each set $\Irr(G,K,E)$ generates a distinct \textit{Bernstein block} of representations of $G$. If $\mathcal{I}$ is an Iwahori subgroup, $\mathcal{I}/U_\mathcal{I}\cong(\FF_q^\times)^r$ and the only unipotent representation is the trivial character. Thus, Iwahori-spherical representations are all unipotent. 
 
 Moreover, unipotent representations behave well under the parahoric restriction functors $\res^K$. The first important result is due to Moy and Prasad. A similar result holds for non-unipotent representations, but it is more complicated. 
-\begin{proposition}\label{thm:unip_restriction}\cite{Reeder2000}*{Lemma 5.1}
-    Assume $G$ is simply connected. Suppose $I\subsetneq S_{\aff}$ and that $V^{U_I}$ contains a cuspidal unipotent representation $\sigma$ of $\overline{K}_I$. If $J\subsetneq S_{\aff}$ with $V^{U_J}\neq 0$, and $J$ is minimal with respect to this property $I=J$.
+\begin{proposition}\label{prop:unip_restriction}\cite{Reeder2000}*{Lemma 5.1}
+    Assume $G$ is simply connected and that $V$ is irreducible. Suppose $I\subsetneq S_{\aff}$ and that $V^{U_I}$ contains a cuspidal unipotent representation $\sigma$ of $\overline{K}_I$. If $J\subsetneq S_{\mathrm{aff}}$ is minimal among the subsets satisfying $V^{U_J}\neq0$, then $I=J$.
 \end{proposition}
 The following is a direct consequence of the above result.
 \begin{cor}\label{cor:unipotentblock_disjoint}
@@ -65,7 +66,7 @@ $$\res^{\cpt}_{\un}:=\bigoplus_{K\in\max(G)}\res^K_{\un}:R_{\un}(G)\longrightarr
 
 \subsection{The Unipotent Langlands classification}\label{subsec:ULLC}
 
-The Local Langlands provides a beautiful classification of the unipotent representations of $G$ in terms of the geometry of the dual group $G^\vee$ of $G$, of adjoint type. This result is widely known as Lusztig's arithmetic-geometric correspondence.
+The Local Langlands provides a classification of the unipotent representations of $G$ in terms of the geometry of the dual group $G^\vee$ of $G$, of adjoint type. This result is widely known as Lusztig's arithmetic-geometric correspondence.
 \begin{theorem}[The arithmetic-geometric correspondence \cite{Lusztig1995}] There is a natural bijection
     \begin{align*}
         G^\vee\backslash\{(x,\phi)\ |\ x\in G^\vee,\phi\in\widehat{A_x}\}&\longleftrightarrow \Irr_{\un}(G)\\
@@ -73,7 +74,7 @@ The Local Langlands provides a beautiful classification of the unipotent represe
     \end{align*}
     In particular, there is an isomorphism
     \begin{equation}\label{eqn:arithmetic-geometric}
-        \LLC_{\un}:\bigoplus_{x\in G^\vee}R(A_x)\longrightarrow R_{\un}(G),
+        \LLC_{\un}:\bigoplus_{[x]\in \mathcal{C}(G^\vee)}R(A_x)\longrightarrow R_{\un}(G),
     \end{equation}
     where the sum on the left hand side is taken over conjugacy classes of $G^\vee$ and $R(A_x)$ is the space of virtual characters of $A_x$.
 \end{theorem}
@@ -93,38 +94,37 @@ In later sections, we display parahoric restriction tables for representations o
 
 \subsection{Chevalley involutions and the dual nonabelian Fourier transform}\label{subsec:Fourier_transform}
 
-In this section we define a modified version of the \textit{dual elliptic nonabelian Fourier transform}, constructed in \cite{AubertCiubotaruRomano2024}*{\S9} \textcolor{red}{Add citations}. The missing ingredient to the conjecture is the role played by a Chevalley involution on the Langlands parameters, which we now describe. As usual, we let $G^\vee$ be the complex dual group of $G$.
+In this section we define a modified version of the \textit{dual elliptic nonabelian Fourier transform}, constructed in \cite{AubertCiubotaruRomano2024}*{\S9}. The missing ingredient to the conjecture is the role played by a Chevalley involution on the Langlands parameters, which we now describe. As usual, we let $G^\vee$ be the complex dual group of $G$.
 
-\begin{definition}[\textcolor{red}{cite this better}]
+\begin{definition}
     An automorphism $C:G^\vee\to G^\vee$ is called a \textit{Chevalley involution} if there is some maximal torus $T^\vee$ of $G^\vee$ such that $C(t)=t^{-1}$ for all $t\in T^\vee$.
 \end{definition}
-Let $\Aut(G^\vee)$ be the set of automorphisms of $G^\vee$, $\Int(G^\vee)$ the subset of inner automorphisms and $\mathrm{Out}(G^\vee)=\Aut(G^\vee)/\Int(G^\vee)$. We denote inner automorphisms by $\inn(x):g\mapsto xgx^{-1}$. Using based root data and pinnings, one can show that any Chevalley involution $C:G^\vee\to G^\vee$ exists, satisfies $C^2=1$ and for every semisimple element $g\in G$, $C(g)$ is conjugate to $g$. In addition, if $C_1$ and $C_2$ are Chevalley involutions with respect to $T_1^\vee$ and $T_2^\vee$, then they are conjugate by an inner automorphism of of $G^\vee$ (\textcolor{red}{cite here!!}). Thus, Chevalley involutions all lie in a distinguished class of $\mathrm{Out}(G^\vee)$ of order dividing $2$. The following result characterizes the order of this class depending on the type of $G^\vee$. We insist that $G^\vee$ is assumed to be simple.
+Let $\Aut(G^\vee)$ be the set of automorphisms of $G^\vee$, $\Int(G^\vee)$ the subset of inner automorphisms and $\mathrm{Out}(G^\vee)=\Aut(G^\vee)/\Int(G^\vee)$. We denote inner automorphisms of $G^\vee$ by $\inn(x):g\mapsto xgx^{-1}$ for each $x\in G^\vee$. Using based root data and pinnings, one can show that any Chevalley involution $C:G^\vee\to G^\vee$ exists, satisfies $C^2=1$ and for every semisimple element $g\in G^\vee$, $C(g)$ is conjugate to $g^{-1}$. In addition, if $C_1$ and $C_2$ are Chevalley involutions with respect to $T_1^\vee$ and $T_2^\vee$, then they are conjugate by an inner automorphism of of $G^\vee$. Thus, Chevalley involutions all lie in a distinguished class of $\mathrm{Out}(G^\vee)$ of order dividing $2$. For a complete account on the theory, check \cite{AdamsVogan2016}*{\S2}. The following result characterizes the order of this class depending on the type of $G^\vee$. We insist that $G^\vee$ is assumed to be simple.
 
-\begin{lemma}
-    The Chevalley involutions $C:G^\vee\to G^\vee$ are inner if and only if $-1$ is in the Weyl group, in which case, $C=\inn(n_0)$, for some $n_0\in N_{G^\vee}(T^\vee)$ representing the longest element $w_0=-1$. In particular, Chevalley involutions are inner for types $A_1,B_n,C_n,D_{2k},E_7,E_8,F_4$ and $G_2$, and outer for the other types.
+\begin{lemma}\cite{AdamsVogan2016}*{Remark 2.5 (4)}
+    The Chevalley involutions $C:G^\vee\to G^\vee$ are inner if and only if $-1$ is in the Weyl group, in which case, $C=\inn(n_0)$, for some $n_0\in N_{G^\vee}(T^\vee)$ representing the longest element $w_0=-1$. In particular, Chevalley involutions are inner for types $A_1$, $B_n$, $C_n$, $D_{2k}$, $E_7$, $E_8$, $F_4$ and $G_2$, and outer for the other types.
 \end{lemma}
-
 
 The \textit{dual nonabelian Fourier transform} is a conjectural involution $\FT^\vee:R_{\un}(G)\to R_{\un}(G)$ that lifts Lusztig's non-abelian Fourier transform and is compatible with the parahoric restriction maps $\res^K_{\un}$. While such a map has not been constructed in the literature on the infinite dimensional space $R_{\un}(G)$, we consider the finite-dimensional quotient $\overline{R}_{\un}(G)$ of $R_{\un}(G)$ by the radical of the Euler--Poincare pairing
 
 \begin{equation*}
-    EP_G(\ ,\ ):R_{\un}(G)\times R_{\un}(G)\longrightarrow\CC,\quad (V,V')\longmapsto\sum_{i\geq0}(-1)^i\Ext^i(V,V'),\text{ where }V,V'\in\Irr_{\un}(G),
+    \mathrm{EP}_G(\ ,\ ):R_{\un}(G)\times R_{\un}(G)\longrightarrow\CC,\quad (V,V')\longmapsto\sum_{i\geq0}(-1)^i\dim_{\CC}\Ext^i(V,V'),\text{ where }V,V'\in\Irr_{\un}(G),
 \end{equation*}
-and extended by linearity, and where $\Ext^i(V,V')$ are calculated in the category of smooth complex $G$-representations. Thus, the space $\overline{R}_{\un}(G)$ carries a natural non-degenerate pairing $EP_G(\ ,\ )$. Similarly, for each $x\in G^\vee$ the space of virtual representations $R(A_x)$ carries a natural elliptic pairing $(\ ,\ )^{A_x}_{\mathrm{ell}}$ (see \cite{AubertCiubotaruRomano2024}*{\S8.1} for the definition), and we let $\overline{R}(A_x)$ be the quotient of $R(A_x)$ by the radical of the elliptic pairing. The arithmetic-geometric \eqref{eqn:arithmetic-geometric} induces an isometric isomorphism on the elliptic representation spaces
+and extended by linearity, and where $\Ext^i(V,V')$ are calculated in the category of smooth complex $G$-representations. Thus, the space $\overline{R}_{\un}(G)$ carries a natural non-degenerate pairing $\mathrm{EP}_G(\ ,\ )$. Similarly, for each $x\in G^\vee$ the space of virtual representations $R(A_x)$ carries a natural elliptic pairing $(\ ,\ )^{A_x}_{\mathrm{ell}}$ (see \cite{AubertCiubotaruRomano2024}*{\S8.1} for the definition), and we let $\overline{R}(A_x)$ be the quotient of $R(A_x)$ by the radical of the elliptic pairing. The arithmetic-geometric \eqref{eqn:arithmetic-geometric} induces an isometric isomorphism on the elliptic representation spaces
 \begin{equation}\label{eqn:LLC_unipotent_elliptic}
-    \overline{\LLC}_{\un}:\bigoplus_{x\in G^\vee}\overline{R}(A_x)\longrightarrow\overline{R}_{\un}(G),
+    \overline{\LLC}_{\un}:\bigoplus_{[x]\in \mathcal{C}(G^\vee)}\overline{R}(A_x)\longrightarrow\overline{R}_{\un}(G),
 \end{equation}
-where the sum on the left is again over conjugacy classes of elements in $G^\vee$. The left hand side of \eqref{eqn:LLC_unipotent_elliptic} can be further decomposed into
-$$\bigoplus_{x\in G^\vee}\overline{R}(A_x)=\bigoplus_{\substack{u\in G^\vee\\\mathrm{unipotent}}}\ \bigoplus_{\substack{s\in Z_{G^\vee}(u)\\\mathrm{semisimple}}}\overline{R}(A_{us}).$$
-Next, fix some unipotent element $u\in G^\vee$ and let $\Gamma_u$ be the reductive part of the centralizer $Z_{G^\vee}(u)$. We define the set of elliptic pairs associated to $u$ to be
-$$\mathcal{Y}(\Gamma_u)_{\mathrm{ell}}=\{(s,h)\in\Gamma_u\times\Gamma_u\ |\ s,h\text{ semisimple, }sh=hs, Z_{\Gamma_u}(s,h)\text{ is finite}\}.$$
-It is not hard to show that this set is always finite (see \cite{AubertCiubotaruRomano2024}*{Lemma 8.1}). For every $(s,h)\in\mathcal{Y}(\Gamma_u)$, define 
+where $\mathcal{C}(G^\vee)$ is the set of conjugacy classes of $G^\vee$. The left hand side of \eqref{eqn:LLC_unipotent_elliptic} can be further decomposed into
+$$\bigoplus_{[x]\in \mathcal{C}(G^\vee)}\overline{R}(A_x)=\bigoplus_{\substack{[u]\in \mathcal{C}(G^\vee)\\\mathrm{unipotent}}}\ \bigoplus_{\substack{[s]\in\mathcal{C}(\Gamma_u) \\\mathrm{semisimple}}}\overline{R}(A_{us}),$$
+where $\Gamma_u$ is the reductive part of $Z_{G^\vee}(u)$. By the reductive part, we mean the common centralizer of an $\mathfrak{sl}_2$-triple containing $\log(u)$. Different choices of such triples yield conjugate reductive subgroups of $Z_{G^\vee}(u)$. We define the set of elliptic pairs associated to $u$ to be
+$$\mathcal{Y}(\Gamma_u)_{\mathrm{ell}}=\{(s,h)\in\Gamma_u\times\Gamma_u\ |\ s,h\text{ semisimple, }sh=hs, \text{ and } Z_{\Gamma_u}(s,h)\text{ is finite}\},$$
+which has a natural conjugation action by $\Gamma_u$. It is not hard to show that the set $\Gamma_u\backslash\mathcal{Y}(\Gamma_u)_{\mathrm{ell}}$ is always finite (see \cite{AubertCiubotaruRomano2024}*{Lemma 8.1}). For every $(s,h)\in\mathcal{Y}(\Gamma_u)_{\mathrm{ell}}$, define 
 \begin{equation}\label{eqn:virtual_ellipticpair}
     \Pi(s,h)=\sum_{\phi\in\widehat{A_{\Gamma_u}(s)}}\phi(\overline{h})\phi\in R(A_{\Gamma_u}(s)),
 \end{equation}
-where $\overline{h}$ is the image of $h$ in $A_{\Gamma_u}(s)$. Moreover, let $\overline{\Pi}(s,h)$ denote the image in $\overline{R}(A_{\Gamma_u}(s))$ and let $\CC[\mathcal{Y}(\Gamma_u)_{\mathrm{ell}}]^{\Gamma_u}\cong\CC[\Gamma_u\backslash\mathcal{Y}(\Gamma_u)_{\mathrm{ell}}]$ be the space of $\Gamma_u$-invariant functions $\mathcal{Y}(\Gamma_u)$. Let $\mathbf{1}_{[(s,h)]}$ be the indicator function of the $\Gamma_u$-orbit of $(s,h)$. 
+where $\overline{h}$ is the image of $h$ in $A_{\Gamma_u}(s)$. Moreover, let $\overline{\Pi}(s,h)$ denote the image in $\overline{R}(A_{\Gamma_u}(s))$ and let $\CC[\mathcal{Y}(\Gamma_u)_{\mathrm{ell}}]^{\Gamma_u}\cong\CC[\Gamma_u\backslash\mathcal{Y}(\Gamma_u)_{\mathrm{ell}}]$ be the space of $\Gamma_u$-invariant functions $\mathcal{Y}(\Gamma_u)_{\mathrm{ell}}$. Let $\mathbf{1}_{[(s,h)]}$ be the indicator function of the $\Gamma_u$-orbit of $(s,h)$. 
 \begin{proposition}\label{prop:elliptic_pairs}\cite{AubertCiubotaruRomano2024}*{Proposition 8.3} Let $u\in G^\vee$ be unipotent. Then the correspondence $\mathbf{1}_{[(s,h)]}\mapsto\overline{\Pi}(s,h)$ induces an isomorphism
-    $$\CC[\mathcal{Y}(\Gamma_u)_{\mathrm{ell}}]^{\Gamma_u}\longrightarrow\bigoplus_{\substack{s\in Z_{G^\vee}(u)\\\mathrm{semisimple}}}\overline{R}(A_{us})$$
+    $$\CC[\mathcal{Y}(\Gamma_u)_{\mathrm{ell}}]^{\Gamma_u}\longrightarrow\bigoplus_{\substack{[s]\in \mathcal{C}(\Gamma_u)\\\mathrm{semisimple}}}\overline{R}(A_{us})$$
 \end{proposition}
 Finally, for each $[(s,h)]\in\Gamma_u\backslash\mathcal{Y}(\Gamma_u)_{\mathrm{ell}}$, define the virtual combinations
 \begin{equation}
@@ -139,7 +139,8 @@ Thus, the isomorphism \eqref{eqn:LLC_unipotent_elliptic} together with Propositi
 \begin{equation}
     R_{\un,\mathrm{ell}}(G)\longrightarrow\overline{R}_{\un}(G),\quad\Pi(u,s,h)\mapsto\overline{\Pi}(u,s,h)
 \end{equation}
-We now define the dual elliptic nonabelian Fourier transform on $R_{\un,\mathrm{ell}}(G)$. 
+
+Motivated by Lusztig's description of the nonabelian Fourier transform on commuting pairs, Aubert--Ciubotaru--Romano defined a dual elliptic Fourier transform by interchanging the parameters $(s,h)\mapsto(h,s)$ for each basis vector $\Pi(u,s,h)$ of $R_{\un,\mathrm{ell}}$. However, this construction does not always yield the expected compatibility with parahoric restriction (see Remark \ref{rem:conjecture_main}). We propose a modification incorporating a Chevalley involution on the Langlands dual group. As we will see, this correction is naturally related to the action of the fundamental group on enhanced Langlands parameters.
 
 \begin{definition}
     The \textit{dual elliptic nonabelian Fourier transform} is the involutive linear map $\FT^\vee_{\mathrm{ell}}:R_{\un,\mathrm{ell}}\rightarrow R_{\un,\mathrm{ell}}$ defined by
@@ -148,11 +149,11 @@ We now define the dual elliptic nonabelian Fourier transform on $R_{\un,\mathrm{
     \end{equation*}
     where $C:G^\vee\to G^\vee$ is a Chevalley involution of the complex dual group.
 \end{definition}
-We note that $\FT^\vee_{\ell}$ is a well-defined involution. A Chevalley involution induced an isomorphism $C:\Gamma_u\to\Gamma_{C(u)}$ and therefore $(C(h),C(s))\in\Gamma_{C(u)}\backslash\mathcal{Y}(\Gamma_{C(u)})_{\mathrm{ell}}$. Moreover, any two Chevalley involutions differ by an inner automorphism, so $\FT^\vee_{\mathrm{ell}}$ is independent on the choice of Chevalley involution. Finally, 
+We note that $\FT^\vee_{\mathrm{ell}}$ is a well-defined involution. A Chevalley involution induced an isomorphism $C:\Gamma_u\to\Gamma_{C(u)}$ and therefore $(C(h),C(s))\in\Gamma_{C(u)}\backslash\mathcal{Y}(\Gamma_{C(u)})_{\mathrm{ell}}$. Moreover, any two Chevalley involutions differ by an inner automorphism, so $\FT^\vee_{\mathrm{ell}}$ is independent on the choice of Chevalley involution. Finally, 
 $$(\FT^\vee_{\mathrm{ell}})^2(\Pi(u,s,h))=\Pi(C^2(u),C^2(s),C^2(h))=\Pi(u,s,h).$$
 %We are now ready to state the main conjecture for elliptic unipotent representations.
-\begin{conjecture}\cite{AubertCiubotaruRomano2024}*{Conjecture 1.2}\label{conj:main2}
-    Let $G$ be a split semisimple $p$-adic group of simply connected type. Then the following diagram commutes up to roots of unity,
+\begin{conjecture}\label{conj:main2}
+    Let $G$ be a split semisimple $p$-adic group of simply connected type. Then the following diagram commutes,
     \begin{equation}\label{eqn:diagram}
         \begin{tikzcd}
         R_{\un,\text{ell}}(G) \arrow[r, "\FT^\vee_{\text{ell}}"] \arrow[d, "\res_{\un}^{\cpt}"] & R_{\un,\text{ell}}(G) \arrow[d, "\res_{\un}^{\cpt}"] \\
@@ -162,13 +163,15 @@ $$(\FT^\vee_{\mathrm{ell}})^2(\Pi(u,s,h))=\Pi(C^2(u),C^2(s),C^2(h))=\Pi(u,s,h).$
     where $\FT^{\cpt}_{\un}:=\bigoplus_{K\in\max(G)}\FT^{\overline{K}}_{\un}$ on each coordinate.
 \end{conjecture}
 
-\begin{remark}
-    Since Chevalley involutions are inner automorphisms for types $A_1,B_n,C_n,D_{2k},E_7$, $E_8,F_4$ and $G_2$, the above conjecture remains the same statement as in \cite{AubertCiubotaruRomano2024}*{Conjecture 9.7}. Thus, Conjecture \ref{conj:main2} holds for $G=\SO_{2n+1}$ by the work of Moeglin--Waldspurger \cite{MoglinWaldspurger2003}, for $G=G_2$ by the work of Ciubotaru--Opdam \cite{CiubotaruOpdam2010} and for $G=\Sp_4$ by the work of Aubert--Ciubotaru--Romano \cite{AubertCiubotaruRomano2024}. 
+\begin{remark}\label{rem:conjecture_main}
+    In \cite{AubertCiubotaruRomano2024}, they define the dual nonabelian Fourier transform as the involutive linear map $\Pi(u,s,h)\mapsto\Pi(u,h,s)$, without the action of the Chevalley involution. The corresponding statement \cite{AubertCiubotaruRomano2024}*{Conjecture 9.7} to Conjecture \ref{conj:main2} predicts that the diagram \eqref{eqn:diagram} commutes, but only up to roots of unity. However, one can show that the statement fails, for example, when $G$ has type $E_6$, the parahoric subgroup $K$ has reductive quotient $\overline{K}$ of type $3A_2$ and $u\in G^\vee$ is a unipotent element of type $D_4$. See Remark \ref{rem:counterexample} for a detailed description.
+    
+    When one introduces the Chevalley involution, we expect that no roots of unity appear for any group. In addition, since Chevalley involutions are inner automorphisms for types $A_1$, $B_n$, $C_n$, $D_{2k}$, $E_7$, $E_8$, $F_4$ and $G_2$, our modified Fourier transform coincides with the original construction of Aubert--Ciubotaru--Romano. Our conjecture therefore strengthens theirs by predicting that the compatibility holds without introducing roots of unity. Thus, Conjecture \ref{conj:main2} holds for $G=\SO_{2n+1}$ by the work of Moeglin--Waldspurger \cite{MoglinWaldspurger2003}, for $G=G_2$ by the work of Ciubotaru--Opdam \cite{CiubotaruOpdam2010} and for $G=\Sp_4$ by the work of Aubert--Ciubotaru--Romano \cite{AubertCiubotaruRomano2024}. 
 \end{remark}
 
 In general, the main difficulty of the above conjecture relies on the computation of the unipotent parahoric restriction maps $\res^K_{\un}$. The space $R_{\un}(G)$ has a natural basis in terms of the geometry of the dual group $G^\vee$, while irreducible characters $R_{\un}(\overline{K})$ are parametrized by Lusztig's labels, often of combinatorial flavour. The connection between these parametrizations is deep, and we devote the next section to discuss this in detail for Iwahori-spherical representations. We also give a brief discussion on the computation of this map for non-Iwahori-spherical representations. We closely follow Reeder's discussion in \cite{Reeder2000}*{\S8,9}.
 
-\subsection{Action of the fundamental group}
+\subsection{The fundamental group action and the Chevalley involution}
 
 Let $\mathcal{G}_{\ad}$ be the adjoint group of the simple algebraic $F$-group $\mathcal{G}$ split over $F$ and let $G_{\ad}=\mathcal{G}_{ad}(F)$ be the adjoint group of $F$. The natural short exact sequence of algebraic groups 
 $$1\longrightarrow Z(\mathcal{G})\longrightarrow\mathcal{G}\xrightarrow{\ \eta\ }\mathcal{G}_{\ad}\longrightarrow1$$
@@ -188,8 +191,10 @@ Next, we note that $Z_{G^\vee}(x)=Z_{Z_{G^\vee}(s)}(u)$ and therefore $A_x=\pi_0
 $$Z_{G^\vee}(x)\hookrightarrow Z_{G^\vee}(s) \twoheadrightarrow R_s,\quad\text{descending to the map}\quad A_x\xrightarrow{\ \lambda_x\ } R_s,$$
 whose kernel is $A^s_u:=\pi_0(Z_{M^\vee}(u))$ and whose image is the subgroup
 $$R_s(u)=\left\{r\in R_s\ |\ r\cdot\mathcal{O}_u^{M^\vee}=\mathcal{O}_u^{M^\vee}\right\}.$$
-We therefore obtain a (split) short exact sequence
-$$1\longrightarrow A_u^s\longrightarrow A_x \xrightarrow{\ \lambda_x\ } R_s(u)\longrightarrow 1,$$
+We therefore obtain a short exact sequence
+\begin{equation}\label{eqn:component_group}
+    1\longrightarrow A_u^s\longrightarrow A_x \xrightarrow{\ \lambda_x\ } R_s(u)\longrightarrow 1,
+\end{equation}
 and by composing with $\lambda_x$ we obtain a map
 \begin{align}
     \tau_x:G_\ad/G&\longrightarrow \Hom(A_x,\CC^\times),\\
@@ -197,18 +202,18 @@ and by composing with $\lambda_x$ we obtain a map
 \end{align}
 We note that, by construction, $\tau_x(g)|_{A^s_u}=1$ for all $g\in G_\ad/G$. By \cite{Solleveld2020}*{Theorem 2.10}, the action of $G_\ad/G$ on the Langlands parameters is given by
 $$\mathrm{Ad}(g)^*\pi(x,\phi)=\pi(x,\phi\otimes\tau_x(g)^{-1}).$$
-Next, we study in more detail the structure of the group $G_\ad/G$. By the discussion above, it is naturally isomorphic to $T_\ad/T$. Let $\nu_F:F^\times\to\ZZ$ be the normalizer valuation on $F$, and consider the canonical homomorphism
+Next, we study in more detail the structure of the group $G_\ad/G$. By the discussion above, it is naturally isomorphic to $T_\ad/T$. Let $\nu_F:F^\times\to\ZZ$ be the normalized valuation on $F$, and consider the canonical homomorphism
 \begin{align*}
     \nu_{T_\ad}:T_\ad&\longrightarrow \Hom(X^*(T_\ad),\ZZ)=X_*(T_\ad)=P^\vee,\\
     t&\longmapsto (\chi\longmapsto\nu_F(\chi(t))),
 \end{align*}
-where $P^\vee$ is the coweight lattice. The fundamental group of $G_\ad$ is defined as $\Omega:=P^\vee/Q^\vee$, where $Q^\vee=X_*(T)$ is the coroot lattice, and the map $\nu_{T_\ad}$ naturally induces the Kottowitz homomorphism
+where $P^\vee$ is the coweight lattice. The fundamental group of $G_\ad$ is defined as $\Omega:=P^\vee/Q^\vee$, where $Q^\vee=X_*(T)$ is the coroot lattice, and the map $\nu_{T_\ad}$ naturally induces the Kottwitz homomorphism
 $$\kappa_T:T_\ad/T \xtwoheadrightarrow{} \Omega$$
 fitting in the (split) short exact sequence 
 $$1\longrightarrow T_\ad(\mathcal{O}_F)/\eta(T(\mathcal{O}_F))\longrightarrow T_\ad/T\xrightarrow{\ \kappa_T\ }\Omega\longrightarrow 1.$$
-The splitting on this short exact sequence is not canonical; it depends on a choice of uniformizer. Moreover, the action of any $t\in T_\ad(\mathcal{O}_F)$ on the Langlands parameters is trivial by \cite{Solleveld2020}*{Lemma 7.5}, and therefore the map $\tau_x$ factors through the Kottowitz homomorphism $\kappa:G_\ad/G\twoheadrightarrow\Omega$, finally giving a map
+The splitting on this short exact sequence is not canonical; it depends on a choice of uniformizer. Moreover, the action of any $t\in T_\ad(\mathcal{O}_F)$ on the Langlands parameters is trivial by \cite{Solleveld2020}*{Lemma 7.5}, and therefore the map $\tau_x$ factors through the Kottwitz homomorphism $\kappa:G_\ad/G\twoheadrightarrow\Omega$, finally giving a canonical map
 $$\overline{\tau}_x:\Omega\longrightarrow\Hom(A_x,\CC^\times)$$
-such that $\mathrm{Ad}(\omega)^*\pi(x,\phi)=\pi(x,\phi\otimes\overline{\tau}_x(\omega)^{-1})$ for all $\omega\in\Omega$. 
+such that $\mathrm{Ad}(\omega)^*\pi(x,\phi)=\pi(x,\phi\otimes\overline{\tau}_x(\omega)^{-1})$ for all $\omega\in\Omega$. Thus, the fundamental group $\Omega$ has a natural action on $\Irr_{\un}(G)$ given by the map $\overline{\tau}_x$ above.
 
 \begin{lemma}\label{lem:action_on_Pi}
     Let $u\in G^\vee$ unipotent and let $(s,h)\in\mathcal{Y}(\Gamma_u)_{\mathrm{ell}}$ be an elliptic pair. For every $\omega\in\Omega$, 
@@ -217,7 +222,7 @@ such that $\mathrm{Ad}(\omega)^*\pi(x,\phi)=\pi(x,\phi\otimes\overline{\tau}_x(\
 \begin{proof}
     This follows by direct computation; indeed
     \begin{align*}
-        \mathrm{Ad}(\omega)^*\Pi(u,s,h)&=\sum_{\phi\in\widehat{A_{us}}}\phi(h)\mathrm{Ad}(w)^*\pi(us,\phi)=\\
+        \mathrm{Ad}(\omega)^*\Pi(u,s,h)&=\sum_{\phi\in\widehat{A_{us}}}\phi(h)\mathrm{Ad}(\omega)^*\pi(us,\phi)=\\
         &=\sum_{\phi\in\widehat{A_{us}}}\phi(h)\pi(us,\phi\otimes\overline{\tau}_{us}(\omega)^{-1})=\\
         &=\sum_{\psi\in\widehat{A_{us}}}(\psi\otimes\overline{\tau}_{us}(\omega))(h)\pi(us,\psi)=\overline{\tau}_{us}(\omega)(h)\Pi(u,s,h).
     \end{align*} 
@@ -232,23 +237,31 @@ so each $\omega\in\Omega$ induces a character $\chi_\omega:Z(G^\vee_{\scn})\to\C
     \overline{\tau}_{us}(\omega)(h)=\chi_\omega(c_s(h)).
 \end{equation}
 With this expression, we can prove an important identity.
-\begin{proposition}\label{prop:identity_tau}
+\begin{lemma}\label{prop:identity_tau}
     Fix a unipotent element $u\in G^\vee$ and let $(s,h)\in\mathcal{Y}(\Gamma_u)_{\mathrm{ell}}$ be an elliptic pair. If $C:G^\vee\to G^\vee$ is a Chevalley involution, then for all $\omega\in\Omega$, the identity
     \begin{equation}
         \overline{\tau}_{us}(\omega)(h)=\overline{\tau}_{C(uh)}(\omega)(C(s))
     \end{equation}
     holds.
-\end{proposition}
+\end{lemma}
 \begin{proof}
-    
+    If $\tilde{s},\tilde{h}\in G^\vee_{\scn}$ are lifts of $s,h\in G^\vee$, then $c_s(h)=[\tilde{s},\tilde{h}]=[\tilde{h},\tilde{s}]^{-1}=c_h(s)^{-1}$. On the other hand the Chevalley involution $C:G^\vee\to G^\vee$ has a lift $\tilde{C}:G^\vee_{\scn}\to G^\vee_{\scn}$ such that $C\circ\eta^\vee=\eta^\vee\circ\tilde{C}$. The lift $\tilde{C}$ is also a Chevalley involution and, in particular, $\tilde{C}(z)=z^{-1}$ for all $z \in Z(G^\vee_{\scn})$ since $Z(G^\vee_{\scn})$ is contained in every maximal torus of $G^\vee_{\scn}$. Thus,
+    \begin{align*}
+        \overline{\tau}_{C(uh)}(\omega)(C(s))&=\chi_\omega(c_{C(h)}(C(s)))=\chi_\omega([\widetilde{C(h)},\widetilde{C(s)}])=\\
+        &=\chi_\omega([\tilde{C}(\tilde{h}),\tilde{C}(\tilde{s})])=\chi_\omega(\tilde{C}([\tilde{h},\tilde{s}]))=\\
+        &=\chi_\omega([\tilde{h},\tilde{s}]^{-1})=\chi_\omega([\tilde{s},\tilde{h}])=\overline{\tau}_{us}(\omega)(h),
+    \end{align*}
+    as desired.
 \end{proof}
 
-
-Furthermore, the fundamental group $\Omega$ can be naturally embedded inside the automorphism group of the extended Dynkin diagram of $G$. By composing with inner automorphisms if necessary, we may assume that $\mathrm{Ad}(\omega)$ acts on $G$ by permuting simple root spaces according to the automorphism of the Dynkin diagram it is associated with. In particular, if $J\subsetneq S_{\aff}$ and $\omega\in\Omega$, the map $\mathrm{Ad}(\omega)^*$ induces an isomorphism $\overline{K}_J\xrightarrow{\sim} \overline{K}_{\omega(J)}$ and 
+Furthermore, the fundamental group $\Omega$ has natural representatives inside $G_\ad$ so that its adjoint action on $G$ transforms root subspaces according to a symmetry of the extended Dynkin diagram. More concretely, the choice of split maximal torus $T_\ad$ gives a natural embedding $\Omega\hookrightarrow\widetilde{W}$, where $\widetilde{W}=N_{G_\ad}(T_\ad)(F)/T_{\ad}(\mathcal{O}_F)$ is the extended affine Weyl group and $\Omega$ is identified with the fundamental alcove stabilizer of $\widetilde{W}$. Now, for each $\omega\in\Omega$, choose a representative $n_\omega\in N_{G_\ad}(T_\ad)\subset G_\ad$ such that its image under $N_{G_\ad}(T_\ad)\twoheadrightarrow\widetilde{W}$ is $\omega$. Each $\omega$ induces an automorphism of the affine Dynkin diagram, which we also denote by $\omega$. We then have that 
+$$n_\omega K_J n_\omega^{-1}=K_{\omega(J)},\quad\text{ for all } J\subsetneq S_\aff,$$
+and in particular $\mathrm{Ad}(\omega)^*:=\mathrm{Ad}(n_\omega)^*$ induces an isomorphism $\alpha_\omega:\overline{K}_J\xrightarrow{\sim} \overline{K}_{\omega(J)}$ and 
 \begin{equation}\label{eqn:Omega_action}
-    \res_{\un}^{K_J}\mathrm{Ad}(\omega)^*\Pi(u,s,h)\cong\res_{\un}^{K_{\omega(J)}}\Pi(u,s,h).
+    \res_{\un}^{K_J}\mathrm{Ad}(\omega)^*\Pi(u,s,h)\cong\res_{\un}^{K_{\omega(J)}}\Pi(u,s,h),
 \end{equation}
-\begin{proposition}\label{prop:omega_action}
+where the parahoric restrictions are identified through a pullback along $\alpha_\omega$. Since Lusztig's nonabelian Fourier transform is natural under isomorphisms of finite reductive groups, the following result holds.
+\begin{proposition}[Equivariance of Fourier compatibility under $\Omega$]\label{prop:omega_action}
     Let $G$ be a simple, split $p$-adic group of simply connected type. Suppose that the diagram \eqref{eqn:diagram} commutes for the parahoric subgroup $K_J$ where $J\subsetneq S_\aff$. Then, for any $\omega\in\Omega$, the diagram also commutes for the parahoric $K_{\omega(J)}$.
 \end{proposition}
 \begin{proof}
@@ -261,36 +274,6 @@ Furthermore, the fundamental group $\Omega$ can be naturally embedded inside the
         &=\FT^{K_J}_{\un}\circ\res^{K_J}_{\un}\mathrm{Ad}(\omega)^*\Pi(u,s,h)=\FT^{K_{\omega(J)}}_{\un}\circ\res^{K_{\omega(J)}}_{\un}\Pi(u,s,h).
     \end{align*}
 \end{proof}
-\iffalse
-\begin{remark}\label{rem:condition}
-    We note that condition \eqref{eqn:condition} holds when $s=1$ (or $h=1$ by symmetry). Indeed, $C(1)=1$ so $\overline{\tau}_{C(uh)}(\omega)(1)=1$. On the other hand, when $s=1$, $R_s$ is trivial so $A_x=A_u^s$ and therefore $\overline{\tau}_u(\omega)$ are all trivial characters. 
-\end{remark}
-\fi
-
-\newpage
-
-\iffalse
-Let us discuss the image of $\overline{\tau}_x$ in greater detail. Consider the dual map $\eta^\vee:G^\vee_{\scn}\rightarrow G^\vee$ and let $\tilde{u}$ be the unique unipotent lift of $u$ in the simply connected cover $G_{\scn}^\vee$ of $G^\vee$ and fix any lift $\tilde{s}$ of $s$ in $G_{\scn}^\vee$. Then $\tilde{x}=\tilde{s}\tilde{u}$ is a lift of $x$ in $G_{\scn}^\vee$. Since $\tilde{u}$ is the unique unipotent lift of $u$, the canonical map $Z_{G_{\scn}^\vee}(\tilde{u})\rightarrow Z_{G^\vee}(u)$ is surjective. While the map $Z_{G_{\scn}^\vee}(\tilde{s})\rightarrow M^\vee:=Z_{G^\vee}(s)^0$ is well-defined and surjective, the group $Z_{G^\vee}(s)$ may be disconnected, with component group isomorphic to $R$. Consider now the composition
-$$Z_{G_{\scn}^\vee}(\tilde{x})=Z_{Z_{G_{\scn}^\vee}(\tilde{s})}(\tilde{u})\twoheadrightarrow Z_{M^\vee}(u)\hookrightarrow Z_{Z_{G^\vee}(s)}(u)=Z_{G^\vee}(x).$$
-The first map is surjective (follows from the above observation) while the second map is clearly injective.
-Since $Z_{G^\vee}(s)/M^\vee\cong R_s$, we have that $Z_{G^\vee}(x)/Z_{M^\vee}(u)\cong R_s(u)$ by definition. Recall that $A_{\tilde{x}}$ and $A_x$ are the component groups of $Z_{G_{\scn}^\vee}(\tilde{x})$ and $Z_{G^\vee}(x)$, respectively, and let $A_x^0$ be the component group of $Z_{M^\vee}(u)$. It then follows that $A_x\cong A_x^0\rtimes R(u)$, and we have the short exact sequence 
-\begin{equation}\label{eqn:SES_comp}
-    1\rightarrow Z/(Z\cap Z_{G_{\scn}^\vee}(\tilde{x})^0)\rightarrow A_{\tilde{x}}\rightarrow A_x^0\rightarrow 1,
-\end{equation}
-which implies that there is a bijection $\phi\leftrightarrow\tilde{\phi}$ between irreducible representations of $A_x^0$ and irreducible representations of $A_{\tilde{x}}$ trivial on the centre $Z$. Since all $\tau_x(g)$ are trivial on $Z_{G^\vee}(s)^0$, it follows that all $\overline{\tau}_x(g)$ are trivial on $A_x^0$ and therefore they all arise as inflations of characters of $R(u)$. In other words, the homomorphism $\overline{\tau}_x(g)$ factors through  
-$$\overline{\tau}_x(g):G_{\ad}/G\longrightarrow\Hom(R(u),\CC^\times)\xrightarrow{\mathrm{inf}}\Hom(A_x,\CC^\times).$$
-The following result fully determines the image of $\overline{\tau}_x(g)$.
-\begin{lemma}
-    The map $\overline{\tau}_x:G_{\ad}/G\rightarrow\Hom(R(u),\CC^\times)$ is surjective. 
-\end{lemma}
-\begin{proof}
-    Given the Langlands parameter $(x,\phi)$ of $G$, we let $\tilde{x}\in G^\vee_{\scn}$ be as above and $\tilde{\phi}$ be the character of $A_{\tilde{x}}$ trivial on $Z(G^\vee_{\scn})$ obtained by restricting $\phi$ to $A_x^0$ and the pulling back to $A_{\tilde{x}}$ via \eqref{eqn:SES_comp}. Then $(\tilde{x},\tilde{\phi})$ is naturally a Langlands parameter for $G_{\ad}$. By \cite{Solleveld2020}*{Lemma 7.3}, the pullback 
-    $$\eta^*\pi(\tilde{x},\tilde{\phi})=\bigoplus_{\chi\in\widehat{A_x}}\Hom_{A_{\tilde{x}}}(\tilde{\phi},\tilde{\chi})\otimes\pi(x,\chi)=\bigoplus_{\rho\in\widehat{R(u)}}\pi(x,\phi\otimes\rho).$$
-    By standard Clifford theory, we know that $G_{\ad}$ must act transitively on the irreducible components of the right hand side, thus completing the proof.
-\end{proof}
-
-\newpage
-\fi
 
 \subsection{The \texorpdfstring{$\SL_n(F)$}{PDFstring} case} \label{subsec:SLn}
 
@@ -315,7 +298,7 @@ By the discussion above, $(s_{d\times m},\dot{w}_{d\times m}^k)$ is an elliptic 
 $$\Pi(u_{d\times m},s_{d\times m},\dot{w}^k_{d\times m})=\sum_{\ell\in\ZZ/d\ZZ}\zeta_d^{k\ell}\pi(x_{d\times m},\phi_\ell),$$
 where $x_{d\times m}=u_{d\times m}s_{d\times m}$ and $\phi_l(\dot{w}_{d\times m})=\zeta^\ell_d$. Note that we have used that $A_{x_{d\times m}}=\langle\dot{w}_{d\times m}\rangle\cong\ZZ/d\ZZ$.
 
-The standard Chevalley involution on $\PGL_n(\CC)$ is given by the inverse-transpose map $C(g)=(g^T)^{-1}$, and in particular $C(s_{d\times m})=s_{d\times m}^{-1}$ and $C(w_{d\times m})=w_{d\times m}$. Let $J_m$ be the standard $m$ by $m$ unipotent block in $PGL_m(\CC)$ and let $Y\in\PGL_m(\CC)$ be a matrix such that $Y(J_m^T)^{-1}Y^{-1}=J_m$. Then the matrix 
+The standard Chevalley involution on $\PGL_n(\CC)$ is given by the inverse-transpose map $C(g)=(g^T)^{-1}$, and in particular $C(s_{d\times m})=s_{d\times m}^{-1}$ and $C(w_{d\times m})=w_{d\times m}$ since $w_{d\times m}$ is an orthogonal matrix. Let $J_m$ be the standard $m$ by $m$ unipotent block in $PGL_m(\CC)$ and let $Y\in\PGL_m(\CC)$ be a matrix such that $Y(J_m^T)^{-1}Y^{-1}=J_m$. Then the matrix 
 \begin{equation*}
     X=\begin{pmatrix}
         Y & & & \\
@@ -336,3 +319,32 @@ satisfies that $XC(u_{d\times m})X^{-1}=u_{d\times m}$, $Xs_{d\times m}^{-1}X^{-
 \begin{proof}
     According to \eqref{eqn:FourierSLn}, the dual nonabelian Fourier transform $\FT^\vee_{\mathrm{ell}}$ is the identity automorphism on $R_{\un,\mathrm{ell}}(G)$. On the other hand, for each $K\in\max(G)$, the reductive quotient $\overline{K}$ is isomorphic to $\SL_n(\FF_q)$, so $\FT^{\cpt}_{\un}$ is also the trivial automorphism on each $R_{\un}(\overline{K})$. The result follows.
 \end{proof}
+
+\begin{remark}
+    This calculation contrasts with the original dual Fourier transform of Aubert--Ciubotaru--Romano, which acts on the elliptic unipotent space $R_{\un,\mathrm{ell}}(G)$ by flipping $\Pi(u_{d\times m}, s_{d\times m},\dot{w}_{d\times m}^{k})$ with $\Pi(u_{d\times m}, s_{d\times m},\dot{w}_{d\times m}^{-k})$. Since Lusztig's nonabelian Fourier transform $\FT^K_{\un}$ is the identity automorphism for all parahoric subgroups $K$, their compatibility with parahoric restriction requires certain roots of unity, whereas the Chevalley-modified transform is the identity and yields exact compatibility.
+\end{remark}
+
+
+
+\iffalse
+Let us discuss the image of $\overline{\tau}_x$ in greater detail. Consider the dual map $\eta^\vee:G^\vee_{\scn}\rightarrow G^\vee$ and let $\tilde{u}$ be the unique unipotent lift of $u$ in the simply connected cover $G_{\scn}^\vee$ of $G^\vee$ and fix any lift $\tilde{s}$ of $s$ in $G_{\scn}^\vee$. Then $\tilde{x}=\tilde{s}\tilde{u}$ is a lift of $x$ in $G_{\scn}^\vee$. Since $\tilde{u}$ is the unique unipotent lift of $u$, the canonical map $Z_{G_{\scn}^\vee}(\tilde{u})\rightarrow Z_{G^\vee}(u)$ is surjective. While the map $Z_{G_{\scn}^\vee}(\tilde{s})\rightarrow M^\vee:=Z_{G^\vee}(s)^0$ is well-defined and surjective, the group $Z_{G^\vee}(s)$ may be disconnected, with component group isomorphic to $R$. Consider now the composition
+$$Z_{G_{\scn}^\vee}(\tilde{x})=Z_{Z_{G_{\scn}^\vee}(\tilde{s})}(\tilde{u})\twoheadrightarrow Z_{M^\vee}(u)\hookrightarrow Z_{Z_{G^\vee}(s)}(u)=Z_{G^\vee}(x).$$
+The first map is surjective (follows from the above observation) while the second map is clearly injective.
+Since $Z_{G^\vee}(s)/M^\vee\cong R_s$, we have that $Z_{G^\vee}(x)/Z_{M^\vee}(u)\cong R_s(u)$ by definition. Recall that $A_{\tilde{x}}$ and $A_x$ are the component groups of $Z_{G_{\scn}^\vee}(\tilde{x})$ and $Z_{G^\vee}(x)$, respectively, and let $A_x^0$ be the component group of $Z_{M^\vee}(u)$. It then follows that $A_x\cong A_x^0\rtimes R(u)$, and we have the short exact sequence 
+\begin{equation}\label{eqn:SES_comp}
+    1\rightarrow Z/(Z\cap Z_{G_{\scn}^\vee}(\tilde{x})^0)\rightarrow A_{\tilde{x}}\rightarrow A_x^0\rightarrow 1,
+\end{equation}
+which implies that there is a bijection $\phi\leftrightarrow\tilde{\phi}$ between irreducible representations of $A_x^0$ and irreducible representations of $A_{\tilde{x}}$ trivial on the centre $Z$. Since all $\tau_x(g)$ are trivial on $Z_{G^\vee}(s)^0$, it follows that all $\overline{\tau}_x(g)$ are trivial on $A_x^0$ and therefore they all arise as inflations of characters of $R(u)$. In other words, the homomorphism $\overline{\tau}_x(g)$ factors through  
+$$\overline{\tau}_x(g):G_{\ad}/G\longrightarrow\Hom(R(u),\CC^\times)\xrightarrow{\mathrm{inf}}\Hom(A_x,\CC^\times).$$
+The following result fully determines the image of $\overline{\tau}_x(g)$.
+\begin{lemma}
+    The map $\overline{\tau}_x:G_{\ad}/G\rightarrow\Hom(R(u),\CC^\times)$ is surjective. 
+\end{lemma}
+\begin{proof}
+    Given the Langlands parameter $(x,\phi)$ of $G$, we let $\tilde{x}\in G^\vee_{\scn}$ be as above and $\tilde{\phi}$ be the character of $A_{\tilde{x}}$ trivial on $Z(G^\vee_{\scn})$ obtained by restricting $\phi$ to $A_x^0$ and the pulling back to $A_{\tilde{x}}$ via \eqref{eqn:SES_comp}. Then $(\tilde{x},\tilde{\phi})$ is naturally a Langlands parameter for $G_{\ad}$. By \cite{Solleveld2020}*{Lemma 7.3}, the pullback 
+    $$\eta^*\pi(\tilde{x},\tilde{\phi})=\bigoplus_{\chi\in\widehat{A_x}}\Hom_{A_{\tilde{x}}}(\tilde{\phi},\tilde{\chi})\otimes\pi(x,\chi)=\bigoplus_{\rho\in\widehat{R(u)}}\pi(x,\phi\otimes\rho).$$
+    By standard Clifford theory, we know that $G_{\ad}$ must act transitively on the irreducible components of the right hand side, thus completing the proof.
+\end{proof}
+
+\newpage
+\fi

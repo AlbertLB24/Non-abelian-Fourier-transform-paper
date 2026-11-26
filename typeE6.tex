@@ -1,6 +1,6 @@
 \section{The p-adic group of type \texorpdfstring{$E_6$}{PDFstring}}\label{sec:E6}
 
-In this section, we let $G=E_6(F)_{\scn}$ be the simple $p$-adic of type $E_6$ of simply connected type. Its affine Dynkin diagram is \begin{center}
+In this section, we let $G=E_6(F)_{\scn}$ be the simple $p$-adic group of type $E_6$ of simply connected type. Its affine Dynkin diagram is \begin{center}
     \begin{tikzpicture}[scale=1, baseline=-3pt, circ/.style={draw, circle, inner sep=2pt, minimum size=2.5mm}]
         \node[circ, label=above:$\alpha_1$] (1) at (0,0) {}; 
         \node[circ, label=above:$\alpha_3$] (2) at (1.5,0) {}; 
@@ -12,97 +12,130 @@ In this section, we let $G=E_6(F)_{\scn}$ be the simple $p$-adic of type $E_6$ o
         \draw (1)--(2) (2)--(3) (3)--(4) (4)--(5) (3)--(6) (6)--(7);
     \end{tikzpicture}
 \end{center}
-and its fundamental group is $\Omega\cong\ZZ/3\ZZ$. The group $G$ has $7$ conjugacy classes of open maximal open compact subgroups $K_i,\ i=0,1,\dots,6$, one for each $J_i=S_{\aff}\setminus\{\calpha_i\},\ i=0,1,\ldots,6$. In this section, we prove
+and its fundamental group is $\Omega\cong\ZZ/3\ZZ$. The group $G$ has $7$ conjugacy classes of maximal open compact subgroups $K_i,\ i=0,1,\dots,6$, one for each $J_i=S_{\aff}\setminus\{\calpha_i\},\ i=0,1,\ldots,6$. In this section, we prove
 \begin{theorem}\label{thm:E6sc}
     Let $G$ be a simple p-adic group of type $E_6$ of simply connected type. Then the diagram 
-    \[
+    \begin{equation}\label{eqn:diagram_e6}
         \begin{tikzcd}
             R_{\un,\mathrm{ell}}(G) \arrow[r, "\FT^\vee_{\mathrm{ell}}"] \arrow[d, "\res_{\un}^{\mathrm{cpt}}"] & R_{\un,\mathrm{ell}}(G) \arrow[d, "\res_{\un}^{\mathrm{cpt}}"] \\
             \bigoplus_{i=0}^6 R_{\un}(\overline{K}_i) \arrow[r, "(\FT^{K_i})_i"] & \bigoplus_{i=0}^6 R_{\un}(\overline{K}_i),
-        \end{tikzcd}
-    \]
-    commutes, up to roots of unity.
+        \end{tikzcd}        
+    \end{equation}
+
+    commutes.
 \end{theorem}
 
 
-The classes parametrized by $J_0,J_1,J_6$ and $J_2,J_3,J_5$ are conjugate under the action of $\Omega$, respectively, and in particular they have the same reductive type. By Proposition \ref{prop:omega_action}, conditional to the verification of condition \eqref{eqn:condition}, it is enough to prove the conjecture for the conjugacy classes of maximal open compact subgroups corresponding to $J_0$, $J_2$ and $J_4$. 
+Since $G$ is simply connected, the classes parametrized by $J_0,J_1,J_6$ and $J_2,J_3,J_5$ are conjugate under the action of $\Omega$, and in particular they have the same reductive type. By Proposition \ref{prop:omega_action}, it is enough to prove the conjecture for the conjugacy classes of maximal open compact subgroups corresponding to $J_0$, $J_2$ and $J_4$ whose reductive types are $E_6$, $A_5\times A_1$ and $A_2\times A_2\times A_2$, respectively.
 
-Next, we classify the elliptic pairs in $G^\vee=E_6(\CC)_{\ad}$. This classification is well known in the literature for $E_6(\CC)_{\scn}$, but for $E_6(\CC)_{\ad}$ is slightly more involved. For most unipotent elements $u\in G^\vee$, the reductive part $\Gamma_u$ of its centralizer is connected. When this is the case, there exists a precise description of the elliptic pairs in $\Gamma_u$.
-
-\begin{proposition}\cite{AubertCiubotaruRomano2024}*{Proposition 8.7}
-    Suppose that $\Gamma_u$ is connected. Then there is a bijection
-    $$\Gamma_u\backslash\mathcal{Y}(\Gamma_u)_{\textrm{ell}}\leftrightarrow W(\Gamma_u)\backslash\{(s,w)\ |\ s\in T\text{ is regular, } w\in W(\Gamma_u)\text{ is elliptic, }s\in T^w\},$$
-    where the map is obtained by conjugating an elliptic pair $(s,h)$ so that $s$ lies in a fixed torus $T$ of $\Gamma_u$ and $h$ is the lift of some $w\in W(\Gamma_u)$ such that $s\in T^w$.
-\end{proposition}
-
-With this in mind we can give a precise description of the elliptic pairs inside $G^\vee=E_6(\CC)_{\ad}$. We use the same notation as in Table \ref{tbl:F4_pairs}.
+The classification of elliptic pairs in $\widetilde{G^\vee}=E_6(\CC)_{\scn}$ is well-known in the literature but the classification for $G^\vee=E_6(\CC)_{\ad}$ is more involved. Table \ref{tbl:E6_pairs} contains the complete classification (with the same notation as in Table \ref{tbl:F4_pairs}), which we now prove. We list only those unipotent classes $u$ for which $\mathcal{Y}(\Gamma_u)_{\mathrm{ell}}$ is nonempty. We omit the case-by-case verification that the remaining unipotent classes do not contribute, and concentrate on the explicit classification of elliptic pairs for the classes appearing in the table\footnote{One can eliminate most remaining cases by observing that $\mathcal{Y}(\Gamma_u)_{\ell}$ is empty if either $Z(\Gamma_u)^0\neq 1$ or $\Gamma_u$ is a connected simply connected group (\cite{AubertCiubotaruRomano2024}*{Remark 8.8}). The two outstanding cases are when $u$ is either trivial or has type $A_1$, in which case $\Gamma_u$ is isomorphic to $E_6(\CC)_{\ad}$ or $\SL_6(\CC)/\mu_3$, respectively. These cases follow from direct calculations using \cite{AubertCiubotaruRomano2024}*{Proposition 8.7}, which we omit.}. For each unipotent class of $G^\vee$, we also calculate the action of $\FT^\vee_{\mathrm{ell}}$ on the virtual characters $\Pi(u,s,h)$ spanning $R_{\un,\mathrm{ell}}(G)$. 
 
 \begin{table}[ht]
     \centering
     \begin{tabular}{|c|c|c|c|c|c|}
         \hline
-        Unipotent & $\Gamma_u^0$ & $A_u$ & $|\Gamma_u\backslash\mathcal{Y}\mathcal(\Gamma_u)_{\text{ell}}|$ & $\mathcal{F}_{u}$ & $\Gamma_{\mathcal{F}_u}$ \\\hline
+        Unipotent & $\Gamma_u^0$ & $A_u$ & $|\Gamma_u\backslash\mathcal{Y}(\Gamma_u)_{\text{ell}}|$ & $\mathcal{F}_{u}$ & $\Gamma_{\mathcal{F}_u}$ \\\hline
         $E_6$ & $1$ & $1$ & $1$ & $\phi_{1,36}$ & $1$ \\\hline
         $E_6(a_1)$ & $1$ & $1$ & $1$ & $\phi_{6,25}$ & $1$ \\\hline
         $E_6(a_3)$ & $1$ & $S_2$ & $4$ & $\phi_{30,15}$ & $C_2$ \\\hline
         $D_4$ & $\PGL_3$ & $1$ & $2$ & $\phi_{24,12}$ & $1$ \\\hline
         $D_4(a_1)$ & $(\CC^\times)^2$ & $S_3$ & $12$ & $\phi_{80,7}$ & $S_3$ \\\hline
-        $A_2$ & $(\SL_3\times\SL_3)/\mu_3$ & $1$ & $2$ & $\phi_{30,3}$ & $C_2$\\\hline
+        $A_2$ & $(\SL_3\times\SL_3)/\mu_3$ & $C_2$ & $8$ & $\phi_{30,3}$ & $C_2$\\\hline
     \end{tabular}
     \caption{Elliptic pairs for $E_6(\CC)_{\ad}$}
     \label{tbl:E6_pairs}
 \end{table}
 
-Let us briefly describe the elliptic pairs above explicitly. When $\Gamma_u^0=\{1\}$ the description is straightforward. Next, consider the semisimple matrices 
+In order to describe all elliptic pairs explicitly, we consider the semisimple matrices
 $$s_3=\begin{pmatrix}
     1 & 0 & 0 \\
     0 & \zeta_3 & 0 \\
     0 & 0 & \zeta_3^2 
-\end{pmatrix}\quad\text{and}\quad w_3=\begin{pmatrix}
-    0 & 1 & 0\\
+\end{pmatrix},\  w_3=\begin{pmatrix}
     0 & 0 & 1\\
-    1 & 0 & 0
-\end{pmatrix}\quad\text{in }\SL_3(\CC).$$
+    1 & 0 & 0\\
+    0 & 1 & 0
+\end{pmatrix}\in\SL_3(\CC)\quad$$
+We also let $s_{3,3}=(s_3,s_3)$ and $w_{3,3}=(w_3,w_3)$ be matrices in $\SL_3(\CC)\times\SL_3(\CC)$. We shall abuse notation and denote their images in central quotients with the same symbols as necessary. The following result will be very useful in order to calculate the action of $\FT^\vee_{\ell}$ on the virtual characters.
 
-We also let $s_{3,3}=(s_3,s_3)$ and $w_{3,3}=(w_3,w_3)$ be matrices in $\SL_3\times\SL_3$. We abuse notation and denote their images in central quotients with the same symbols as necessary.
-
-When $u$ has type $D_4$, then $\Gamma_u\backslash\mathcal{Y}\mathcal(\Gamma_u)_{\text{ell}}=\{(s_3,w_3),(s_3,w_3^{-1})\}$ and $A_{us_3}=R(u)\cong C_3$, while if $u$ has type $A_2$, then $\Gamma_u\backslash\mathcal{Y}\mathcal(\Gamma_u)_{\text{ell}}=\{(s_{3,3},w_{3,3}),(s_{3,3},w_{3,3}^{-1})\}$ and $A_{us_{3,3}}=A_{us_{3,3}}^0\times R(u)\cong C_2\times C_3$. The remaining case when $u$ has type $D_4(a_1)$ is the most interesting. Then $\Gamma_u=(\CC^\times)^2\rtimes S_3$, where the $3$-cycle $(123)$ in $S_3$ acts by $(a,b)\mapsto(b,\frac{1}{ab})$ and the $2$-cycle $(12)$ acts by $(a,b)\mapsto(\frac{1}{b},\frac{1}{a})$. A lengthy computation then shows that $\Gamma_u$ has $12$ elliptic pairs up to conjugacy. To describe them, let 
-$$1=((1,1),e),\ z=((\zeta_3,\zeta_3),e),\ g_3=((1,1),(123))\in\Gamma_u.$$
-Then the $12$ elliptic pairs up to conjugacy are
-$\{(z^k,g_3),(g_3,z^k),(g_3,z^kg_3),(g_3,z^kg_3^{-1})\ |\ k=0,1,2\},$
-where
-$$A_u=A_u^0=S_3,\quad A_{uz}=R(u)=\langle g_3\rangle\cong C_3\quad\text{and}\quad A_{ug_3}=A_{ug_3}^0\times R(u)=\langle g_3\rangle\times\langle z\rangle\cong C_3\times C_3$$
-Thus, $R_{\un,\text{ell}}(G)$ is a $22$-dimensional vector space, and the proof of 
-\ref{thm:E6sc} relies again on an explicit computation of $\FT^\vee_{\mathrm{ell}}$ and the parahoric restriction maps
-$$\res_{\un}^{K_i}:R_{\un,\text{ell}}(G)\longrightarrow R_{\un}(\overline{K}_i),\ \text{ for } i=0,2,4.$$
-Next, we discuss the action of $\FT^\vee_{\mathrm{ell}}$ on the basis elements $\Pi(u,s,h)$. To this aim, let $C:G^\vee\to G^\vee$ be a Chevalley involution and let $T^\vee\subset G^\vee$ a maximal torus such that $C(t)=t^{-1}$ for all $t\in T^\vee$. When $u$ has type $E_6$, $E_6(a_1)$ and $E_6(a_3)$, all automorphisms of $\Gamma_u$ are inner, and therefore 
-$$\FT^\vee_{\mathrm{ell}}(\Pi(u,s,h))=\Pi(u,h,s).$$ 
-When $u$ has type $D_4$ or $D_4(a_1)$, we fix $L^\vee\subset G^\vee$ to be a standard Levi subgroup of type $D_4$ containing $T^\vee$. Since maximal tori in $\Gamma_u$ have rank two, the centre $Z(L^\vee)$ is a maximal torus of $\Gamma_u$ contained in $T^\vee$. In addition, the Chevalley involution acts by $C(\mathcal{X}_\alpha)=\mathcal{X}_{-\alpha}$ on root spaces, so it preserves $L^\vee$. Inside $L^\vee$, the element $u$ is either regular or subregular, so there exists some $l\in L^\vee$ such that $lC(u)l^{-1}=u$. Therefore, the map $\inn(l)\circ C:\Gamma_u\to\Gamma_u$ is a Chevalley involution since $\inn(l)(C(t))=t^{-1}$ for all $t\in Z(L^\vee)\subset T^\vee$. When $u$ has type $A_2$, an analogous argument shows that there is some $l$ in a standard Levi $L^\vee$ of type $A_2$ containing $T^\vee$ such that $\inn(l)\circ C$ is a Chevalley involution of $\Gamma_u$. In section \ref{subsec:SLn}, we showed that 
-\begin{align*}
-    \FT^\vee_{\mathrm{ell}}:\ &\Pi(D_4,s_3,w_3^{\pm1})\longmapsto\Pi(D_4,s_3,w_3^{\pm1}),\\
-    & \Pi(A_2,s_{3,3},w_{3,3}^{\pm1})\longmapsto\Pi(A_2,s_{3,3},w_{3,3}^{\pm1}).
-\end{align*}
-Finally, when $u$ has type $D_4(a_1)$, $\Gamma_u=(\CC^\times)^2\rtimes S_3$ and the automorphism $C_u(((a,b),\tau))=((\frac{1}{a},\frac{1}{b}),\tau)$ is a Chevalley involution. Thus, we have that $\FT^\vee_{\mathrm{ell}}$ swaps the basis vectors
-\begin{align*}
-    \Pi(u,1,g_3)\longleftrightarrow\Pi(u,g_3,1),\quad \Pi(u,z,g_3)&\longleftrightarrow\Pi(u,g_3,z^2),\quad\Pi(u,z^2,g_3)\longleftrightarrow\Pi(u,g_3,z),\\
-    \Pi(u,g_3,z^kg_3^{\pm1})&\longleftrightarrow\Pi(u,g_3,z^kg_3^{\pm1}),\quad k=0,1,2.
-    %\Pi(u,g_3,g_3^{\pm1})\longleftrightarrow\Pi(u,g_3,g_3^{\pm1}),\quad \Pi(u,g_3,zg_3^{\pm1})\longleftrightarrow\Pi(u,g_3,zg_3^{\pm1}),\quad\Pi(u,g_3,z^2g_3^{\pm1})\longleftrightarrow\Pi(u,g_3,z^2g_3^{\pm1}).
-\end{align*}
-\begin{lemma}
-    Condition \eqref{eqn:condition} holds for all $\omega\in\Omega$, $u\in G^\vee$ unipotent and $(s,h)\in\mathcal{Y}(\Gamma_u)_{\mathrm{ell}}$. In particular, if Diagram \eqref{eqn:diagram} commutes for parahoric subgroups $K_0,K_2$ and $K_4$, then Theorem \ref{thm:E6sc} holds.
+\begin{lemma}\label{lem:chevalley_Gamma}
+    Let $u\in G^\vee$ be a unipotent element of type $D_4$, $D_4(a_1)$ or $A_2$, and let $L^\vee$ be a minimal Levi subgroup containing $u$ (of type $D_4$ for the first two cases and $A_2$ for the last). Let $T^\vee$ be a maximal torus of
+    $L^\vee$, and let $C:G^\vee\to G^\vee$ be a Chevalley involution acting by inversion on $T^\vee$. Then there exists $l\in L^\vee$ such that $\inn(l)\circ C$ preserves $\Gamma_u$ and acts by inversion on a maximal torus of $\Gamma_u^\circ$.
 \end{lemma}
+
 \begin{proof}
-    If the ordered triple $(C(u),C(h),C(s))$ is conjugate to the ordered triple $(u,s,h)$, then condition \eqref{eqn:condition} holds trivially. On the other hand, by Remark \ref{rem:condition}, condition \eqref{eqn:condition} holds when either $s=1$ or $h=1$. By the classification of elliptic pairs above, it only remains to prove condition \eqref{eqn:condition} when $u$ has type $D_4(a_1)$ and $(s,h)\in\{(z,g_3),(z^2,g_3)\}$. \textcolor{red}{One can directly prove that, up to a choice of primitive third root of unity, $$\overline{\tau}_{uz}(\omega)(g_3)=\theta,\quad\text{and}\quad\overline{\tau}_{ug_3}(\omega)(z)=\theta^2,$$ from which the Lemma easily follows.}
+    Let $\mathfrak{l}^\vee$ be the Lie algebra of $L^\vee$, and choose an $\mathfrak{sl}_2$-triple $(e,h,f)$ in $\mathfrak{l}^\vee$ with $u=\exp(e)$, so that $\Gamma_u=Z_{G^\vee}(e,h,f).$ Since $C$ acts by inversion on $T^\vee$, it preserves $L^\vee$. Consequently, $(C(e),C(h),C(f))$ is another $\mathfrak{sl}_2$-triple in $\mathfrak{l}^\vee$.
+    In each of the three cases, $u$ and $C(u)$ are conjugate inside $L^\vee$. By the conjugacy theorem for $\mathfrak{sl}_2$-triples, there exists $l\in L^\vee$ such that
+    $$\inn(l)(C(e),C(h),C(f))=(e,h,f).$$
+    Thus $C':=\inn(l)\circ C$ preserves $\Gamma_u$.
+    Finally, since $u$ is distinguished in $L^\vee$, the connected centre $Z(L^\vee)^\circ$ is a maximal torus of $\Gamma_u^\circ$. Since $l\in L^\vee$ centralizes $Z(L^\vee)^\circ$, we have
+    $$C'(t)=C(t)=t^{-1}, \qquad t\in Z(L^\vee)^\circ.$$
+    This proves the assertion.
 \end{proof}
 
-Finally, let us describe the unipotent blocks and the Langlands parameters for $G$. There are $8$ unipotent blocks, $6$ of which are supercuspidal, one for each pair $(K_0,\sigma)$, where $K_0\cong E_6(\mathcal{O}_F)$ is a hyperspecial parahoric subgroup (there are three conjugacy classes in $G$) and $\sigma\in\{E_6[\theta],E_6[\theta^2]\}$ is a cuspidal unipotent representation of $E_6(\FF_q)$. The Hecke algebras $\cH(E_6(F),K_0,\sigma)\cong\CC$ so the block contains a unique Langlands parameter, which can be read from Lusztig's arithmetic-geometric tables (when $G$ is adjoint), combined with Solleveld's results (\cite{Solleveld2020}*{Lemma 7.3}).
+For the subsequent discussion, we fix a Chevalley involution $C:G^\vee\rightarrow G^\vee$ and we let $T^\vee\subset G^\vee$ be a maximal torus such that $C(t)=t^{-1}$ for all $t\in T^\vee$.
 
-The principal block contains all representations $\pi(us,\phi)$ such that $H(\mathcal{B}^u_s)^\phi\neq 0$ and the corresponding Hecke algebra $\cH(E_6(F),\mathcal{I},\mathbf{1})$ is the affine Hecke algebra of type $E_6$ of equal parameters. The parahoric restrictions are computed using the methods described in Section \ref{sec:parahoric_restriction}.
+\textbf{Distinguished unipotent.} When $u$ is a distinguished orbit, it has type $E_6$, $E_6(a_1)$ or $E_6(a_3)$. In these cases, $\Gamma_u^0=\{1\}$ and all automorphisms of $\Gamma_u$ are inner, so $\FT^\vee_{\mathrm{ell}}:\Pi(u,s,h)\mapsto\Pi(u,h,s)$ for any elliptic pair $(s,h)$ of $A_u$. 
 
-Finally, there is one intermediate Hecke algebra $\cH(E_6(F),D_4(\mathcal{O}_F),\sigma)$, where $\sigma$ is the unique cuspidal unipotent representation of $D_4(\FF_q)$. The only Langlands parameter we encounter corresponding to this Hecke algebra is $[A_1A_5,-]$, where $u$ has type $E_6(a_3)$, $s$ is the unique non-trivial semisimple element commuting with $u$ (of order $2$), and $\phi$ is non-trivial.
+\textbf{Unipotent Type $D_4$.} If $u$ has type $D_4$, then $\Gamma_u=\Gamma_u^0\cong\PGL_3(\CC)$. By the classification in \cite{AubertCiubotaruRomano2024}*{Lemma 13.1}, $\Gamma_u\backslash\mathcal{Y}(\Gamma_u)_{\text{ell}}=\{(s_3,w_3),(s_3,w_3^{-1})\}$ and moreover $A_{us_3}=R(u)\cong C_3$. To determine the action of $\FT^\vee_{\mathrm{ell}}$ on the virtual characters, we note Lemma \ref{lem:chevalley_Gamma} shows that there is some $l\in G^\vee$ such that $C'=\inn(l)\circ C$ is a Chevalley automorphism of $\Gamma_u=\PGL_3(\CC)$. By the results in Section \ref{subsec:SLn}, it follows that
+$$\FT^\vee_{\mathrm{ell}}:\ \Pi(D_4,s_3,w_3^{\pm1})\longmapsto\Pi(D_4,s_3,w_3^{\pm1}).$$ 
 
-We conclude this section with an explicit expression of the virtual characters $\Pi(u,s,h)$.
+\textbf{Unipotent Type $D_4(a_1)$.} If $u$ has type $D_4(a_1)$, then $\Gamma_u\cong(\CC^\times)^2\rtimes S_3$, where the $3$-cycle $(123)$ in $S_3$ acts by $(a,b)\mapsto(b,\frac{1}{ab})$ and the $2$-cycle $(12)$ acts by $(a,b)\mapsto(\frac{1}{b},\frac{1}{a})$. One can show that $\Gamma_u$ has $12$ elliptic pairs up to conjugacy (\cite{Ciubotaru2020}*{(2.19)}). The $12$ elliptic pairs up to conjugacy are
+$$\{(z^k,g_3),(g_3,z^k),(g_3,z^kg_3),(g_3,z^kg_3^{-1})\ |\ k=0,1,2\},$$
+where $1=((1,1),e)$, $z=((\zeta_3,\zeta_3),e)$ and $g_3=((1,1),(123))$. Moreover, the component groups are
+$$A_u=A_u^0=S_3,\quad A_{uz}=R(u)=\langle g_3\rangle\cong C_3\quad\text{and}\quad A_{ug_3}=A_{ug_3}^0\times R(u)=\langle g_3\rangle\times\langle z\rangle\cong C_3\times C_3.$$
+To determine the action of $\FT^\vee_{\mathrm{ell}}$ on the virtual characters, Lemma \ref{lem:chevalley_Gamma} shows that there is some $l\in G^\vee$ such that $\inn(l)\circ C:\Gamma_u\to\Gamma_u$ is a Chevalley automorphism. While it is not automatic that any two Chevalley automorphisms of $\Gamma_u$ differ only by an inner automorphism, since $\Gamma_u$ is disconnected, the next lemma show that this is indeed the case.
 
+\begin{lemma}
+    Any two Chevalley automorphisms of $\Gamma_u=(\CC^\times)^2\rtimes S_3$ differ by an inner automorphism.
+\end{lemma}
+\begin{proof}
+    The claim is equivalent to proving that any automorphism fixing a maximal torus pointwise is inner. Any automorphism $\phi$ of $(\CC^\times)^2\rtimes S_3$ fixing $(\CC^\times)^2$ acts trivially on the quotient $\Gamma_u/(\CC^\times)^2\cong S_3$ and is therefore determined by a $1$-cocycle $f\in Z^1(S_3,(\CC^\times)^2)$ by the formula $\phi((a,b),\tau)=((a,b)f(\tau),\tau)$, and $\phi$ is an inner automorphism if and only if $[f]\in H^1(S_3,(\CC^\times)^2)$ is the trivial class. Since $S_3=C_3\rtimes C_2$, the inflation-restriction exact sequence gives 
+    $$1\longrightarrow H^1(C_2,((\CC^\times)^2)^{C_3})\longrightarrow H^1(S_3,(\CC^\times)^2) \longrightarrow H^1(C_3,(\CC^\times)^2).$$
+    Since $((\CC^\times)^2)^{C_3}=\langle(\zeta_3,\zeta_3)\rangle\cong\mu_3$ and $C_2$ acts by inversion, $H^1(C_2,((\CC^\times)^2)^{C_3})=\{1\}$. On the other hand, the map $g_3-1:(a,b)\mapsto(\frac{b}{a},\frac{1}{ab^2})$ on $(\CC^\times)^2$ is an isogeny and therefore $H^1(C_3,(\CC^\times)^2)=\{1\}$, yielding $H^1(S_3,(\CC^\times)^2)=\{1\}$, as desired.
+\end{proof}
+
+This result implies that the Chevalley automorphism $\inn(l)\circ C$ differs by an inner automorphism from the involution $C_u:((a,b),\tau)\mapsto((\frac{1}{a},\frac{1}{b}),\tau)$ and therefore $\FT^\vee_{\mathrm{ell}}$ swaps the basis vectors
+\begin{equation*}
+    \Pi(u,1,g_3)\longleftrightarrow\Pi(u,g_3,1),\quad \Pi(u,z,g_3)\longleftrightarrow\Pi(u,g_3,z^2),\quad\Pi(u,z^2,g_3)\longleftrightarrow\Pi(u,g_3,z),
+\end{equation*}
+and fixes the remaining basis vectors $\Pi(u,g_3,z^kg_3^{\pm1})$, for $k=0,1,2$.
+
+\textbf{Unipotent Type $A_2$.} If $u$ has type $A_2$, then $\Gamma_u\cong((\SL_3(\CC)\times\SL_3(\CC))/\Delta(\mu_3))\rtimes C_2$, where $\Delta(\mu_3)=\langle\zeta_3(I,I)\rangle\subset\SL_3(\CC)\times\SL_3(\CC)$ is the central diagonal embedding, and $C_2=\langle\tau\rangle$ acts on $\Gamma_u^0$ by swapping both $\SL_3(\CC)$ components. We next classify the conjugacy classes of elliptic pairs inside $\Gamma_u$.
+\begin{lemma}
+    The group $\Gamma_u\cong((\SL_3(\CC)\times\SL_3(\CC))/\Delta(\mu_3))\rtimes \langle\tau\rangle$ has $8$ elliptic pairs up to conjugacy. A complete set of class representatives is
+    $$\Gamma_u\backslash\mathcal{Y}(\Gamma_u)_{\mathrm{ell}}=\left\{(s_{3,3},w_{3,3}^{\pm1}),(s_{3,3},w_{3,3}^{\pm1}\tau),(s_{3,3}\tau,w_{3,3}^{\pm1}),(s_{3,3}\tau,w_{3,3}^{\pm1}\tau)\right\}.$$ 
+\end{lemma}
+\begin{proof}
+    The classification of elliptic pairs $(s,h)$ in $\Gamma_u$ is divided into four cases depending on whether $s$ and $h$ lie in the connected component $\Gamma_u^0$ or $\Gamma_u^0\tau$. If they both lie in $\Gamma_u^0$, then $(s,h)$ is $\Gamma_u$-conjugate to one of $(s_{3,3},w_{3,3}^{\pm1})$ by a direct application of \cite{AubertCiubotaruRomano2024}*{Proposition 8.7}. 
+
+    For the remaining cases, we let $\widetilde{\Gamma_u}=(\SL_3(\CC)\times\SL_3(\CC))\rtimes\langle\tau\rangle\to\Gamma_u$ be the simply connected cover and $\tilde{s}$ and $\tilde{h}$ be lifts of $s$ and $h$, respectively. Since $s$ and $h$ commute, we have that $[\tilde{s},\tilde{h}]=\zeta_3^k(I,I)\in\Delta(\mu_3)$ for some $k=0,1,2$. If $s$ and $h$ both lie in $\Gamma_u^0\tau$, we let $\tilde{s}=(A,B)\tau$ and $\tilde{h}=(C,D)\tau$ be their lifts. By conjugating with $(1,A)$, we may assume that $A=1$ and therefore we obtain the relations $D=\zeta_3^kCB$ and $BC=\zeta_3^k D$. If $k=0$, then $B$, $C$ and $D$ are commuting matrices and, since $\tilde{s}^2=(B,B)$ and $\tilde{s}\tilde{h}=(D,BC)$, they are also semisimple. Thus, they can be simultaneously diagonalized, and so $Z_{\Gamma_u}(s,h)$ cannot be finite since it contains all pairs $(d,d)$ where $d$ is a diagonal matrix. When $k\neq0$, the relation $BC=\zeta_3^{2k}CB$ shows that $B$ and $C$ permute each others' eigenspaces and, since they both lie in $\SL_3(\CC)$, it forces their eigenvalues to be $1,\zeta_3,\zeta_3^2$. Thus, they can be simultaneously conjugated to $B=s_3$ and $C=w_3^{2k}$, with $D=\zeta_3^kCB=\zeta_3^kw_3^{2k}s_3$. Finally, the pair $((1,s_3)\tau,(w_3^{2k},\zeta_3^kw_3^{2k}s_3)\tau)$ can be shown to be $\Gamma_u$-conjugate to $(s_{3,3}\tau,w_{3,3}^k\tau)$, completing this case.
+
+    The last two cases are symmetric, so we may assume that $s\in\Gamma_u^0$ with lift $\tilde{s}=(A,B)$ and $h\in\Gamma_u^0\tau$ with lift $\tilde{h}=(C,D)\tau$. A simple calculation gives $Z_{\SL_3(\CC)\times\SL_3(\CC)}(\tilde{h})\cong Z_{\SL_3(\CC)}(CD)$ and since $\tilde{h}^2=(CD,DC)$ is semisimple, $Z_{\SL_3(\CC)}(CD)$ is a connected reductive subgroup of $\SL_3(\CC)$. Thus, if $\tilde{s}$ commutes with $\tilde{h}$ their common centralizer contains a torus of positive rank. Instead, if $[\tilde{s},\tilde{h}]=\zeta_3^k(I,I)$ for $k\neq 0$ then it follows that $A$ (resp. $B$) is $\SL_3(\CC)$-conjugate to $\zeta_3^{2k}A$ (resp. $\zeta_3^{2k}B$). Thus, $(A,B)$ is $\Gamma_u^0$-conjugate to $s_{3,3}$. Under this conjugation, one obtains that $C^{-1}s_3C=\zeta_3^k s_3$ and $D^{-1}s_3D=\zeta_3^k s_3$, and after clearing constants this shows that $(s,h)$ is conjugate to $(s_{3,3},w_{3,3}^k\tau)$.
+    
+    We also note that the $8$ commuting pairs above are elliptic. Indeed, for each commuting pair above, the squares of the representatives are either $(s_{3,3}^2,w_{3,3}^2)$ or $(s_{3,3}^2,w_{3,3})$. These pairs have finite common centralizer since they commute with $\tau$ and $Z_{\SL_3(\CC)}(s_3,w_3)$ is finite. Finally, we show that the $8$ elliptic pairs represent non-conjugate $\Gamma_u$-orbits. This follows directly from the fact that $\Gamma_u$-conjugation preserves the connected components $\Gamma_u$ and $\Gamma_u^0\tau$ and the commutator $[\tilde{s},\tilde{h}]$ of any two lifts of $s$ and $h$, together with the fact that $[s_{3,3},w_{3,3}^k]=\zeta_3^k(I,I)$ and $[s_{3,3},\tau]=[w_{3,3}^k,\tau]=(1,1)$ in $\SL_3(\CC)\times\SL_3(\CC)$.
+\end{proof}
+
+We note that $s_{3,3}$ is a semisimple element of order $3$, whose centralizer has component group $R_{s_{3,3}}=C_3$ and identity component of type $D_4$. As an element of $Z_{G^\vee}(s_{3,3})^0$, the unipotent element $u$ has type $(3311)$, so $R_{s_{3,3}}(u)=R_{s_{3,3}}=C_3$ and its centralizer has component group $R^{s_{3,3}}_u=C_2$, so $A_{us_{3,3}}\cong C_2\times C_3$ by \eqref{eqn:component_group}. On the other hand, $s_{3,3}\tau$ is a semisimple element of order $6$, whose centralizer also has component group $R_{s_{3,3}\tau}=C_3$ and identity component of type $4A_1$, and $u$ embeds as a regular unipotent element. In particular, $R_{s_{3,3}\tau}(u)=R_{s_{3,3}\tau}=C_3$ and its centralizer also has component group $R^{s_{3,3}\tau}_u=C_2$ so $A_{us_{3,3}\tau}\cong C_2\times C_3$ as well.
+
+To determine the action of $\FT^\vee_{\mathrm{ell}}$ on the virtual characters, Lemma \ref{lem:chevalley_Gamma} shows that there is some $l\in G^\vee$ such that $\inn(l)\circ C:\Gamma_u\to\Gamma_u$ is a Chevalley automorphism. Similarly to the previous case, any two Chevalley automorphisms of $\Gamma_u$ differ by an inner automorphism.
+
+\begin{lemma}
+    Any two Chevalley automorphisms of $\Gamma_u=(\SL_3(\CC)\times(\SL_3(\CC)))/\mu_3\rtimes \langle\tau\rangle$ differ by an inner automorphism.
+\end{lemma}
+\begin{proof}
+    Again, the claim is equivalent to proving that any automorphism fixing a maximal torus is inner. But any such automorphism is inner to some automorphism $\phi$ of $\Gamma_u$ fixing $\Gamma_u^0$, and $\phi$ is in turn determined by the image $\phi(\tau)=(A,B)\tau$ for some $(A,B)\in\Gamma_u^0$. From the identity $\tau^2=1$, we obtain that $B=\zeta_3^kA^{-1}$ for some $k\in\{0,1,2\}$, and since $(A,\zeta_3A^{-1})=(\zeta_3A,(\zeta_3A)^{-1})$ in $\Gamma_u^0$, we may consider without loss of generality that $B=A^{-1}$. By applying $\phi$ to the relation $\tau(C,D)\tau=(D,C)$ for any $(C,D)\in\Gamma_u^0$, we obtain the relation 
+    $$(A,A^{-1})(D,C)(A^{-1},A)=(D,C),\quad\text{which implies that}\quad (A,B)\in Z(\Gamma_u^0).$$
+    Therefore the obstruction to any two Chevalley automorphisms of $\Gamma_u$ to differ by an inner automorphism is controlled by $H^1(C_2,Z(\Gamma_u^0))=H^1(C_2,\mu_3)=\{1\}$, and the result follows.
+\end{proof}
+
+The above result implies that $\inn(l)\circ C$ differs by an inner automorphism from the involution $C_u:((x,y),\tau)\mapsto((x^{-T},y^{-T})\tau)$, and $\FT^\vee_{\mathrm{ell}}$ swaps the basis vectors 
+\begin{equation*}
+    \Pi(u,s_{3,3},w_{3,3}\tau)\longleftrightarrow\Pi(u,s_{3,3}\tau,w_{3,3}),\quad \Pi(u,s_{3,3},w_{3,3}^{-1}\tau)\longleftrightarrow\Pi(u,s_{3,3}\tau,w_{3,3}^{-1}),
+\end{equation*}
+and fixes the remaining basis $\Pi(u,s_{3,3},w_{3,3}^{\pm1})$ and $\Pi(u,s_{3,3}\tau,w_{3,3}^{\pm1}\tau)$.
+
+The above discussion shows that $R_{\un,\text{ell}}(G)$ is a $28$-dimensional vector space, spanned by the virtual characters 
 \begin{align*}
     \Pi(E_6,1,1)&=[E_6,1];\\
     \Pi(E_6(a_1),1,1)&=[E_6(a_1),1];\\
@@ -110,17 +143,52 @@ We conclude this section with an explicit expression of the virtual characters $
     \Pi(E_6(a_3),1,g_2)&=[E_6(a_3),+]-[E_6(a_3),-];\\
     \Pi(E_6(a_3),g_2,1)&=[A_1A_5,+]+[A_1A_5,-];\\
     \Pi(E_6(a_3),g_2,g_2)&=[A_1A_5,+]-[A_1A_5,-];\\
-    \Pi(D_4,s_3,w_3)&=[D_4(71),1]+\theta[D_4(71),\theta]+\theta^2[D_4(71),\theta^2];\\
-    \Pi(D_4,s_3,w_3^{-1})&=[D_4(71),1]+\theta^2[D_4(71),\theta]+\theta[D_4(71),\theta^2];\\
+    \Pi(D_4,s_3,w_3^{\pm1})&=[D_4(71),1]+\theta^{\pm1}[D_4(71),\theta]+\theta^{\pm2}[D_4(71),\theta^2];\\
     \Pi(D_4(a_1),1,g_3)&=[D_4(a_1),1]+[D_4(a_1),\varepsilon]-[D_4(a_1),r];\\
-    \Pi(D_4(a_1),z,g_3)&=[D_4(53),\mathbf{1}]+\theta[D_4(53),\theta]+\theta^2[D_4(53),\theta^2];\\
-    \Pi(D_4(a_1),z^2,g_3)&=\Pi(D_4(a_1),z,g_3^{-1})=[D_4(53),\mathbf{1}]+\theta^2[D_4(53),\theta]+\theta[D_4(53),\theta^2];\\
-    \Pi(D_4(a_1),g_3,z^kg_3^l)&=\sum_{0\leq i,j\leq 2}\theta^{il+jk}[3A_2,\theta^i\boxtimes\theta^j],\ k=0,1,2,\ l\in\{\pm1\};\\
-    \Pi(A_2,s_{3,3},w_{3,3})&=\sum_{0\leq i\leq 2} \theta^i([D_4(3311),\mathbf{1}\boxtimes\theta^i]+[D_4(3311),\epsilon\boxtimes\theta^i]);\\
-    \Pi(A_2,s_{3,3},w_{3,3}^{-1})&=\sum_{0\leq i\leq 2} \theta^i([D_4(3311),\mathbf{1}\boxtimes\theta^i]+[D_4(3311),\epsilon\boxtimes\theta^i]).\\
+    \Pi(D_4(a_1),z^k,g_3)&=[D_4(53),\mathbf{1}]+\theta^k[D_4(53),\theta]+\theta^{2k}[D_4(53),\theta^2],\ k=1,2;\\
+    \Pi(D_4(a_1),g_3,z^kg_3^l)&=\sum_{0\leq i,j\leq 2}\theta^{il+jk}[3A_2,\theta^i\boxtimes\theta^j],\ k=0,1,2,\ l\in\{0,\pm1\};\\
+    \Pi(A_2,s_{3,3},w_{3,3}^{\pm1})&=\sum_{0\leq i\leq 2} \theta^{\pm i}([D_4(3311),\mathbf{1}\boxtimes\theta^i]+[D_4(3311),\epsilon\boxtimes\theta^i]);\\
+    \Pi(A_2,s_{3,3},w_{3,3}^{\pm1}\tau)&=\sum_{0\leq i\leq 2} \theta^{\pm i}([D_4(3311),\mathbf{1}\boxtimes\theta^i]-[D_4(3311),\epsilon\boxtimes\theta^i]);\\
+    \Pi(A_2,s_{3,3}\tau,w_{3,3}^{\pm1})&=\sum_{0\leq i\leq 2} \theta^{\pm i}([4A_1,\mathbf{1}\boxtimes\theta^i]+[4A_1,\epsilon\boxtimes\theta^i]);\\
+    \Pi(A_2,s_{3,3}\tau,w_{3,3}^{\pm1}\tau)&=\sum_{0\leq i\leq 2} \theta^{\pm i}([4A_1,\mathbf{1}\boxtimes\theta^i]-[4A_1,\epsilon\boxtimes\theta^i]).
 \end{align*}
 
-    %[3A_2,\mathbf{1}\boxtimes\mathbf{1}]+\theta^l[3A_2,\theta\boxtimes\mathbf{1}]+\theta^{2l}[3A_2,\theta^2\boxtimes\mathbf{1}]+[3A_2,\mathbf{1}\boxtimes\theta]+[3A_2,\theta\boxtimes\theta]+\\
-    %&+[3A_2,\theta^2\boxtimes\theta]+[3A_2,\mathbf{1}\boxtimes\theta^2]+[3A_2,\theta\boxtimes\theta^2]+[3A_2,\theta^2\boxtimes\theta^2];\\
-    %\Pi(D_4(a_1),g_3,z)&=[3A_2,\mathbf{1}]+\theta[3A_2,\theta]+\theta^2[3A_2,\theta];\\
-    %\Pi(D_4(a_1),g_3,z^2)&=[3A_2,\mathbf{1}]+\theta^2[3A_2,\theta]+\theta[3A_2,\theta];\\
+Again, the proof of \ref{thm:E6sc} relies on an explicit computation of $\FT^\vee_{\mathrm{ell}}$ and the parahoric restriction maps
+$$\res_{\un}^{K_i}:R_{\un,\text{ell}}(G)\longrightarrow R_{\un}(\overline{K}_i),\ \text{ for } i=0,2,4,$$
+which we explicitly compute in Section \ref{sec:tables}.
+
+\begin{proof}[Proof of Theorem \ref{thm:E6sc}]
+    By Proposition \ref{prop:omega_action}, it is enough to prove that the diagram \ref{eqn:diagram_e6} commutes for $K_0, K_2$ and $K_4$. Since $\FT^{K_2}$ and $\FT^{K_4}$ are trivial, it is enough to show that the parahoric restrictions of $\Pi(u,s,h)$ and $\Pi(C(u),C(h),C(s))$ coincide. This can be easily verified using the explicit description of the action of $\FT^\vee_{\mathrm{ell}}$ on elliptic pairs and with the aid of Tables \ref{tbl:E6_K2_2} and \ref{tbl:E6_K4_2}.
+
+    On the other hand, $E_6(\FF_q)$ has three non-trivial unipotent families 
+    \begin{align*}
+        \{\phi_{80,7},\phi_{90,8},\phi_{20,10},\phi_{60,8}&,D_4[r],\phi_{10,9},E_6[\theta],E_6[\theta^2]\},\\
+        \{\phi_{30,15},\phi_{15,17},\phi_{15,16},D_4[\epsilon]\}&\text{ and }\{\phi_{30,3},\phi_{15,5},\phi_{15,4},D_4[\mathbf{1}]\},
+    \end{align*}
+    whose Fourier matrices, written with respect to the indicated ordering of the unipotent characters, are
+    \begin{equation*}
+    \frac{1}{6}\begin{pmatrix}
+        1 & 2 & 1 & 3 & 3 & 2 & 2 & 2 \\
+        2 & 4 & 2 & 0 & 0 & -2 & -2 & -2 \\
+        1 & 2 & 1 & -3 & -3 & 2 & 2 & 2 \\
+        3 & 0 & -3 & 3 & -3 & 0 & 0 & 0\\
+        3 & 0 & -3 & -3 & 3 & 0 & 0 & 0\\
+        2 & -2 & 2 & 0 & 0 & 4 & -2 & -2 \\
+        2 & -2 & 2 & 0 & 0 & -2 & 4 & -2 \\
+        2 & -2 & 2 & 0 & 0 & -2 & -2 & 4 
+    \end{pmatrix}
+    \quad\text{and}\quad
+    \frac{1}{2}\begin{pmatrix}
+        1 & 1 & 1 & 1 \\
+        1 & 1 & -1 & -1 \\
+        1 & -1 & 1 & -1 \\
+        1 & -1 & -1 & 1
+    \end{pmatrix}
+    \end{equation*}
+    Using Table \ref{tbl:E6_K0_2} we can explicitly verify that \ref{eqn:diagram_e6} commutes by calculating the parahoric restrictions of all $28$ basis vectors and their images under the nonabelian Fourier transforms. This completes the proof.
+\end{proof}
+
+\begin{remark}\label{rem:counterexample}
+    We conclude this section with an explicit counterexample to \cite{AubertCiubotaruRomano2024}*{Conjecture 9.7}. Indeed, when $u\in G^\vee$ is a unipotent element of type $D_4$, $\Gamma_u=\PGL_3(\CC)$ and the elliptic pairs up to $\Gamma_u$-conjugacy are $\{(s_3,w_3),(s_3,w_3^{-1})\}$. If we consider the parahoric subgroup $K_4$ whose reductive quotient has type $3A_2$, then $\FT^{K_4}$ is trivial, and the dual nonabelian Fourier transform in \cite{AubertCiubotaruRomano2024} swaps $\Pi(D_4,s_3,w_3)$ and $\Pi(D_4,s_3,w_3^{-1})$. The conjecture predicts that $\res^{K_4}_{\un}(\Pi(D_4,s_3,w_3))$ and $\res^{K_4}_{\un}(\Pi(D_4,s_3,w_3^{-1}))$ should be equal, up to roots of unity. In Table \ref{tbl:E6_K4}, we observe that the multiplicities of the three $\overline{K}_4$ representations $([\varepsilon\varepsilon r],[\varepsilon r\varepsilon],[r\varepsilon\varepsilon])$ of the parahoric restrictions of $[D_4(71),\mathbf{1}],[D_4(71),\theta]$ and $[D_4(71),\theta^2]$ are $(3,4,3),(4,3,3)$ and $(3,3,4)$, respectively. In particular, the coefficients for $\res^{K_4}_{\un}(\Pi(D_4,s_3,w_3))$ and $\res^{K_4}_{\un}(\Pi(D_4,s_3,w_3^{-1}))$ in the space $R_{\un}(\overline{K}_4)$ are $(\theta,1,\theta^2)$ and $(\theta^2,1,\theta)$, and these are not scalar multiples of one another.
+\end{remark}
+

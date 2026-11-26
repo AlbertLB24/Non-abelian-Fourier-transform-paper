@@ -1,0 +1,73 @@
+
+\subsection{Parahoric restriction for type \texorpdfstring{$G_2$}{PDFstring}}
+We end this section with the explicit calculation of the parahoric restrictions for some representations $\pi(x,\phi)$ of the $p$-adic group $G=G_2(F)$, highlighting the methods described above with a concrete example. This group is both simply connected and adjoint, with dual group $G^\vee=G_2(\CC)$. Let $\alpha_1,\alpha_2$ be a choice of simple roots with $\alpha_1$ short and let $\alpha_0=2\alpha_1+\alpha_2,\ \alpha^0=3\alpha_1+2\alpha_2$ be the highest short and long root, respectively. The affine Dynkin diagram of $G_2(F)$ is 
+\begin{center}
+    \begin{tikzpicture}[scale=1, baseline=-3pt, circ/.style={draw, circle, inner sep=2pt, minimum size=2.5mm}]
+        \node[circ, label=below:$\alpha^\vee_2$] (0) at (0,0) {}; 
+        \node[circ, label=below:$\alpha^\vee_1$] (1) at (1.5,0) {}; 
+        \node[circ, label=below:$-\alpha^\vee_0$] (2) at (3,0) {}; 
+        \draw (1)--(2);
+        \draw[double, double distance=2pt] (0) -- (1);
+        \draw (0.85,0.15) -- (0.65,0) -- (0.85,-0.15);% Arrow
+    \end{tikzpicture}
+\end{center}
+Thus $G_2(F)$ has $3$ classes of maximal parahoric subgroups $K_0$, $K_1$, $K_2$ corresponding to the subsets of affine simple roots $J_0=\{\alpha^\vee_1,\alpha^\vee_2\}, J_1=\{-\alpha^\vee_0,\alpha^\vee_2\}$ and $J_2=\{-\alpha^\vee_0,\alpha^\vee_1\}$ and with reductive types $G_2$, $A_1\times \tilde{A}_1$ and $A_2$, respectively. We now compute these parahoric restrictions for all representations $\pi(us,\phi)$ of $G=G_2(F)$, where $u$ is a subregular unipotent element of $G_2(\CC)$, labelled by $G_2(a_1)$. This is an interesting case since $u$ is a distinguished unipotent element and $\Gamma_u=A_u\cong S_3$. There are $8$ such representations, given by 
+$$\pi(G_2(a_1),1,\phi),\phi\in\{\mathbf{1},\varepsilon,r\},\quad\pi(G_2(a_1),g_2,\phi),\phi\in\{\mathbf{1},\varepsilon\},\quad\pi(G_2(a_1),g_3,\phi),\phi\in\{\mathbf{1},\theta,\theta^2\}.$$
+Lusztig's arithmetic-geometric correspondence directly implies that $4$ of them are unipotent supercuspidal representations of $G_2(F)$ given by 
+\begin{align*}
+    \pi(G_2(a_1),1,\epsilon)=\cInd_{K_0}^{G}G_2[1],\quad&\pi(G_2(a_1),g_2,\epsilon)=\cInd_{K_0}^{G}G_2[-1]\quad\text{and}\\
+    \quad\pi(G_2(a_1),g_3,\theta^k)=&\cInd_{K_0}^{G}G_2[\theta^k], k=1,2,
+\end{align*}
+while the remaining $4$ are Iwahori-spherical. 
+For the supercuspidal representations, their restrictions can be easily computed. By Frobenius reciprocity, their parahoric restrictions to $K_0$ are irreducible, while the remaining parahoric restrictions are $0$.
+
+To compute parahoric restriction of Iwahori-spherical representations, we recall that we work inside \textit{complex} Weyl group $W$ and consequently $s_0$ is as a short reflection along $\alpha_0$, while $s^0$ is the long reflection along $\alpha^0$. The unipotent element $u\in G^\vee=G_2(\CC)$ is subregular, so by Springer theory
+$$H^*(\mathcal{B}^u)^\mathbf{1}=H^0(\mathcal{B}^u)^\mathbf{1}+H^2(\mathcal{B}^u)^\mathbf{1}=\phi_{1,0}+\phi_{2,1},\quad\text{and}\quad H^*(\mathcal{B}^u)^r=H^0(\mathcal{B}^u)^r+H^2(\mathcal{B}^u)^r=\phi_{1,3}'$$
+as $W$-modules. On the other hand, $u$ is a regular unipotent element in $G^\vee_{g_2}=\GL_2(\CC)$ and $G^\vee_{g_3}=\SL_3(\CC)$, so $H^0(\mathcal{B}_{g_2}^u)$ and $H^0(\mathcal{B}_{g_3}^u)$ afford the trivial representations of $W_{g_2}=\langle s^0,s_1\rangle$ and $W_{g_3}=\langle s^0,s_2\rangle$ respectively, and
+$$\Ind_{W_{g_2}}^W\mathbf{1}=\phi_{1,0}+\phi_{2,2}\quad\text{and}\quad\Ind_{W_{g_3}}^W\mathbf{1}=\phi_{1,0}+\phi_{1,3}''.$$
+To obtain the parahoric restrictions to $K_0$, we note that all characters $\chi_t^{J_0}$ are trivial so it remains to twist by $\varepsilon=\phi_{1,6}$ (swapping $\phi_{1,0}\leftrightarrow\phi_{1,6}$ and $\phi_{1,3}'\leftrightarrow\phi_{1,3}''$) and then by the outer automorphism of $W$ exchanging short and long roots (swapping $\phi_{1,3}'\leftrightarrow\phi_{1,3}''$ only). 
+
+To compute the parahoric restrictions with respect to $K_1$ and $K_2$ in Table \ref{tbl:G2_restriction} we compute the remaining characters $\chi_t^J$. Using their properties above, one can check that all characters are trivial except for the pairs $(s,J)=(g_3,J_2)$ and $(s,J)=(g_2,J_1)$. When the characters are trivial, Lemma \ref{lem:mackey_restriction} and Alvis' tables immediately yield the results. The last two cases must be dealt with separately.
+\begin{itemize}
+    \item \textbf{Restriction of $\pi(G_2(a_1),g_3,1)$ to $K_{J_2}$.} In this case, $W_{J_2}=\langle s_0,s_1\rangle$ (where $s_0$ is the reflection along the highest short root) and $W_{g_3}=\langle s^0,s_2\rangle$ (where $s^0$ is the reflection along the highest root). Then $W_{g_3}\backslash W/W_{J_2}=\{1\}$, $W_{J_2,g_3}\cong C_3$ and $\chi_{g_3}^{J_2}$ is a primitive character. Thus, 
+    $$\Ind_{W_{J_2,g_3}}^{W_{J_2}}\chi_{g_3}^{J_2}=r.$$ 
+    \item \textbf{Restriction of $\pi(G_2(a_1),g_2,1)$ to $K_{J_1}$.} In this case, $W_{J_1}=\langle s_0,s_2\rangle$ and $W_{g_2}=\langle s^0,s_1\rangle$, so $W_{g_2}\backslash W/W_{J_1}=\{1,w\}$ has two elements. Then, $W_{J_1,g_2}\cong C_2$ with $\chi_{g_2}^{J_1}$ non-trivial character and $W_{J_1,g_2^w}=W_{J_1}$ with $\chi_{g_2^w}^{J_1}$ the trivial character. Thus,
+    $$\Ind_{W_{J_1,g_2}}^{W_{J_1}}\chi_{g_2}^{J_1}+\Ind_{W_{J_1,g_2^w}}^{W_{J_1}}\chi_{g_2^w}^{J_1}=\varepsilon\boxtimes\mathbf{1}+\mathbf{1}\boxtimes\varepsilon+\mathbf{1}\boxtimes\mathbf{1}.$$ 
+\end{itemize}
+
+Twisting by the sign character yields the desired result. The proof of Conjecture \ref{conj:main} is now just a matter of putting all the pieces together. The parahoric restrictions of the virtual characters $\Pi(u,s,h)$ can be computed by linearity from the parahoric restrictions of the representations $\pi(u,s,\phi)$, which are given in Table \ref{tbl:G2_restriction}. 
+\begin{table}[ht]
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        & $K_0\longrightarrow G_2$ & $K_1\longrightarrow A_1\times\tilde{A}_1$ & $K_2\longrightarrow A_2$ \\\hline
+        $\Pi(G_2,1,1)$ & $\phi_{1,6}$ & $\epsilon\boxtimes\epsilon$ & $\epsilon$ \\\hline
+        $\Pi(G_2(a_1),1,1)$ & $\phi_{2,1}+G_2[1]+2\phi_{1,3}'+\phi_{1,6}$ & $\mathbf{1}\boxtimes\epsilon+3\epsilon\boxtimes\mathbf{1}+\epsilon\boxtimes\epsilon$ & $3\epsilon+r$ \\\hline
+        $\Pi(G_2(a_1),1,g_2)$ & $\phi_{2,1}-G_2[1]+\phi_{1,6}$ & $\mathbf{1}\boxtimes\epsilon+\epsilon\boxtimes\mathbf{1}+\epsilon\boxtimes\epsilon$ & $\epsilon+r$ \\\hline
+        $\Pi(G_2(a_1),g_2,1)$ & $\phi_{2,2}+G_2[-1]+\phi_{1,6}$ & $\mathbf{1}\boxtimes\epsilon+\epsilon\boxtimes\mathbf{1}+\epsilon\boxtimes\epsilon$ & $\epsilon+r$ \\\hline
+        $\Pi(G_2(a_1),g_2,g_2)$ & $\phi_{2,2}-G_2[-1]+\phi_{1,6}$ & $\mathbf{1}\boxtimes\epsilon+\epsilon\boxtimes\mathbf{1}+\epsilon\boxtimes\epsilon$ & $\epsilon+r$ \\\hline
+        $\Pi(G_2(a_1),1,g_3)$ & $\phi_{2,1}+G_2[1]-\phi_{1,3}'+\phi_{1,6}$ & $\mathbf{1}\boxtimes\epsilon+\epsilon\boxtimes\epsilon$ & $r$ \\\hline
+        $\Pi(G_2(a_1),g_3,1)$ & $\phi_{1,3}''+G_2[\theta]+G_2[\theta^2]+\phi_{1,6}$ & $\mathbf{1}\boxtimes\epsilon+\epsilon\boxtimes\epsilon$ & $r$ \\\hline
+        $\Pi(G_2(a_1),g_3,g_3)$ & $\phi_{1,3}''+\theta G_2[\theta]+\theta^2 G_2[\theta^2]+\phi_{1,6}$ & $\mathbf{1}\boxtimes\epsilon+\epsilon\boxtimes\epsilon$ & $r$ \\\hline
+        $\Pi(G_2(a_1),g_3,g_3^{-1})$ & $\phi_{1,3}''+\theta^2 G_2[\theta]+\theta G_2[\theta^2]+\phi_{1,6}$ & $\mathbf{1}\boxtimes\epsilon+\epsilon\boxtimes\epsilon$ & $r$ \\\hline
+    \end{tabular}
+    \caption{Restrictions of $G_2$-representations $\pi(G_2(a_1),s,\phi)$}
+    \label{tbl:G2_restriction}
+\end{table}
+
+Finally, Lusztig's nonabelian Fourier transform acts trivially on every representation, except for the $G_2(\FF_q)$ family 
+$$\{\phi_{2,1},\phi_{1,3}',G_2[1],\phi_{2,2},G_2[-1],\phi_{1,3}'',G_2[\theta],G_2[\theta^2]\},$$
+where the action is given by the $8\times 8$ matrix
+\begin{equation*}
+    \begin{pmatrix}
+        \frac{1}{6} & \frac{1}{3} & \frac{1}{6} & \frac{1}{2} & \frac{1}{2} & \frac{1}{3} & \frac{1}{3} & \frac{1}{3} &\\
+        \frac{1}{3} & \frac{2}{3} & \frac{1}{3} & 0 & 0 & -\frac{1}{3} & -\frac{1}{3} & -\frac{1}{3} \\
+        \frac{1}{6} & \frac{1}{3} & \frac{1}{6} & -\frac{1}{2} & -\frac{1}{2} & \frac{1}{3} & \frac{1}{3} & \frac{1}{3} &\\
+        \frac{1}{2} & 0 & -\frac{1}{2} & \frac{1}{2} & -\frac{1}{2} & 0 & 0 & 0\\
+        \frac{1}{2} & 0 & -\frac{1}{2} & -\frac{1}{2} & \frac{1}{2} & 0 & 0 & 0\\
+        \frac{1}{3} & -\frac{1}{3} & \frac{1}{3} & 0 & 0 & \frac{2}{3} & -\frac{1}{3} & -\frac{1}{3} \\
+        \frac{1}{3} & -\frac{1}{3} & \frac{1}{3} & 0 & 0 & -\frac{1}{3} & \frac{2}{3} & -\frac{1}{3} \\
+        \frac{1}{3} & -\frac{1}{3} & \frac{1}{3} & 0 & 0 & -\frac{1}{3} & -\frac{1}{3} & \frac{2}{3} 
+    \end{pmatrix}
+\end{equation*}
+It is now a routine calculation to see that the square in Conjecture \ref{conj:main} commutes.
