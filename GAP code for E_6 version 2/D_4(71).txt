@@ -1,0 +1,49 @@
+# Parahoric restrictions of [D_4(71),__]
+# In this case, $u$ type $D_4$ and $s$ a 3-cycle, with $A_{us}=R_s(u)=C_3$
+
+W:=CoxeterGroup("E",6);;
+irrW:=Irr(CharTable(W));;
+WM:=ReflectionSubgroup(W,[2,3,4,5]);; # Type D_4
+irrWM:=Irr(CharTable(WM));;
+
+omega:=();
+for w in Elements(W) do
+if 1^w=6 and 6^w=72 and 72^w=1 and 3^w=5 and 5^w=2 and 2^w=3 and 4^w=4 then
+omega:=w;
+fi;
+od;
+
+s2:=Reflections(W)[2];;
+s3:=Reflections(W)[3];;
+s4:=Reflections(W)[4];;
+s5:=Reflections(W)[5];;
+
+Ws:=Subgroup(W,[s2,s3,s4,s5,omega]);;
+proj:=List(Elements(Ws),w->First([0,1,2],i->omega^i*w in WM));;
+eta:=List(proj,i->E(3)^i);;
+irrWs:=Irr(CharTable(Ws));;
+
+classesW:=ConjugacyClasses(W);;
+classesWM:=ConjugacyClasses(WM);;
+classesWs:=ConjugacyClasses(Ws);;
+
+conj_Ws_in_W:=List(Elements(Ws),w->First([1..25],i->w in classesW[i]));;
+conj_Ws_in_Ws:=List(Elements(Ws),w->First([1..23],i->w in classesWs[i]));;
+
+# Check the springer correspondence to get the WM-module structure of H(B^u_s)
+# u is regular in M 
+
+H_char:=irrWs[1].values;
+
+for k in [1..25] do
+rep:=Irr(CharTable(W))[k].values;
+total_plus:=0;
+total_eta:=0;
+total_eta2:=0;
+for j in [1..Size(Ws)] do
+total_plus:=total_plus+rep[conj_Ws_in_W[j]]*H_char[conj_Ws_in_Ws[j]];
+total_eta:=total_eta+rep[conj_Ws_in_W[j]]*H_char[conj_Ws_in_Ws[j]]*eta[j];
+total_eta2:=total_eta2+rep[conj_Ws_in_W[j]]*H_char[conj_Ws_in_Ws[j]]*eta[j]^2;
+od;
+Print(total_plus/Size(Ws), "  ", total_eta/Size(Ws), "  ", total_eta2/Size(Ws), "  ", CharTable(W).irredinfo[k].charname, "\n");
+od;

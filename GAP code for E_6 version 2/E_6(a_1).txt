@@ -1,0 +1,29 @@
+# Parahoric restrictions of [E_6(a_1),__]
+# In this case, $u$ is subregular and $s=1$, with $A_u=\{1\}$
+
+W:=CoxeterGroup("E",6);;
+WM:=ReflectionSubgroup(W,[1,2,3,4,5,6]);;
+Ws:=WM;
+
+classesW:=ConjugacyClasses(W);;
+classesWM:=ConjugacyClasses(WM);;
+
+conj_WM_in_W:=List(Elements(WM),w->First([1..25],i->w in classesW[i]));
+
+# Check the springer correspondence to get the WM-module structure of H(B^u_s)
+
+H_char:=Irr(CharTable(W))[1].values + Irr(CharTable(W))[4].values;
+
+for k in [1..25] do
+rep:=Irr(CharTable(W))[k].values;
+total:=0;
+for j in [1..Size(Ws)] do
+total:=total+rep[conj_WM_in_W[j]]*H_char[conj_WM_in_W[j]];
+od;
+Print(total/Size(Ws), "  ", CharTable(W).irredinfo[k].charname, "\n");
+od;
+
+
+
+
+

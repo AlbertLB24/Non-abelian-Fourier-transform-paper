@@ -37,7 +37,7 @@ In particular, if $\chi_\phi=\rho_{(x,\rho)}$, then $R_\phi=R_{(x,\rho)}$. Luszt
 \end{align*}
 The \textit{unipotent nonabelian Fourier transform} of $\GFr$ on the space $R_{\un}(\GFr)=\oplus_{\mathcal{U}\subseteq\Irr_{\un}(\GFr)}\CC[\mathcal{U}]$ is the map
 $$\FT^{\GFr}:=\bigoplus_{\mathcal{U}\subset\Irr_{\un}(\GFr)}\FT_{\Gamma_\mathcal{U}},$$
-and it satisfies many interesting properties. Most importantly, it is a self-Hermitian involution with respect to the standard inner product of characters and, in addition, $$\FT^{\GFr}(\chi_\phi)=R_\phi\footnote{For the $E_7$ or $E_8$ families mentioned above, this equality only holds up to sign, but we will not discuss this further as this is beyond of the scope of this paper.}.$$ More generally, it takes unipotent representations to the almost characters arising as traces of character sheaves on $\mathbb{G}$. Let us discuss some important examples that will be used in our tables in Section \ref{sec:tables}.
+and it satisfies many interesting properties. Most importantly, it is a self-Hermitian involution with respect to the standard inner product of characters and, in addition, $$\FT^{\GFr}(\chi_\phi)=R_\phi\footnote{For the $E_7$ or $E_8$ exceptional families mentioned above, where $\Delta\not\equiv1$, this equality needs to be modified, but we will not discuss this further as this is beyond of the scope of this paper.}.$$ More generally, it takes unipotent representations to the almost characters arising as traces of character sheaves on $\mathbb{G}$. Let us discuss some important examples that will be used in our tables in Section \ref{sec:tables}.
 
 \begin{example}
     When $\GG=\PGL_n(\overline{\FF_p})$ and $\Fr$ is the standard $q$-th power Frobenius, then $\GFr=\PGL_n(\FF_q)$ and $W\cong S_n$. In this case, one can show that $R_{\phi}=\chi_{\phi}$ for all $\phi\in\widehat{S_n}$ so, in particular, all families have a unique element and unipotent representations coincide with the principal series. Thus, unipotent representations of $\GFr$ are naturally by partitions of $n$, and we shall use this notation in the tables from Section \ref{sec:tables}.
@@ -52,7 +52,8 @@ and it satisfies many interesting properties. Most importantly, it is a self-Her
         \end{pmatrix}
     \end{equation*}
     with $0\leq\lambda_1<\lambda_2<\cdots<\lambda_{k+s}$, $0\leq\mu_1<\mu_2<\cdots<\mu_k$, with $\lambda_1$ and $\mu_1$ not both equal to zero, defect $s=1$ and rank $n$, where the rank of the symbol $\Lambda$ above is defined as 
-    $$\mathrm{rk}(\Lambda)=\sum_{i=1}^{k+s}\lambda_i+\sum_{j=1}^{k}\mu_j-\left(k+\frac{s-1}{2}\right)^2.$$    To account for the remaining unipotent representations of $\GFr$, we allow for symbols with positive odd defect $s$. Remarkably, Lusztig showed that two unipotent representations lie in the same family if and only if the unordered multiset $\{\lambda_1,\ldots,\lambda_{k+s},\mu_1,\dots,\mu_k\}$ coincide. See \cite{Carter1985}*{\S11.4 and \S13.8} for a complete overview of the theory.
+    $$\mathrm{rk}(\Lambda)=\sum_{i=1}^{k+s}\lambda_i+\sum_{j=1}^{k}\mu_j-\left(k+\frac{s-1}{2}\right)^2.$$    
+    We note that the bottom row might be empty, in which case $\lambda_1$ can be $0$. To account for the remaining unipotent representations of $\GFr$, we allow for symbols with positive odd defect $s$. Remarkably, Lusztig showed that two unipotent representations lie in the same family if and only if the unordered multiset $\{\lambda_1,\ldots,\lambda_{k+s},\mu_1,\dots,\mu_k\}$ coincide. See \cite{Carter1985}*{\S11.4 and \S13.8} for a complete overview of the theory.
 
     For example, there are $10$ double partitions of $n=3$ (see Table \ref{tbl:F4_K4_1}) and the two symbols $\theta_1=\begin{psmallmatrix}
             0 \ 1\ 2\ 3\\
@@ -106,7 +107,7 @@ and it satisfies many interesting properties. Most importantly, it is a self-Her
         \end{psmallmatrix}$ and $\theta_5=\begin{psmallmatrix}
             0 \ 1\ 4\\
             \ \ - \ \
-        \end{psmallmatrix}$ (see Table \ref{tbl:F4_K1_2}). Each of these representations belongs to a family of size $4$, with associated group $\Gamma\cong C_2$. As an example, the Fourier transform for these families is 
+        \end{psmallmatrix}$ (see Table \ref{tbl:F4_K1_2}). Each of these representations belongs to a family of size $4$, with associated group $\Gamma\cong C_2$. With respect to the ordered basis indexed by $(1,\mathbf{1}),(1,\varepsilon),(g,\mathbf{1}),(g,\varepsilon)$, where $g$ is the nonidentity element of $C_2$ and $\varepsilon$ is its nontrivial character, the Fourier transform for these families is given by
         $$\begin{pmatrix}
             1/2 & 1/2 & 1/2 & 1/2 \\
             1/2 & 1/2 & -1/2 & -1/2 \\

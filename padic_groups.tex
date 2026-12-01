@@ -25,7 +25,7 @@ $$1\longrightarrow U_c\longrightarrow K_c\longrightarrow \overline{K}_c\longrigh
 where $U_c$ is the pro-unipotent radical of $K_c$ and $\overline{K}_c$ is the group of $\FF_q$-rational points of a connected reductive group $\mathbf{\overline{K}_c}$. Since $K_{g\cdot c}=gK_cg^{-1}$ for all facets $c$ of $\mathcal{B}(G,F)$ and $g\in G$, conjugacy classes of parahoric subgroups are in bijection with $G$-orbits of facets in $\mathcal{B}(G)$. Furthermore, after fixing a set of simple affine roots $S_{\aff}$ of $G$ with corresponding fundamental alcove $\mathcal{C}_0$, there is a bijection
 \begin{align*}
     \{\text{Subsets }J\subsetneq S_{\aff}\}&\longleftrightarrow\{G\text{-orbits of facets in }\mathcal{B}(G)\}\longleftrightarrow\{\text{Conj. classes of parahoric subgroups}\}\\
-    J&\longmapsto c_J=\{x\in\overline{\mathcal{C}_0}\ |\ \langle\alpha,x\rangle\in\ZZ\iff\alpha\in J,\text{ for any }\alpha\in S_{\aff}\}\longmapsto K_{c_J}
+    J&\longmapsto c_J=\{x\in\overline{\mathcal{C}_0}\ |\ \alpha(x)=0,\ \alpha\in J\text{ and } \alpha(x)>0,\ \alpha\in S_{\aff}\setminus J\}\longmapsto K_{c_J}
 \end{align*}
 satisfying that $J_1\subseteq J_2$ if and only if $c_{J_2}\subset \overline{c_{J_1}}$ if and only if $K_{c_{J_1}}\subseteq K_{c_{J_2}}$. Throughout, we denote by $(K_J,U_J,\overline{K}_J)$ the parahoric subgroup corresponding to the facet $c_J$. In particular, maximal parahoric subgroups correspond to facets of minimal dimension and maximal subsets $J\subsetneq S_{\aff}$. When $G$ is simply connected, we recall that the set of maximal parahoric subgroups coincides with the set of maximal open compact groups. We define 
 $$\max(G):=\{K_J\ |\ J\subsetneq S_{\mathrm{aff}},\ |J|=|S_{\mathrm{aff}}|-1\}\cong G\backslash\{K_x\ |\ \{x\}\subset\mathcal{B}(G)\text{ a vertex}\}$$
@@ -110,7 +110,7 @@ The \textit{dual nonabelian Fourier transform} is a conjectural involution $\FT^
 \begin{equation*}
     \mathrm{EP}_G(\ ,\ ):R_{\un}(G)\times R_{\un}(G)\longrightarrow\CC,\quad (V,V')\longmapsto\sum_{i\geq0}(-1)^i\dim_{\CC}\Ext^i(V,V'),\text{ where }V,V'\in\Irr_{\un}(G),
 \end{equation*}
-and extended by linearity, and where $\Ext^i(V,V')$ are calculated in the category of smooth complex $G$-representations. Thus, the space $\overline{R}_{\un}(G)$ carries a natural non-degenerate pairing $\mathrm{EP}_G(\ ,\ )$. Similarly, for each $x\in G^\vee$ the space of virtual representations $R(A_x)$ carries a natural elliptic pairing $(\ ,\ )^{A_x}_{\mathrm{ell}}$ (see \cite{AubertCiubotaruRomano2024}*{\S8.1} for the definition), and we let $\overline{R}(A_x)$ be the quotient of $R(A_x)$ by the radical of the elliptic pairing. The arithmetic-geometric \eqref{eqn:arithmetic-geometric} induces an isometric isomorphism on the elliptic representation spaces
+and extended by linearity, and where $\Ext^i(V,V')$ are calculated in the category of smooth complex $G$-representations. Thus, the space $\overline{R}_{\un}(G)$ carries a natural non-degenerate pairing $\mathrm{EP}_G(\ ,\ )$. Similarly, for each $x\in G^\vee$ the space of virtual representations $R(A_x)$ carries a natural elliptic pairing $(\ ,\ )^{A_x}_{\mathrm{ell}}$ (see \cite{AubertCiubotaruRomano2024}*{\S8.1} for the definition), and we let $\overline{R}(A_x)$ be the quotient of $R(A_x)$ by the radical of the elliptic pairing. According to \cite{AubertCiubotaruRomano2026}*{Theorem 4.3}, the arithmetic-geometric correspondence \eqref{eqn:arithmetic-geometric} induces a linear isomorphism on the elliptic representation spaces
 \begin{equation}\label{eqn:LLC_unipotent_elliptic}
     \overline{\LLC}_{\un}:\bigoplus_{[x]\in \mathcal{C}(G^\vee)}\overline{R}(A_x)\longrightarrow\overline{R}_{\un}(G),
 \end{equation}
@@ -135,7 +135,7 @@ and let $\overline{\Pi}(u,s,h)$ be the corresponding images in $\overline{R}_{\u
     The elliptic unipotent representation space $R_{\un,\mathrm{ell}}(G)$ is the finite-dimensional subspace of $R_{\un}(G)$ spanned by virtual characters 
     $\{\Pi(u,s,h)\ |\ u\text{ unipotent,  }(s,h)\in\mathcal{Y}(\Gamma_u)_{\mathrm{ell}}\}.$
 \end{definition}
-Thus, the isomorphism \eqref{eqn:LLC_unipotent_elliptic} together with Proposition \ref{prop:elliptic_pairs} yields an isometric isomorphism
+Thus, the isomorphism \eqref{eqn:LLC_unipotent_elliptic} together with Proposition \ref{prop:elliptic_pairs} yields a linear isomorphism
 \begin{equation}
     R_{\un,\mathrm{ell}}(G)\longrightarrow\overline{R}_{\un}(G),\quad\Pi(u,s,h)\mapsto\overline{\Pi}(u,s,h)
 \end{equation}
@@ -149,7 +149,7 @@ Motivated by Lusztig's description of the nonabelian Fourier transform on commut
     \end{equation*}
     where $C:G^\vee\to G^\vee$ is a Chevalley involution of the complex dual group.
 \end{definition}
-We note that $\FT^\vee_{\mathrm{ell}}$ is a well-defined involution. A Chevalley involution induced an isomorphism $C:\Gamma_u\to\Gamma_{C(u)}$ and therefore $(C(h),C(s))\in\Gamma_{C(u)}\backslash\mathcal{Y}(\Gamma_{C(u)})_{\mathrm{ell}}$. Moreover, any two Chevalley involutions differ by an inner automorphism, so $\FT^\vee_{\mathrm{ell}}$ is independent on the choice of Chevalley involution. Finally, 
+We note that $\FT^\vee_{\mathrm{ell}}$ is a well-defined involution. The Chevalley involution $C$ sends the chosen $\mathfrak{sl}_2$-triple for $u$ to an $\mathfrak{sl}_2$-triple for $C(u)$, which is conjugate to any other such choice by $Z_{G^\vee}(C(u))$. Using the transported triple, $C$ induces an isomorphism $\Gamma_u\to\Gamma_{C(u)}$ and therefore $(C(h),C(s))\in\Gamma_{C(u)}\backslash\mathcal{Y}(\Gamma_{C(u)})_{\mathrm{ell}}$. Moreover, any two Chevalley involutions differ by an inner automorphism, so $\FT^\vee_{\mathrm{ell}}$ is independent on the choice of Chevalley involution. Finally, 
 $$(\FT^\vee_{\mathrm{ell}})^2(\Pi(u,s,h))=\Pi(C^2(u),C^2(s),C^2(h))=\Pi(u,s,h).$$
 %We are now ready to state the main conjecture for elliptic unipotent representations.
 \begin{conjecture}\label{conj:main2}
@@ -225,11 +225,11 @@ such that $\mathrm{Ad}(\omega)^*\pi(x,\phi)=\pi(x,\phi\otimes\overline{\tau}_x(\
         \mathrm{Ad}(\omega)^*\Pi(u,s,h)&=\sum_{\phi\in\widehat{A_{us}}}\phi(h)\mathrm{Ad}(\omega)^*\pi(us,\phi)=\\
         &=\sum_{\phi\in\widehat{A_{us}}}\phi(h)\pi(us,\phi\otimes\overline{\tau}_{us}(\omega)^{-1})=\\
         &=\sum_{\psi\in\widehat{A_{us}}}(\psi\otimes\overline{\tau}_{us}(\omega))(h)\pi(us,\psi)=\overline{\tau}_{us}(\omega)(h)\Pi(u,s,h).
-    \end{align*} 
+    \end{align*}
 \end{proof}
 
 In \cite{Solleveld2020}*{\S2.1}, Solleveld gives a general construction for the homomorphism $\overline{\tau}_x$ for each $x\in G^\vee$. In this setting of unramified Langlands parameters, we can give an explicit formulas that are very useful. Firstly, let $\eta^\vee:G^\vee_{\scn}\to G^\vee$ be the universal covering map of $G^\vee$. Fix some $u\in G^\vee$ unipotent and $(s,h)\in\mathcal{Y}(\Gamma_u)_{\mathrm{ell}}$. While $u$ has a unique unipotent lift $\tilde{u}\in G^\vee_{\scn}$, the semisimple elements $s$ and $h$ do not. Nevertheless, for any lifts $\tilde{s},\tilde{h}\in G^\vee_{\scn}$, the value of
-$$c_s(h):=[\tilde{s},\tilde{h}]=\tilde{s}\tilde{h}\tilde{s}^{-1}\tilde{h}^{-1}\in Z(G^\vee_{\scn})$$
+$$c_s(h):=[\tilde{h},\tilde{s}]=\tilde{h}\tilde{s}\tilde{h}^{-1}\tilde{s}^{-1}\in Z(G^\vee_{\scn})$$
 is independent of the choice of lifts. Finally, there is a natural identification
 $$\Omega\longleftrightarrow X^*(Z(G^\vee_{\scn}))=\Hom(Z(G^\vee_{\scn}),\CC^\times),$$
 so each $\omega\in\Omega$ induces a character $\chi_\omega:Z(G^\vee_{\scn})\to\CC^\times$. Then, Solleveld constructs
@@ -237,24 +237,35 @@ so each $\omega\in\Omega$ induces a character $\chi_\omega:Z(G^\vee_{\scn})\to\C
     \overline{\tau}_{us}(\omega)(h)=\chi_\omega(c_s(h)).
 \end{equation}
 With this expression, we can prove an important identity.
-\begin{lemma}\label{prop:identity_tau}
+\begin{proposition}\label{prop:identity_tau}
     Fix a unipotent element $u\in G^\vee$ and let $(s,h)\in\mathcal{Y}(\Gamma_u)_{\mathrm{ell}}$ be an elliptic pair. If $C:G^\vee\to G^\vee$ is a Chevalley involution, then for all $\omega\in\Omega$, the identity
     \begin{equation}
         \overline{\tau}_{us}(\omega)(h)=\overline{\tau}_{C(uh)}(\omega)(C(s))
     \end{equation}
     holds.
-\end{lemma}
+\end{proposition}
 \begin{proof}
-    If $\tilde{s},\tilde{h}\in G^\vee_{\scn}$ are lifts of $s,h\in G^\vee$, then $c_s(h)=[\tilde{s},\tilde{h}]=[\tilde{h},\tilde{s}]^{-1}=c_h(s)^{-1}$. On the other hand the Chevalley involution $C:G^\vee\to G^\vee$ has a lift $\tilde{C}:G^\vee_{\scn}\to G^\vee_{\scn}$ such that $C\circ\eta^\vee=\eta^\vee\circ\tilde{C}$. The lift $\tilde{C}$ is also a Chevalley involution and, in particular, $\tilde{C}(z)=z^{-1}$ for all $z \in Z(G^\vee_{\scn})$ since $Z(G^\vee_{\scn})$ is contained in every maximal torus of $G^\vee_{\scn}$. Thus,
+    If $\tilde{s},\tilde{h}\in G^\vee_{\scn}$ are lifts of $s,h\in G^\vee$, then $c_s(h)=[\tilde{h},\tilde{s}]=[\tilde{s},\tilde{h}]^{-1}=c_h(s)^{-1}$. On the other hand the Chevalley involution $C:G^\vee\to G^\vee$ has a lift $\tilde{C}:G^\vee_{\scn}\to G^\vee_{\scn}$ such that $C\circ\eta^\vee=\eta^\vee\circ\tilde{C}$. The lift $\tilde{C}$ is also a Chevalley involution and, in particular, $\tilde{C}(z)=z^{-1}$ for all $z \in Z(G^\vee_{\scn})$ since $Z(G^\vee_{\scn})$ is contained in every maximal torus of $G^\vee_{\scn}$. Thus,
     \begin{align*}
-        \overline{\tau}_{C(uh)}(\omega)(C(s))&=\chi_\omega(c_{C(h)}(C(s)))=\chi_\omega([\widetilde{C(h)},\widetilde{C(s)}])=\\
-        &=\chi_\omega([\tilde{C}(\tilde{h}),\tilde{C}(\tilde{s})])=\chi_\omega(\tilde{C}([\tilde{h},\tilde{s}]))=\\
-        &=\chi_\omega([\tilde{h},\tilde{s}]^{-1})=\chi_\omega([\tilde{s},\tilde{h}])=\overline{\tau}_{us}(\omega)(h),
+        \overline{\tau}_{C(uh)}(\omega)(C(s))&=\chi_\omega(c_{C(h)}(C(s)))=\chi_\omega([\widetilde{C(s)},\widetilde{C(h)}])=\\
+        &=\chi_\omega([\tilde{C}(\tilde{s}),\tilde{C}(\tilde{h})])=\chi_\omega(\tilde{C}([\tilde{s},\tilde{h}]))=\\
+        &=\chi_\omega([\tilde{s},\tilde{h}]^{-1})=\chi_\omega([\tilde{h},\tilde{s}])=\overline{\tau}_{us}(\omega)(h),
     \end{align*}
     as desired.
 \end{proof}
 
-Furthermore, the fundamental group $\Omega$ has natural representatives inside $G_\ad$ so that its adjoint action on $G$ transforms root subspaces according to a symmetry of the extended Dynkin diagram. More concretely, the choice of split maximal torus $T_\ad$ gives a natural embedding $\Omega\hookrightarrow\widetilde{W}$, where $\widetilde{W}=N_{G_\ad}(T_\ad)(F)/T_{\ad}(\mathcal{O}_F)$ is the extended affine Weyl group and $\Omega$ is identified with the fundamental alcove stabilizer of $\widetilde{W}$. Now, for each $\omega\in\Omega$, choose a representative $n_\omega\in N_{G_\ad}(T_\ad)\subset G_\ad$ such that its image under $N_{G_\ad}(T_\ad)\twoheadrightarrow\widetilde{W}$ is $\omega$. Each $\omega$ induces an automorphism of the affine Dynkin diagram, which we also denote by $\omega$. We then have that 
+\begin{cor}
+    The dual nonabelian Fourier transform $\FT^\vee_{\mathrm{ell}}$ is independent of the choice of Whittaker datum for $G$.
+\end{cor}
+\begin{proof}
+    It is a well-known fact that the set of Whittaker data for the simple $p$-adic group $G$ is a torsor for the group $G_{\ad}/G$, for if $\mathfrak{m}$ is represented by the pair $(B,\psi)$, then for each $g\in G_{\ad}$, we let $\mathfrak{m}':=g\cdot\mathfrak{m}$ be represented by the pair $(g^{-1}Bg,\psi\circ\mathrm{Ad}(g))$, and this action is simply transitive. In addition, a unipotent representation $\pi(x,\phi)$ of $G$ is $\mathfrak{m}$-generic if and only if $\mathrm{Ad}(g)^*\pi(x,\phi)=\pi(x,\phi\otimes\tau_x(g)^{-1})$ is $\mathfrak{m}'$-generic. Moreover, for any Langlands parameter $(x,\phi)$, Solleveld's functoriality \cite{Solleveld2020}*{Lemmas 7.5--7.6} implies that 
+    \begin{equation*}
+        \pi_{\mathfrak{m}'}(x,\phi)=\mathrm{Ad}(g)^*\pi_{\mathfrak{m}}(x,\phi)=\pi_{\mathfrak{m}}(x,\phi\otimes\overline{\tau}_{x}(\omega)^{-1}),\text{ where } \omega=\kappa([g]).
+    \end{equation*}
+    In particular, for any change of Whittaker datum, by Lemma \ref{lem:action_on_Pi} there is some $\omega\in\Omega$ such that $\Pi(u,s,h)$ and $\Pi(C(u),C(h),C(s))$ are rescaled by $\overline{\tau}_{us}(\omega)(h)$ and $\overline{\tau}_{C(uh)}(\omega)(C(s))$, respectively, and these two scalar are equal by Proposition \ref{prop:identity_tau}. Therefore, $\FT^\vee_{\mathrm{ell}}$ is independent of the choice of Whittaker datum.
+\end{proof}
+
+Furthermore, the fundamental group $\Omega$ has natural representatives inside $G_\ad$ so that its adjoint action on $G$ transforms root subspaces according to a symmetry of the extended Dynkin diagram. More concretely, the choice of split maximal torus $T_\ad$ gives a natural embedding $\Omega\hookrightarrow\widetilde{W}$, where $\widetilde{W}=N_{G_\ad}(T_\ad)(F)/T_{\ad}(\mathcal{O}_F)$ is the extended affine Weyl group and $\Omega$ is identified with the fundamental alcove stabilizer of $\widetilde{W}$ (equivalently, with the subset of length-zero elements). Now, for each $\omega\in\Omega$, choose a representative $n_\omega\in N_{G_\ad}(T_\ad)\subset G_\ad$ under the surjective homomorphism $N_{G_\ad}(T_\ad)\twoheadrightarrow\widetilde{W}$. Each $\omega\in\Omega$ induces an automorphism of the affine Dynkin diagram, which we also denote by $\omega$. We then have that 
 $$n_\omega K_J n_\omega^{-1}=K_{\omega(J)},\quad\text{ for all } J\subsetneq S_\aff,$$
 and in particular $\mathrm{Ad}(\omega)^*:=\mathrm{Ad}(n_\omega)^*$ induces an isomorphism $\alpha_\omega:\overline{K}_J\xrightarrow{\sim} \overline{K}_{\omega(J)}$ and 
 \begin{equation}\label{eqn:Omega_action}
@@ -274,6 +285,7 @@ where the parahoric restrictions are identified through a pullback along $\alpha
         &=\FT^{K_J}_{\un}\circ\res^{K_J}_{\un}\mathrm{Ad}(\omega)^*\Pi(u,s,h)=\FT^{K_{\omega(J)}}_{\un}\circ\res^{K_{\omega(J)}}_{\un}\Pi(u,s,h).
     \end{align*}
 \end{proof}
+
 
 \subsection{The \texorpdfstring{$\SL_n(F)$}{PDFstring} case} \label{subsec:SLn}
 

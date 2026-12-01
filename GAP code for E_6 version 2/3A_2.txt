@@ -1,0 +1,50 @@
+# Parahoric restrictions of [3A_2,__]
+# Here $u$ has type $D_4(a_1)$ and $s$ has order 3, with $M$ of type $3A_2$.
+
+W:=CoxeterGroup("E",6);;
+s1:=Reflections(W)[1];;
+s2:=Reflections(W)[2];;
+s3:=Reflections(W)[3];;
+s5:=Reflections(W)[5];;
+s6:=Reflections(W)[6];;
+s0:=Reflections(W)[36];;
+
+# The same triality element as in D_4(71).
+omega:=First(Elements(W),w->2^w=5 and 5^w=3 and 3^w=2 and 4^w=4);;
+
+WM:=ReflectionSubgroup(W,[1,2,3,5,6,36]);;
+Ws:=Subgroup(W,[s1,s2,s3,s5,s6,s0,omega]);;
+
+classesW:=List(ConjugacyClasses(W),Elements);;
+classesWs:=List(ConjugacyClasses(Ws),Elements);;
+elementsWs:=Elements(Ws);;
+
+conj_Ws_in_W:=List(elementsWs,w->First([1..Length(classesW)],i->w in classesW[i]));;
+conj_Ws_in_Ws:=List(elementsWs,w->First([1..Length(classesWs)],i->w in classesWs[i]));;
+
+# The quotient map $W_s \to R=C_3$ sends $W_M\omega^i$ to $\omega^i$.
+coset_WM_in_Ws:=List(elementsWs,w->First([0..2],i->w*omega^(-i) in WM));;
+theta:=E(3);;
+
+# The regular Springer fibre is a point, so $W_s$ acts trivially.
+# Only the trivial character of $A_u^s=C_3$ contributes.
+irrWs:=Irr(CharTable(Ws));;
+H_char:=irrWs[1].values;;
+
+# The three columns correspond to $\eta=1,\theta,\theta^2$ of $R$.
+tblW:=CharTable(W);;
+irrW:=Irr(tblW);;
+for k in [1..Length(irrW)] do
+    rep:=ComplexConjugate(irrW[k].values);
+    total:=0;
+    total_theta:=0;
+    total_theta2:=0;
+    for j in [1..Size(Ws)] do
+        value:=rep[conj_Ws_in_W[j]]*H_char[conj_Ws_in_Ws[j]];
+        total:=total+value;
+        total_theta:=total_theta+value*theta^(-coset_WM_in_Ws[j]);
+        total_theta2:=total_theta2+value*theta^(-2*coset_WM_in_Ws[j]);
+    od;
+    Print(total/Size(Ws),"   ",total_theta/Size(Ws),"   ",total_theta2/Size(Ws));
+    Print("   ",tblW.irredinfo[k].charparam,"\n");
+od;

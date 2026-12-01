@@ -116,8 +116,10 @@ Given $x=su$ as above, we fist consider the component group $R_s$ of the central
 \begin{equation}\label{eqn:R_s}
     1\longrightarrow M^\vee\longrightarrow Z_{G^\vee}(s)\xrightarrow{\ j\ } R_s\longrightarrow1.
 \end{equation}
-Moreover, let $W_s$ be the stabilizer of $s$ in $W$. Then $W_M$ is a normal subgroup of $W_s$, and by the structure of centralizers of semisimple elements in complex reductive reductive we see that $R_s$ naturally fits in the split short exact sequence 
-$$1\longrightarrow W_M\longrightarrow W_s \longrightarrow R_s\longrightarrow 1,$$
+Moreover, if $W_s$ is the stabilizer of $s$ in $W$, then $W_M\triangleleft W_s$, and by the structure of centralizers of semisimple elements in complex reductive groups \cite{Carter1985}*{Theorem 3.5.3}, the group $R_s$ naturally fits in the split short exact sequence 
+\begin{equation}\label{eqn:W_s}
+    1\longrightarrow W_M\longrightarrow W_s \xrightarrow{\ p\ } R_s\longrightarrow 1,
+\end{equation}
 where the splitting is given by the identification $R_s\cong \{w\in W_s\ | \ w(\Phi_M^+)=\Phi_M^+\}$, where $\Phi_M^+$ are the positive roots of $M^\vee$. In particular, $W_s=W_M\rtimes R_s$ and, by choosing Kac coordinates for $s$, the group $R_s$ can be seen as a subgroup of the fundamental group $\Omega$. To introduce the role of the unipotent element $u\in G^\vee$, Kato defines the canonical subgroup 
 $$R_s(u)=\{r\in R_s\ |\ r\cdot\mathcal{O}_u^{M^\vee}=\mathcal{O}_u^{M^\vee}\}\cong\{w\in R_s\ |\ u^{n(w)}\text{ and $u$ are conjugate in $M^\vee$}\}.$$
 Since $Z_{G^\vee}(x)=Z_{G^\vee}(s)\cap Z_{G^\vee}(u)$, \eqref{eqn:R_s} induces a short exact sequence
@@ -141,6 +143,7 @@ Let us now go back to representations of $p$-adic groups. Let $V_{(x,\phi)}$ be 
     where $H^*(\mathcal{B}^x)^\phi=\Hom_{A_x}(\phi,H^*(\mathcal{B}^x))$ and $\varepsilon$ is the sign representation of $W_{\aff}$.
 \end{theorem}
 
+\iffalse
 \textcolor{red}{This is a proof of the first step: associate fixed points with the K-theory of some variety.}
 \begin{theorem}\label{thm:tempered_K_theory}
     Let $G$ be a simple, split $p$-adic group, and let
@@ -339,13 +342,60 @@ Let us now go back to representations of $p$-adic groups. Let $V_{(x,\phi)}$ be 
     \]
     as required.
 \end{proof}
-
-
-
+\fi
 
 \begin{remark}\label{rem:Weylgroups}
-    An important remark is due at this point. The above theorem relates the structure of $V^\mathcal{I}_{(x,\phi),q=1}$ with the structure of $H^*(\mathcal{B}^x)^\phi$ as $W_{\aff}$-modules. However, the former object is naturally $p$-adic, while the latter is complex analytic. The Weyl groups of $G$ and $G^\vee$ are canonically isomorphic, but not equal if the group is not simply laced, since the isomorphism swaps short with long roots. It is a standard abuse of notation to denote both Weyl groups with the same symbol, but one needs to be careful during explicit calculations inside which Weyl group one is working. We are ultimately interested in the $p$-adic side, but most computations involving cohomology groups and the Springer correspondence take place in the complex side. In particular, the reflection $s_0$ inside $W$ will be a \textbf{short} reflection, corresponding to the highest short root. At the very end, we then trace the representations back to the $p$-adic side by swapping long and short roots. 
+    An important remark is due at this point. The above theorem relates the structure of $V^\mathcal{I}_{(x,\phi),q=1}$ with the structure of $H^*(\mathcal{B}^x)^\phi$ as $W_{\aff}$-modules. However, the former object is naturally $p$-adic, while the latter is complex analytic. The canonical isomorphism between the Weyl groups of $G$ and $G^\vee$ swaps short with long roots. It is a standard abuse of notation to denote both Weyl groups with the same symbol, but one needs to be careful during explicit calculations inside which Weyl group one is working. We are ultimately interested in the $p$-adic side, but most computations involving cohomology groups and the Springer correspondence take place in the complex side. In particular, the reflection $s_0$ inside $W$ will be a \textbf{short} reflection, corresponding to the highest short root. At the very end, we then trace the representations back to the $p$-adic side by swapping long and short roots. 
 \end{remark}
+
+According to \eqref{eqn:multiplicity_Iwahori} and Theorem \ref{thm:Kato_module}, we are interested in the structure of the $W_{\mathrm{aff}}$-module 
+$$H^*(\mathcal{B}^x)^\phi=\left(\Ind_{A_x\ltimes W_{M,\mathrm{aff}}}^{A_x\times W_{\mathrm{aff}}}H^*(\mathcal{B}_s^u)\right)^\phi$$
+for a fixed Langlands parameter, which we now explicitly describe.
+
+\textbf{Assumption:} In every example of interest, we have that $A_x=A_s^u\times R_s(u)$ identifying $j_0$ with the projection onto $R_s(u)$, so we shall assume this for the remaining of the section. To simplify notation, we also let $R:=R_s(u)$. Any irreducible $\phi\in\widehat{A_x}$ can therefore be
+expressed in terms of
+$$\phi=\phi_s\boxtimes\eta,\quad\text{for irreducible}\ \phi_s\in\widehat{A_s^u},\ \eta\in\widehat{R}.$$
+In addition, since $A_s^u$ acts trivially on $W_{M,\mathrm{aff}}$,
+$$H^*(\mathcal{B}^x)^\phi\cong\left(\Ind_{R\ltimes W_{M,\mathrm{aff}}}^{R\times W_{\mathrm{aff}}}H^*(\mathcal{B}_s^u)^{\phi_s}\right)^\eta.$$
+Finally, we fix some subset $J\subsetneq S_{\aff}$ and we let $\widetilde{W_J}$ be the parabolic subgroup of $W_{\aff}$ generated by the simple affine roots in $J$, and $W_J=\psi(\widetilde{W_J})$ be the image under the projection $\psi:W_{\aff}\to W$. Since restriction inside $W_{\aff}$ commutes with taking $\eta$-multiplicity subspaces, we obtain
+\begin{equation}\label{eqn:restriction_WJ}
+    H^*(\mathcal{B}^x)^\phi|_{\widetilde{W}_J}\cong\left(\left(\Ind_{R\ltimes W_{M,\mathrm{aff}}}^{R\times W_{\mathrm{aff}}}H^*(\mathcal{B}_s^u)^{\phi_s}\right)|_{R\times\widetilde{W_J}}\right)^\eta.
+\end{equation}
+Using the chosen embedding $R\subseteq W_s$ in \eqref{eqn:W_s}, we write $RW_M\subseteq W$ for the product subgroup with the projection $p(rm)=r$ onto $R$. We recall that we regard $R\ltimes W_M$ as a subgroup of $R\times W$ via $r\ltimes m\mapsto(r,rm)$. The projection $\psi$ induces a natural bijection $R\ltimes W_{M,\aff}\backslash R\times W_{\aff}/R\times\widetilde{W_J}\longleftrightarrow RW_M\backslash W/W_J $ given by $(R\ltimes W_{M,\aff})(1,w)(R\times\widetilde{W_J})\longmapsto RW_MwW_J$. Thus, there is a further isomorphism 
+\begin{equation}\label{eqn:mackey}
+    \left(\Ind_{R\ltimes W_{M,\mathrm{aff}}}^{R\times W_{\mathrm{aff}}}H^*(\mathcal{B}_s^u)^{\phi_s}\right)|_{R\times\widetilde{W_J}}\cong\bigoplus_{w\in RW_M\backslash W/W_J}\Ind_{(R\ltimes W_{M,\aff})^w\cap(R\times\widetilde{W_J})}^{R\times \widetilde{W_J}}\left(H^*(\mathcal{B}_s^u)^{\phi_s}\right)^w.
+\end{equation}
+Following Reeder's idea in \cite{Reeder2000}*{\S8}, it will be convenient for computations to work inside $R\times W$, so we consider the isomorphism $1_R\times\psi_J:R\times W_J\to R\times\widetilde{W_J}$ induced by $\psi$. For each representative $w\in RW_M\backslash W/W_J$, define 
+$$D_{J,s^w}:=(1_R\times\psi_J)^{-1}((R\ltimes W_{M,\aff})^w\cap(R\times\widetilde{W_J}))=(R\ltimes W_M)^w\cap(R\times W_J)\leq R\times W_J,$$
+which is isomorphic to $W_{J,s^w}:=(RW_M)^w\cap W_J\leq W_J$ via the map $v\mapsto(p_w(v),v)$ where $p_w:(RW_M)^w\to R$ is the projection $p_w(v)=p(wvw^{-1})$. We also define the character $\chi_{s^w}^J:D_{J,s^w}\rightarrow \mathbb{C}^\times$, given by $\chi_{s^w}^J(p_w(v),v)=s^w(\lambda_J(v))=s(w\cdot\lambda_J(v))$ for each $v\in W_{J,s^w}$, where $\psi_J(v)=t_{\lambda_J(v)}v$. To determine the parahoric restrictions, we then calculate the pullback
+\begin{equation}\label{eqn:pullback}
+    (1_R\times\psi_J)^*\left(\Ind_{(R\ltimes W_{M,\aff})^w\cap(R\times\widetilde{W_J})}^{R\times \widetilde{W_J}}\left(H^*(\mathcal{B}_s^u)^{\phi_s}\right)^w\right)=\Ind_{D_{J,s^w}}^{R\times W_J}\chi^J_{s^w}\otimes\left(H^*(\mathcal{B}_s^u)^{\phi_s}\right)^w,
+\end{equation}
+where $H^*(\mathcal{B}_s^u)^{\phi_s}$ carries its finite $R\ltimes W_M$-action.
+Thus, if we combine \eqref{eqn:restriction_WJ}, \eqref{eqn:mackey} and \eqref{eqn:pullback}, we obtain
+\begin{align}\label{eqn:combination}
+    \psi_J^*\left(H^*(\mathcal{B}^x)^\phi|_{\widetilde{W}_J}\right)&\cong\bigoplus_{w\in RW_M\backslash W/W_J}\left(\Ind_{D_{J,s^w}}^{R\times W_J}\chi^J_{s^w}\otimes\left(H^*(\mathcal{B}_s^u)^{\phi_s}\right)^w\right)^\eta\notag\\
+    &\cong \bigoplus_{w\in RW_M\backslash W/W_J}\Ind_{W_{J,s^w}}^{W_J}\left(\chi^J_{s^w}\otimes\left(H^*(\mathcal{B}_s^u)^{\phi_s}\right)^w\otimes(\eta^\vee\circ p_w)\right).
+\end{align}
+The parahoric restriction with respect to the standard maximal parahoric $K_0$, for which $\widetilde{W}_{J_0}=W$, has a particularly simple expression.
+\begin{cor}[Standard hyperspecial restriction]
+    Let $(x,\phi)$ be the parameter of a tempered Iwahori-spherical representation, under the splitting assumption above. Then
+    $$V^{\mathcal{I}}_{(x,\phi),q=1}|_{W}\cong\varepsilon\otimes\Ind^W_{RW_M}\left(H^*(\mathcal{B}_s^u)^{\phi_s}\otimes(\eta^\vee\circ p)\right)$$
+\end{cor}
+In the general case, the groups ${W_{J,t}}$ have been studied in the literature, and they can be decomposed into
+$$W_{J,t}=W_{J,t}^0\rtimes R_{J,t},$$
+where $W_{J,t}^0$ is a ``large" reflection subgroup of $W$ generated by the reflections in $J$ whose underlying coroot evaluates $t$ to $1$, and $R_{J,t}$ is a ``small'' group that normalizes $W_{J,t}^0$. The character $\chi_t^J$ is trivial on $W_{J,t}^0$ and is determined by its restriction to $R_{J,t}$. As a result, the characters $\chi_t^J$ are trivial in many cases. We refer to \cite{Reeder2000}*{\S 8} for a detailed discussion on the structure of these characters, where explicit formulas to compute them are provided. If all characters $\chi_{s^w}^{J}$ appearing in \eqref{eqn:pullback} are trivial, then computations are greatly simplified.
+\begin{lemma}\label{lem:mackey_restriction}
+    With the same notation as in \eqref{eqn:pullback}, if the characters $\chi_{s^w}^{J}$ are trivial for all $w\in RW_M\backslash W/W_J$, then
+    $$\psi_J^*\left(H^*(\mathcal{B}^x)^\phi|_{\widetilde{W}_J}\right)\cong H^*(\mathcal{B}^x)^\phi|_{W_J}$$
+\end{lemma}
+\begin{proof}
+    The proof follows by applying Mackey restriction with respect to the inclusions $RW_M,W_J\subseteq W$ to the intermediate step of \eqref{eqn:combination}.
+\end{proof}
+
+
+\iffalse
+\newpage
 
 Let us discuss some consequences of Theorem \ref{thm:Kato_module}. When $R_s(u)=\{1\}$, the semidirect product $A_x\ltimes W_{M,\aff}$ is simply the direct product $A_x\times W_{M,\aff}$, and we have that 
 \begin{equation}\label{eqn:Kato_isotropic}
@@ -357,19 +407,18 @@ From \eqref{eqn:multiplicity_Iwahori} and Theorem \ref{thm:Kato_module}, the com
     \psi_J^*\left[\left(\Ind_{W_{M,\aff}}^{W_\aff}H^*(\mathcal{B}^u_s)^\phi\right)|_{\widetilde{W}_J}\right]\cong\bigoplus_{w\in W_M\backslash W/W_J}\Ind_{W_{J,s^w}}^{W_J}\chi_{s^w}^J\otimes\left[H^*(\mathcal{B}^u_s)^\phi\right]^w,
 \end{equation}
 
-where $W_{J,s^w}=W_M^w\cap W_J$ and $\chi_{s^w}^J=s^w\circ\psi_J:W_{J,s^w}\rightarrow \mathbb{C}^\times$. As before, $s^w$ is the natural character of $X$ given by evaluation. To use this formula we need an understanding of the groups $W_{J,s^w}$ and the characters $\chi_{s^w}^J$. The groups $W_{J,t}$ have been studied in the literature, and they can be decomposed into 
+where $W_{J,s^w}=W_M^w\cap W_J$ and $\chi_{s^w}^J=s^w\circ\psi_J: W_{J,s^w}\rightarrow \mathbb{C}^\times$, where $s^w$ is the lattice character given by evaluation. Explicitly, if $\psi_J(v)=t_{\lambda_J(v)}v,\ v\in W_{J,s^w}$, then $\chi^J_{s^w}(v)=s^w(\lambda_J(v))$. To use this formula we need an understanding of the groups $W_{J,s^w}$ and the characters $\chi_{s^w}^J$. The groups $W_{J,t}$ have been studied in the literature, and they can be decomposed into 
 $$W_{J,t}=W_{J,t}^0\rtimes R_{J,t},$$
 where $W_{J,t}^0$ is a ``large" reflection subgroup of $W$ generated by the reflections in $J$ that fix $t$, and $R_{J,t}$ is a ``small'' group that normalizes $W_{J,t}^0$. The character $\chi_t^J$ is trivial on $W_{J,t}^0$ and is determined by its restriction to $R_{J,t}$. As a result, the characters $\chi_t^J$ are trivial in many cases. 
-%For example, if $W_{J,t}=W_{J,t}^0$ is a reflection subgroup of $W$, then $\chi_t^J$ is trivial.
-%In addition, one can associate to $J$ a subgroup $Z_J$ of the center of the simply connected cover of the pseudo-Levi subgroup $G^\vee_J$ generated by the torus and the roots $J$, and if the order of $s$ is relatively prime to the order of $Z_J$, then $\chi_s^J$ is trivial as well (\cite{Reeder2000}*{Lemma 8.3}). 
 We refer to \cite{Reeder2000}*{\S 8} for a detailed discussion on the structure of these characters, where explicit formulas to compute them are provided. If all characters $\chi_{s^w}^{J}$ appearing in \eqref{eqn:mackey_generalcase} are trivial, then computations are greatly simplified.
-\begin{lemma}\label{lem:mackey_restriction}
+\begin{lemma}
     Assume that $R_s(u)=\{1\}$. With the same notation as in \eqref{eqn:mackey_generalcase}, if the characters $\chi_{s^w}^{J}$ are trivial for all $w\in W_M\backslash W/W_J$, then
     $$\psi_J^*\left[\left(\Ind_{W_{M,\aff}}^{W_\aff}H^*(\mathcal{B}^u_s)^\phi\right)|_{\widetilde{W}_J}\right]\cong\left(\Ind_{W_M}^W H^*(\mathcal{B}^u_s)^\phi\right)|_{W_J}$$
 \end{lemma}
 \begin{proof}
     This is an immediate consequence of Mackey's formula applied to the right hand side of \eqref{eqn:mackey_generalcase}.
 \end{proof}
+\fi
  
 
 \subsection{Non-Iwahori-spherical case and weight diagrams}\label{sec:weight_diagram}

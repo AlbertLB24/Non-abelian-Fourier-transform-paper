@@ -1,0 +1,33 @@
+# Parahoric restrictions of [A1A5,__]
+# In this case, $u$ type $E_6(a_3)$ and $s$ a 2-cycle, with $A_{us}=C_2$
+
+W:=CoxeterGroup("E",6);;
+irr:=Irr(CharTable(W));;
+WM:=ReflectionSubgroup(W,[1,3,4,5,6,36]);; # Type A_5A_1
+irrM:=Irr(CharTable(WM));;
+Ws:=WM;
+
+classesW:=ConjugacyClasses(W);;
+classesWM:=ConjugacyClasses(WM);;
+
+conj_WM_in_W:=List(Elements(WM),w->First([1..25],i->w in classesW[i]));
+conj_WM_in_WM:=List(Elements(WM),w->First([1..22],i->w in classesWM[i]));
+
+# Check the springer correspondence to get the WM-module structure of H(B^u_s)
+# u is regular in M
+
+H_plus_char:=irrM[22].values;
+# H_plus_minus is zero since this does not give an Iwahori-spherical representation.
+
+for k in [1..25] do
+rep:=Irr(CharTable(W))[k].values;
+total_plus:=0;
+for j in [1..Size(Ws)] do
+total_plus:=total_plus+rep[conj_WM_in_W[j]]*H_plus_char[conj_WM_in_WM[j]];
+od;
+Print(total_plus/Size(Ws), "  ", CharTable(W).irredinfo[k].charname, "\n");
+od;
+
+
+
+

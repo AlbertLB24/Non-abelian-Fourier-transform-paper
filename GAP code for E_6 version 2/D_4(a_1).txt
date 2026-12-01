@@ -1,0 +1,43 @@
+# Parahoric restrictions of [D_4(a_1),__]
+# In this case, $s=1$, so $R_s=\{1\}$ and $W_s=W_M=W$.
+
+W:=CoxeterGroup("E",6);;
+WM:=ReflectionSubgroup(W,[1,2,3,4,5,6]);;
+Ws:=WM;;
+
+classesW:=List(ConjugacyClasses(W),Elements);;
+classesWM:=List(ConjugacyClasses(WM),Elements);;
+elementsWs:=Elements(Ws);;
+
+conj_Ws_in_W:=List(elementsWs,w->First([1..Length(classesW)],i->w in classesW[i]));;
+conj_Ws_in_WM:=List(elementsWs,w->First([1..Length(classesWM)],i->w in classesWM[i]));;
+
+# The Springer characters of $H(B_s^u)^{\phi_s}$ for the three characters of $A_u=S_3$.
+# The multiplicities are from the $E_6$ Green functions at $q=1$.
+irrepsWM:=Irr(CharTable(WM));;
+H_char_triv:=irrepsWM[1].values + irrepsWM[4].values + irrepsWM[9].values
+    + 3*irrepsWM[11].values + irrepsWM[13].values + 2*irrepsWM[15].values
+    + irrepsWM[18].values + 2*irrepsWM[20].values + 2*irrepsWM[22].values
+    + irrepsWM[24].values;;
+H_char_eps:=irrepsWM[6].values + irrepsWM[7].values;;
+H_char_r:=irrepsWM[4].values + irrepsWM[7].values + irrepsWM[11].values
+    + irrepsWM[15].values + irrepsWM[19].values + 2*irrepsWM[22].values
+    + irrepsWM[24].values;;
+H_chars:=[["1",H_char_triv],["epsilon",H_char_eps],["r",H_char_r]];;
+
+# Compute the multiplicities in the induced W-characters.
+tblW:=CharTable(W);;
+irrepsW:=Irr(tblW);;
+
+for k in [1..Length(irrepsW)] do
+    rep:=ComplexConjugate(irrepsW[k].values);
+    for phi in H_chars do
+        H_char:=phi[2];
+        total:=0;
+        for j in [1..Size(Ws)] do
+            total:=total+rep[conj_Ws_in_W[j]]*H_char[conj_Ws_in_WM[j]];
+        od;
+        Print(total/Size(Ws),"   ");
+    od;
+    Print(tblW.irredinfo[k].charparam,"\n");
+od;

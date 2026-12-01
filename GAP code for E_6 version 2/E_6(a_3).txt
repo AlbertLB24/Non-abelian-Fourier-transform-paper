@@ -1,0 +1,32 @@
+# Parahoric restrictions of [E_6(a_3),__]
+# In this case, $u$ type $E_6(a_3)$ and $s=1$, with $A_{us}=C_2$
+
+W:=CoxeterGroup("E",6);;
+irrW:=Irr(CharTable(W));;
+WM:=ReflectionSubgroup(W,[1,2,3,4,5,6]);;
+irrWM:=Irr(CharTable(WM));;
+Ws:=WM;
+irrWs:=Irr(CharTable(Ws));;
+
+classesW:=ConjugacyClasses(W);;
+classesWs:=ConjugacyClasses(Ws);;
+
+conj_Ws_in_W:=List(Elements(Ws),w->First([1..25],i->w in classesW[i]));
+
+# Check the springer correspondence to get the WM-module structure of H(B^u_s)
+
+H_plus_char:=irrWM[1].values + irrWM[4].values + irrWM[11].values + irrWM[15].values;
+H_minus_char:=irrWM[4].values + irrWM[7].values;
+
+for k in [1..25] do
+rep:=Irr(CharTable(W))[k].values;
+total_plus:=0;
+total_minus:=0;
+for j in [1..Size(Ws)] do
+total_plus:=total_plus+rep[conj_WM_in_W[j]]*H_plus_char[conj_WM_in_W[j]];
+total_minus:=total_minus+rep[conj_WM_in_W[j]]*H_minus_char[conj_WM_in_W[j]];
+od;
+Print(total_plus/Size(Ws), "  ", total_minus/Size(Ws), "  ", CharTable(W).irredinfo[k].charname, "\n");
+od;
+
+
