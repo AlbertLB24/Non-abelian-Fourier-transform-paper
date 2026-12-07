@@ -119,20 +119,43 @@ and it satisfies many interesting properties. Most importantly, it is a self-Her
 \begin{example}
     Consider the split finite group of Lie type $\GFr=F_4(\FF_q)$. The Weyl group $W$ is a Coxeter group of order $1152$ and $25$ irreducible representations labelled as $\phi_{d,k}$, where $d$ is the dimension and $k$ is its $b$-invariant. The outer automorphism of $W$ swapping long and short roots acts on $\widehat{W}$ while preserving these invariants, so for some pairs $d,k$ one has two inequivalent representations labelled by $\phi_{d,k}'$ and $\phi_{d,k}''$. In addition to the principal series representations, $\Irr_{\un}(\GFr)$ contains $7$ cuspidal representations labelled by $F_4^I[1],F_4^{II}[1],F_4[-1],F_4[\theta],F_4[\theta^2],F_4[i]$ and $F_4[-i]$. Finally, it contains $5$ more unipotent representations arising as irreducible components of the parabolic induction of the unique unipotent cuspidal representation of a Levi of type $B_2$, labelled as $B_{2,\mathbf{1}}$, $B_{2,\varepsilon}$, $B_{2,\varepsilon'}$, $B_{2,\varepsilon''}$ and $B_{2,r}$.
 
-    The set $\Irr_{\un}(\GFr)$ is then partitioned in $11$ families: there are $8$ families consisting of a single representation, $2$ families $\{\phi_{4,1},\phi_{2,4}',\phi_{2,4}'',B_2,\mathbf{1}\}$, $\{\phi_{4,13},\phi_{2,16}',\phi_{2,16}'',B_{2,\varepsilon}\}$ whose associated group is $\Gamma\cong C_2$ and labels $(1,1),(1,\varepsilon),(g_2,1),(g_2,\varepsilon)$, and one large family of size $21$ whose associated group is $\Gamma\cong S_4$. See Table \ref{tbl:F4family} for the representations and their labels in $\mathcal{M}(S_4)$.
+    The set $\Irr_{\un}(\GFr)$ is then partitioned in $11$ families: there are $8$ families consisting of a single representation, $2$ families $\{\phi_{4,1},\phi_{2,4}',\phi_{2,4}'',B_2,\mathbf{1}\}$, $\{\phi_{4,13},\phi_{2,16}',\phi_{2,16}'',B_{2,\varepsilon}\}$ whose associated group is $\Gamma\cong C_2$ and labels $(1,1),(1,\varepsilon),(g_2,1),(g_2,\varepsilon)$, and one large family of size $21$ whose associated group is $\Gamma\cong S_4$. See Table \ref{tbl:F4family} for the characters and their labels in $\mathcal{M}(S_4)$.
     \begin{table}[h!]
         \centering
-        \begin{adjustbox}{max width=\linewidth}
-            \begin{tabular}{ccccccccccccccccccccc}
-                $\phi_{12,4}$ & $\phi_{9,6}''$ & $\phi_{9,6}'$ & $\phi_{1,12}''$ & $\phi_{1,12}'$ & $\phi_{4,7}''$ & $\phi_{4,7}'$ & $\phi_{4,8}$ & $\phi_{6,6}'$ & $\phi_{6,6}''$ & $\phi_{16,5}$ & $B_{2,r}$ & $B_{2,\varepsilon'}$ & $B_{2,\varepsilon''}$ & $F_4[\theta]$ & $F_4[\theta^2]$ & $F_4[i]$ & $F_4[-i]$ & $F_4^I[1]$ & $F_4^{II}[1]$ & $F_4[-1]$ \\\hline 
-                $(1,1)$ & $(g_2',1)$ & $(1,\lambda^1)$ & $(g_2',\varepsilon')$ & $(1,\lambda^2)$ & $(g_4,1)$ & $(g_2,\varepsilon'')$ & $(g_2',\varepsilon'')$ & $(g_3,1)$ & $(1,\sigma)$ & $(g_2,1)$ & $(g_2',r)$ & $(g_4,-1)$ & $(g_2,\varepsilon')$ & $(g_3,\theta)$ & $(g_3,\theta^2)$ & $(g_4,i)$ & $(g_4,-i)$ & $(g_2',\varepsilon)$ & $(1,\lambda^3)$ & $(g_2,\varepsilon)$\\                                
-            \end{tabular}
-        \end{adjustbox}
+        \begin{tabular}{@{}cc@{\qquad}cc@{\qquad}cc@{}}
+            Character & Label & Character & Label & Character & Label \\ \hline
+            $\phi_{12,4}$   & $(1,1)$ &
+            $\phi_{4,8}$    & $(g_2',\varepsilon'')$ &
+            $F_4[\theta]$   & $(g_3,\theta)$ \\
+
+            $\phi_{9,6}''$  & $(g_2',1)$ &
+            $\phi_{6,6}'$   & $(g_3,1)$ &
+            $F_4[\theta^2]$ & $(g_3,\theta^2)$ \\
+
+            $\phi_{9,6}'$   & $(1,\lambda^1)$ &
+            $\phi_{6,6}''$  & $(1,\sigma)$ &
+            $F_4[i]$       & $(g_4,i)$ \\
+
+            $\phi_{1,12}''$ & $(g_2',\varepsilon')$ &
+            $\phi_{16,5}$   & $(g_2,1)$ &
+            $F_4[-i]$      & $(g_4,-i)$ \\
+
+            $\phi_{1,12}'$  & $(1,\lambda^2)$ &
+            $B_{2,r}$       & $(g_2',r)$ &
+            $F_4^I[1]$     & $(g_2',\varepsilon)$ \\
+
+            $\phi_{4,7}''$  & $(g_4,1)$ &
+            $B_{2,\varepsilon'}$ & $(g_4,-1)$ &
+            $F_4^{II}[1]$  & $(1,\lambda^3)$ \\
+
+            $\phi_{4,7}'$   & $(g_2,\varepsilon'')$ &
+            $B_{2,\varepsilon''}$ & $(g_2,\varepsilon')$ &
+            $F_4[-1]$      & $(g_2,\varepsilon)$
+        \end{tabular}
         \caption{Largest $F_4(\FF_q)$-family of unipotent representations and their labels}
         \label{tbl:F4family}
     \end{table}
 \end{example}
-
 When $\GFr$ is split (as it is the case throughout this document) it is convenient to express Lusztig's nonabelian Fourier transform in term of stable combinations of unipotent representations. This makes the verification of Conjecture \ref{conj:main} cleaner and more straightforward. Let $\mathcal{U}$ be a family of unipotent representations and for each $x\in\Gamma_\mathcal{U}$, define the virtual combinations of unipotent characters
 \begin{equation}\label{eqn:virtual1}
     \Pi_\mathcal{U}(x,y)=\sum_{\sigma\in\widehat{Z_{\Gamma_\mathcal{U}}(x)}}\sigma(y^{-1})\rho_{(x,\sigma)},\quad\text{where } y\in Z_{\Gamma_\mathcal{U}}(x).
