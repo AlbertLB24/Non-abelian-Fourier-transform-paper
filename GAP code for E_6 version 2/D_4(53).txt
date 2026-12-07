@@ -1,0 +1,198 @@
+# Parahoric restrictions of [D_4(53),__]
+# Here $u$ has type $D_4(a_1)$ and $s$ has order 3, with $M$ of type $D_4$.
+
+W:=CoxeterGroup("E",6);;
+s2:=Reflections(W)[2];;
+s3:=Reflections(W)[3];;
+s4:=Reflections(W)[4];;
+s5:=Reflections(W)[5];;
+
+# The triality element rotates the three arms of the affine $E_6$ diagram.
+omega:=First(Elements(W), g ->
+    1^g=6 and 6^g=72 and 72^g=1 and 3^g=5 and 5^g=2 and 2^g=3 and 4^g=4);;
+
+WM:=ReflectionSubgroup(W,[2,3,4,5]);;
+Ws:=Subgroup(W,[s2,s3,s4,s5,omega]);;
+
+classesW:=List(ConjugacyClasses(W), Elements);;
+classesWs:=ConjugacyClasses(Ws);;
+elementsWs:=Elements(Ws);;
+repsWs:=List(classesWs, Representative);;
+sizesWs:=List(classesWs, Size);;
+
+conj_Ws_in_W:=List(elementsWs, g -> First([1..Length(classesW)], i -> g in classesW[i]));;
+conj_Ws_in_Ws:=List(elementsWs, g -> First([1..Length(classesWs)], i -> g in classesWs[i]));;
+
+# On $H=[3.1]+[0.4]$ the fifth coordinate is the trivial summand.
+Rs2:=[[0,1,0,0,0],[1,0,0,0,0],[0,0,1,0,0],[0,0,0,1,0],[0,0,0,0,1]];;
+Rs3:=[[1,0,0,0,0],[0,1,0,0,0],[0,0,0,1,0],[0,0,1,0,0],[0,0,0,0,1]];;
+Rs4:=[[1,0,0,0,0],[0,0,1,0,0],[0,1,0,0,0],[0,0,0,1,0],[0,0,0,0,1]];;
+Rs5:=[[1,0,0,0,0],[0,1,0,0,0],[0,0,0,-1,0],[0,0,-1,0,0],[0,0,0,0,1]];;
+Rs:=[,Rs2,Rs3,Rs4,Rs5];;
+Romega:=[[1/2,1/2,1/2,-1/2,0],[1/2,1/2,-1/2,1/2,0],
+    [1/2,-1/2,1/2,1/2,0],[1/2,-1/2,-1/2,-1/2,0],[0,0,0,0,1]];
+
+
+# If $g=m\omega^i$, then $m=g\omega^{-i}\in W_M$.
+# Since $W_s/W_M$ is abelian, $i$ is constant on each class.
+coset_WM_in_Ws:=List(repsWs, g -> First([0..2], i -> g*omega^(-i) in WM));;
+wordsWM:=List([1..Length(repsWs)], j ->
+    CoxeterWord(WM, repsWs[j]*omega^(-coset_WM_in_Ws[j])));;
+H_char:=List([1..Length(repsWs)], j ->
+    Trace(Product(wordsWM[j], i -> Rs[i])*Romega^coset_WM_in_Ws[j]));;
+
+# Here $A_u^s=1$, so $A_{us}=R_s(u)=C_3$.
+theta:=E(3);;
+
+# GAP acts on root indices on the right. Use the inverse for the left action.
+act:=function(g,x)
+    return Sum([1..6], i -> x[i]*W.roots[i^(g^-1)]);
+end;;
+
+# Each row lists cohomology multiplicities for $\eta=1,\theta,\theta^2$.
+# Apply the Weyl-group sign twist when comparing the labels with the manuscript.
+
+## Parahoric restriction with respect to J_0
+
+tblW:=CharTable(W);;
+irrW:=Irr(tblW);;
+
+# If $g=m\omega^i$ with $m\in W_M$, then $g\omega^{-i}=m$.
+coset_WM_in_Ws:=List(elementsWs, g -> First([0..2], i -> g*omega^(-i) in WM));;
+dual_eta:=List(coset_WM_in_Ws, i -> theta^(-i));;
+
+for k in [1..Length(irrW)] do
+    rep:=ComplexConjugate(irrW[k].values);
+    total:=0;
+    total_theta:=0;
+    total_theta2:=0;
+    for j in [1..Length(elementsWs)] do
+        value:=rep[conj_Ws_in_W[j]]*H_char[conj_Ws_in_Ws[j]];
+        total:=total+value;
+        total_theta:=total_theta+value*dual_eta[j];
+        total_theta2:=total_theta2+value*dual_eta[j]^2;
+    od;
+    Print(total/Size(Ws),"   ",total_theta/Size(Ws),"   ",total_theta2/Size(Ws));
+    Print("   ",tblW.irredinfo[k].charname,"\n");
+od;
+
+
+
+## Parahoric restriction with respect to J_2
+
+WJ2:=ReflectionSubgroup(W,[1,3,4,5,6,36]);;
+classesWJ2:=List(ConjugacyClasses(WJ2), Elements);;
+tblWJ2:=CharTable(WJ2);;
+irrWJ2:=Irr(tblWJ2);;
+b2:=[1,2,2,3,2,1]/2;;
+
+cosets:=DoubleCosets(W,Ws,WJ2);;
+multiplicities:=List([1..Length(irrWJ2)], i -> 0);;
+multiplicities_theta:=List([1..Length(irrWJ2)], i -> 0);;
+multiplicities_theta2:=List([1..Length(irrWJ2)], i -> 0);;
+
+for c in cosets do
+    w:=Representative(c);
+    WMw:=WM^w;
+    Wsw:=Ws^w;
+    WJsw:=Intersection(Wsw,WJ2);
+    elementsWJsw:=Elements(WJsw);
+
+    conj_WJsw_in_WJ2:=List(elementsWJsw, g ->
+        First([1..Length(classesWJ2)], i -> g in classesWJ2[i]));
+    # Transport each element back to the original $W_s$ to evaluate H_char.
+    conj_WJsw_in_Ws:=List(elementsWJsw, g ->
+        First([1..Length(classesWs)], i -> (w*g*w^(-1)) in classesWs[i]));
+
+    # Evaluate $s$ on $w(b_2-v b_2)$ in simple-coroot coordinates.
+    cochars:=List(elementsWJsw, g -> act(w,b2-act(g,b2)));
+    chi:=List(cochars, x -> theta^(x[1]+x[6]));
+
+    # If $p_w(g)=\bar\omega^i$, the dual character has value $\theta^{-i}$.
+    coset_in_WMw_of_WJsw:=List(elementsWJsw, g ->
+        First([0..2], i -> g*(omega^w)^(-i) in WMw));
+    dual_eta:=List(coset_in_WMw_of_WJsw, i -> theta^(-i));
+
+    for k in [1..Length(irrWJ2)] do
+        rep:=ComplexConjugate(irrWJ2[k].values);
+        total:=0;
+        total_theta:=0;
+        total_theta2:=0;
+        for j in [1..Length(elementsWJsw)] do
+            value:=rep[conj_WJsw_in_WJ2[j]]*chi[j]*H_char[conj_WJsw_in_Ws[j]];
+            total:=total+value;
+            total_theta:=total_theta+value*dual_eta[j];
+            total_theta2:=total_theta2+value*dual_eta[j]^2;
+        od;
+        multiplicities[k]:=multiplicities[k]+total/Size(WJsw);
+        multiplicities_theta[k]:=multiplicities_theta[k]+total_theta/Size(WJsw);
+        multiplicities_theta2[k]:=multiplicities_theta2[k]+total_theta2/Size(WJsw);
+    od;
+od;
+
+for k in [1..Length(irrWJ2)] do
+    Print(multiplicities[k],"   ",multiplicities_theta[k],"   ",multiplicities_theta2[k]);
+    Print("   ",tblWJ2.irredinfo[k].charname,"\n");
+od;
+
+
+
+
+## Parahoric restriction with respect to J_4
+
+WJ4:=ReflectionSubgroup(W,[1,2,3,5,6,36]);;
+classesWJ4:=List(ConjugacyClasses(WJ4), Elements);;
+tblWJ4:=CharTable(WJ4);;
+irrWJ4:=Irr(tblWJ4);;
+b4:=[2,3,4,6,4,2]/3;;
+
+cosets:=DoubleCosets(W,Ws,WJ4);;
+multiplicities:=List([1..Length(irrWJ4)], i -> 0);;
+multiplicities_theta:=List([1..Length(irrWJ4)], i -> 0);;
+multiplicities_theta2:=List([1..Length(irrWJ4)], i -> 0);;
+
+for c in cosets do
+    w:=Representative(c);
+    WMw:=WM^w;
+    Wsw:=Ws^w;
+    WJsw:=Intersection(Wsw,WJ4);
+    elementsWJsw:=Elements(WJsw);
+
+    conj_WJsw_in_WJ4:=List(elementsWJsw, g ->
+        First([1..Length(classesWJ4)], i -> g in classesWJ4[i]));
+    # Transport each element back to the original $W_s$ to evaluate H_char.
+    conj_WJsw_in_Ws:=List(elementsWJsw, g ->
+        First([1..Length(classesWs)], i -> (w*g*w^(-1)) in classesWs[i]));
+
+    # Evaluate $s$ on $w(b_4-v b_4)$ in simple-coroot coordinates.
+    cochars:=List(elementsWJsw, g -> act(w,b4-act(g,b4)));
+    chi:=List(cochars, x -> theta^(x[1]+x[6]));
+
+    # If $p_w(g)=\bar\omega^i$, the dual character has value $\theta^{-i}$.
+    coset_in_WMw_of_WJsw:=List(elementsWJsw, g ->
+        First([0..2], i -> g*(omega^w)^(-i) in WMw));
+    dual_eta:=List(coset_in_WMw_of_WJsw, i -> theta^(-i));
+
+    for k in [1..Length(irrWJ4)] do
+        rep:=ComplexConjugate(irrWJ4[k].values);
+        total:=0;
+        total_theta:=0;
+        total_theta2:=0;
+        for j in [1..Length(elementsWJsw)] do
+            value:=rep[conj_WJsw_in_WJ4[j]]*chi[j]*H_char[conj_WJsw_in_Ws[j]];
+            total:=total+value;
+            total_theta:=total_theta+value*dual_eta[j];
+            total_theta2:=total_theta2+value*dual_eta[j]^2;
+        od;
+        multiplicities[k]:=multiplicities[k]+total/Size(WJsw);
+        multiplicities_theta[k]:=multiplicities_theta[k]+total_theta/Size(WJsw);
+        multiplicities_theta2[k]:=multiplicities_theta2[k]+total_theta2/Size(WJsw);
+    od;
+od;
+
+for k in [1..Length(irrWJ4)] do
+    Print(multiplicities[k],"   ",multiplicities_theta[k],"   ",multiplicities_theta2[k]);
+    Print("   ",tblWJ4.irredinfo[k].charname,"\n");
+od;
+
+

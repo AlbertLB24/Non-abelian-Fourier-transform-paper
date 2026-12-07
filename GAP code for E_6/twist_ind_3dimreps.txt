@@ -1,4 +1,4 @@
-######## ISOTROPY OF INDUCTION OF [11,2]-REP #########
+######## ISOTROPY OF INDUCTION OF sum of 3 dimensional-REPs #########
 
 W:=CoxeterGroup("E",6);;
 C:=ComplexReflectionGroup(3,1,1);;

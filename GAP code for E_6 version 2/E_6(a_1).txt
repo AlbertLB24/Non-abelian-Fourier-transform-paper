@@ -8,22 +8,57 @@ Ws:=WM;
 classesW:=ConjugacyClasses(W);;
 classesWM:=ConjugacyClasses(WM);;
 
-conj_WM_in_W:=List(Elements(WM),w->First([1..25],i->w in classesW[i]));
+conj_WM_in_W:=List(Elements(WM),g->First([1..25],i->g in classesW[i]));
 
 # Check the springer correspondence to get the WM-module structure of H(B^u_s)
 
 H_char:=Irr(CharTable(W))[1].values + Irr(CharTable(W))[4].values;
 
+## Parahoric restriction with respect to J_0
+
 for k in [1..25] do
-rep:=Irr(CharTable(W))[k].values;
-total:=0;
-for j in [1..Size(Ws)] do
-total:=total+rep[conj_WM_in_W[j]]*H_char[conj_WM_in_W[j]];
+    rep:=Irr(CharTable(W))[k].values;
+    total:=0;
+    for j in [1..Size(Ws)] do
+        total:=total+rep[conj_WM_in_W[j]]*H_char[conj_WM_in_W[j]];
+    od;
+    Print(total/Size(Ws), "  ", CharTable(W).irredinfo[k].charname, "\n");
 od;
-Print(total/Size(Ws), "  ", CharTable(W).irredinfo[k].charname, "\n");
+
+## Since s=1, \label{lem:mackey_restriction} applies
+## Parahoric restriction with respect to J_2
+
+WJ2:=ReflectionSubgroup(W,[1,3,4,5,6,36]);;
+classesWJ2:=ConjugacyClasses(WJ2);;
+
+conj_WJ2_in_W:=List(Elements(WJ2),g->First([1..25],i->g in classesW[i]));;
+conj_WJ2_in_WJ2:=List(Elements(WJ2),g->First([1..22],i->g in classesWJ2[i]));;
+
+for k in [1..22] do
+    rep:=Irr(CharTable(WJ2))[k].values;
+    total:=0;
+    for j in [1..Size(WJ2)] do
+        total:=total+rep[conj_WJ2_in_WJ2[j]]*H_char[conj_WJ2_in_W[j]];
+    od;
+    Print(total/Size(WJ2), "  ", CharTable(WJ2).irredinfo[k].charname, "\n");
 od;
 
 
+## Parahoric restriction with respect to J_4
 
+WJ4:=ReflectionSubgroup(W,[1,2,3,5,6,36]);;
+classesWJ4:=ConjugacyClasses(WJ4);;
+
+conj_WJ4_in_W:=List(Elements(WJ4),g->First([1..25],i->g in classesW[i]));;
+conj_WJ4_in_WJ4:=List(Elements(WJ4),g->First([1..27],i->g in classesWJ4[i]));;
+
+for k in [1..27] do
+    rep:=Irr(CharTable(WJ4))[k].values;
+    total:=0;
+    for j in [1..Size(WJ4)] do
+        total:=total+rep[conj_WJ4_in_WJ4[j]]*H_char[conj_WJ4_in_W[j]];
+    od;
+    Print(total/Size(WJ4), "  ", CharTable(WJ4).irredinfo[k].charname, "\n");
+od;
 
 

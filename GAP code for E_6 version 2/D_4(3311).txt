@@ -1,0 +1,302 @@
+# Parahoric restrictions of [D_4(3311),__]
+# Here $u$ has type $D_4(a_1)$ and $s$ has order 3, with $M$ of type $D_4$.
+
+W:=CoxeterGroup("E",6);;
+s2:=Reflections(W)[2];;
+s3:=Reflections(W)[3];;
+s4:=Reflections(W)[4];;
+s5:=Reflections(W)[5];;
+
+# The triality element rotates the three arms of the affine $E_6$ diagram.
+omega:=First(Elements(W), g ->
+    1^g=6 and 6^g=72 and 72^g=1 and 3^g=5 and 5^g=2 and 2^g=3 and 4^g=4);;
+
+WM:=ReflectionSubgroup(W,[2,3,4,5]);;
+Ws:=Subgroup(W,[s2,s3,s4,s5,omega]);;
+
+classesW:=List(ConjugacyClasses(W), Elements);;
+classesWs:=ConjugacyClasses(Ws);;
+elementsWs:=Elements(Ws);;
+repsWs:=List(classesWs, Representative);;
+sizesWs:=List(classesWs, Size);;
+
+conj_Ws_in_W:=List(elementsWs, g -> First([1..Length(classesW)], i -> g in classesW[i]));;
+conj_Ws_in_Ws:=List(elementsWs, g -> First([1..Length(classesWs)], i -> g in classesWs[i]));;
+
+## We now pick up all the actions of s2,s3,s4,s4 and omega on the subspaces of cohomology modules.
+
+## On [0.4] we have
+
+Rs2_0_4:=[[1]];
+Rs3_0_4:=[[1]];
+Rs4_0_4:=[[1]];
+Rs5_0_4:=[[1]];
+Romega_0_4:=[[1]];
+
+
+## On [1.3] we have
+
+Rs2_1_3:=[[0,1,0,0],[1,0,0,0],[0,0,1,0],[0,0,0,1]];
+Rs3_1_3:=[[1,0,0,0],[0,1,0,0],[0,0,0,1],[0,0,1,0]];
+Rs4_1_3:=[[1,0,0,0],[0,0,1,0],[0,1,0,0],[0,0,0,1]];
+Rs5_1_3:=[[1,0,0,0],[0,1,0,0],[0,0,0,-1],[0,0,-1,0]];
+Romega_1_3:=(1/2)*[[1,1,1,-1],[1,1,-1,1],[1,-1,1,1],[1,-1,-1,-1]];
+
+
+## On [11.2] we have
+
+Rs2_11_2:=[[-1,0,0,0,0,0],[0,0,0,-1,0,0],[0,0,0,0,-1,0],[0,-1,0,0,0,0],[0,0,-1,0,0,0],[0,0,0,0,0,1]];
+Rs3_11_2:=[[-1,0,0,0,0,0],[0,0,0,1,0,0],[0,0,0,0,1,0],[0,1,0,0,0,0],[0,0,1,0,0,0],[0,0,0,0,0,1]];
+Rs4_11_2:=[[0,1,0,0,0,0],[1,0,0,0,0,0],[0,0,1,0,0,0],[0,0,0,-1,0,0],[0,0,0,0,0,1],[0,0,0,0,1,0]];
+Rs5_11_2:=[[1,0,0,0,0,0],[0,0,1,0,0,0],[0,1,0,0,0,0],[0,0,0,0,1,0],[0,0,0,1,0,0],[0,0,0,0,0,-1]];
+Romega_11_2:=(1/2)*[[0,1,-1,-1,1,0],[1,0,-1,1,0,1],[-1,-1,0,0,1,1],[1,-1,0,0,1,-1],[-1,0,-1,1,0,-1],[0,-1,-1,-1,-1,0]];
+
+
+## On [1.21] we have
+
+Rs2_1_21:=[[0,0,-1,0,0,0,0,0],[0,0,0,-1,0,0,0,0],[-1,0,0,0,0,0,0,0],[0,-1,0,0,0,0,0,0],[0,0,0,0,-1,1,0,0],[0,0,0,0,0,1,0,0],[0,0,0,0,0,0,-1,1],[0,0,0,0,0,0,0,1]];
+Rs3_1_21:=[[0,0,1,0,0,0,0,0],[0,0,0,1,0,0,0,0],[1,0,0,0,0,0,0,0],[0,1,0,0,0,0,0,0],[0,0,0,0,-1,1,0,0],[0,0,0,0,0,1,0,0],[0,0,0,0,0,0,-1,1],[0,0,0,0,0,0,0,1]];
+Rs4_1_21:=[[-1,1,0,0,0,0,0,0],[0,1,0,0,0,0,0,0],[0,0,0,0,1,0,0,0],[0,0,0,0,0,1,0,0],[0,0,1,0,0,0,0,0],[0,0,0,1,0,0,0,0],[0,0,0,0,0,0,1,0],[0,0,0,0,0,0,1,-1]];
+Rs5_1_21:=[[1,0,0,0,0,0,0,0],[1,-1,0,0,0,0,0,0],[0,0,1,0,0,0,0,0],[0,0,1,-1,0,0,0,0],[0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,1],[0,0,0,0,1,0,0,0],[0,0,0,0,0,1,0,0]];
+Romega_1_21:=(1/2)*[[-1,0,1,0,0,-1,0,1],[0,-1,1,-1,1,-1,1,0],[-1,0,1,0,0,1,0,-1],[-1,1,0,1,1,0,1,-1],[1,-1,0,1,1,0,-1,1],[1,0,1,0,0,1,0,1],[0,-1,-1,1,-1,1,1,0],[-1,0,-1,0,0,1,0,1]];
+
+
+## On [.31] + [2+] + [2-] we have
+
+Rs2_3dim:=[[-1,1,0,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0],[0,0,0,-1,1,0,0,0,0],[0,0,0,0,1,0,0,0,0],[0,0,0,0,0,1,0,0,0],[0,0,0,0,0,0,1,0,0],[0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,1,-1]];
+Rs3_3dim:=[[-1,1,0,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0],[0,0,0,0,1,0,0,0,0],[0,0,0,0,1,-1,0,0,0],[0,0,0,0,0,0,-1,1,0],[0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,0,1]];
+Rs4_3dim:=[[1,0,0,0,0,0,0,0,0],[1,-1,1,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0],[0,0,0,1,-1,1,0,0,0],[0,0,0,0,0,1,0,0,0],[0,0,0,0,0,0,1,0,0],[0,0,0,0,0,0,1,-1,1],[0,0,0,0,0,0,0,0,1]];
+Rs5_3dim:=[[1,0,0,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0],[0,1,-1,0,0,0,0,0,0],[0,0,0,-1,1,0,0,0,0],[0,0,0,0,1,0,0,0,0],[0,0,0,0,0,1,0,0,0],[0,0,0,0,0,0,-1,1,0],[0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,0,1]];
+Romega_3dim:=[[0,0,0,0,0,0,1,0,0],[0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,0,1],[1,0,0,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0],[0,0,0,0,1,0,0,0,0],[0,0,0,0,0,1,0,0,0]];;
+
+
+# On H_plus=[1.21]+[3dim]+[1.3]+[0.4];;
+
+Rs2_plus:=DiagonalMat(Rs2_1_21,Rs2_3dim,Rs2_1_3,Rs2_0_4);;
+Rs3_plus:=DiagonalMat(Rs3_1_21,Rs3_3dim,Rs3_1_3,Rs3_0_4);;
+Rs4_plus:=DiagonalMat(Rs4_1_21,Rs4_3dim,Rs4_1_3,Rs4_0_4);;
+Rs5_plus:=DiagonalMat(Rs5_1_21,Rs5_3dim,Rs5_1_3,Rs5_0_4);;
+Rs_plus:=[,Rs2_plus,Rs3_plus,Rs4_plus,Rs5_plus];;
+Romega_plus:=DiagonalMat(Romega_1_21,Romega_3dim,Romega_1_3,Romega_0_4);;
+
+
+# On $H_minus=[11.2]+[1.3]$ of dimension 10.
+
+Rs2_minus:=DiagonalMat(Rs2_11_2,Rs2_1_3);;
+Rs3_minus:=DiagonalMat(Rs3_11_2,Rs3_1_3);;
+Rs4_minus:=DiagonalMat(Rs4_11_2,Rs4_1_3);;
+Rs5_minus:=DiagonalMat(Rs5_11_2,Rs5_1_3);;
+Rs_minus:=[,Rs2_minus,Rs3_minus,Rs4_minus,Rs5_minus];;
+Romega_minus:=DiagonalMat(Romega_11_2,Romega_1_3);;    
+
+
+
+# If $g=m\omega^i$, then $m=g\omega^{-i}\in W_M$.
+# Since $W_s/W_M$ is abelian, $i$ is constant on each class.
+coset_WM_in_Ws:=List(repsWs, g -> First([0..2], i -> g*omega^(-i) in WM));;
+wordsWM:=List([1..Length(repsWs)], j ->
+    CoxeterWord(WM, repsWs[j]*omega^(-coset_WM_in_Ws[j])));;
+H_char_plus:=List([1..Length(repsWs)], j ->
+    Trace(Product(wordsWM[j], i -> Rs_plus[i])*Romega_plus^coset_WM_in_Ws[j]));;
+H_char_minus:=List([1..Length(repsWs)], j ->
+    Trace(Product(wordsWM[j], i -> Rs_minus[i])*Romega_minus^coset_WM_in_Ws[j]));;
+
+
+
+    
+
+# Here $A_u^s=C_2$, so $A_{us}=R_s(u)=C_3$.
+theta:=E(3);;
+
+# GAP acts on root indices on the right. Use the inverse for the left action.
+act:=function(g,x)
+    return Sum([1..6], i -> x[i]*W.roots[i^(g^-1)]);
+end;;
+
+# Each row lists cohomology multiplicities for $\eta=1,\theta,\theta^2$.
+# Apply the Weyl-group sign twist when comparing the labels with the manuscript.
+
+## Parahoric restriction with respect to J_0
+
+tblW:=CharTable(W);;
+irrW:=Irr(tblW);;
+
+# If $g=m\omega^i$ with $m\in W_M$, then $g\omega^{-i}=m$.
+coset_WM_in_Ws:=List(elementsWs, g -> First([0..2], i -> g*omega^(-i) in WM));;
+dual_eta:=List(coset_WM_in_Ws, i -> theta^(-i));;
+
+for k in [1..Length(irrW)] do
+    rep:=ComplexConjugate(irrW[k].values);
+    total_plus:=0;
+    total_plus_theta:=0;
+    total_plus_theta2:=0;
+    total_minus:=0;
+    total_minus_theta:=0;
+    total_minus_theta2:=0;
+    for j in [1..Length(elementsWs)] do
+        value_plus:=rep[conj_Ws_in_W[j]]*H_char_plus[conj_Ws_in_Ws[j]];
+        value_minus:=rep[conj_Ws_in_W[j]]*H_char_minus[conj_Ws_in_Ws[j]];
+        total_plus:=total_plus+value_plus;
+        total_plus_theta:=total_plus_theta+value_plus*dual_eta[j];
+        total_plus_theta2:=total_plus_theta2+value_plus*dual_eta[j]^2;
+        total_minus:=total_minus+value_minus;
+        total_minus_theta:=total_minus_theta+value_minus*dual_eta[j];
+        total_minus_theta2:=total_minus_theta2+value_minus*dual_eta[j]^2;
+    od;
+    Print(total_plus/Size(Ws),"   ",total_plus_theta/Size(Ws),"   ",total_plus_theta2/Size(Ws));
+    Print("   ",total_minus/Size(Ws),"   ",total_minus_theta/Size(Ws),"   ",total_minus_theta2/Size(Ws));
+    Print("   ",tblW.irredinfo[k].charname,"\n");
+od;
+
+
+
+
+
+## Parahoric restriction with respect to J_2
+
+WJ2:=ReflectionSubgroup(W,[1,3,4,5,6,36]);;
+classesWJ2:=List(ConjugacyClasses(WJ2), Elements);;
+tblWJ2:=CharTable(WJ2);;
+irrWJ2:=Irr(tblWJ2);;
+b2:=[1,2,2,3,2,1]/2;;
+
+cosets:=DoubleCosets(W,Ws,WJ2);;
+multiplicities_plus:=List([1..Length(irrWJ2)], i -> 0);;
+multiplicities_plus_theta:=List([1..Length(irrWJ2)], i -> 0);;
+multiplicities_plus_theta2:=List([1..Length(irrWJ2)], i -> 0);;
+multiplicities_minus:=List([1..Length(irrWJ2)], i -> 0);;
+multiplicities_minus_theta:=List([1..Length(irrWJ2)], i -> 0);;
+multiplicities_minus_theta2:=List([1..Length(irrWJ2)], i -> 0);;
+
+
+for c in cosets do
+    w:=Representative(c);
+    WMw:=WM^w;
+    Wsw:=Ws^w;
+    WJsw:=Intersection(Wsw,WJ2);
+    elementsWJsw:=Elements(WJsw);
+
+    conj_WJsw_in_WJ2:=List(elementsWJsw, g ->
+        First([1..Length(classesWJ2)], i -> g in classesWJ2[i]));
+    # Transport each element back to the original $W_s$ to evaluate H_char.
+    conj_WJsw_in_Ws:=List(elementsWJsw, g ->
+        First([1..Length(classesWs)], i -> (w*g*w^(-1)) in classesWs[i]));
+
+    # Evaluate $s$ on $w(b_2-v b_2)$ in simple-coroot coordinates.
+    cochars:=List(elementsWJsw, g -> act(w,b2-act(g,b2)));
+    chi:=List(cochars, x -> theta^(x[1]+x[6]));
+
+    # If $p_w(g)=\bar\omega^i$, the dual character has value $\theta^{-i}$.
+    coset_in_WMw_of_WJsw:=List(elementsWJsw, g ->
+        First([0..2], i -> g*(omega^w)^(-i) in WMw));
+    dual_eta:=List(coset_in_WMw_of_WJsw, i -> theta^(-i));
+
+    for k in [1..Length(irrWJ2)] do
+        rep:=ComplexConjugate(irrWJ2[k].values);
+        total_plus:=0;
+        total_plus_theta:=0;
+        total_plus_theta2:=0;
+        total_minus:=0;
+        total_minus_theta:=0;
+        total_minus_theta2:=0;
+        for j in [1..Length(elementsWJsw)] do
+            value_plus:=rep[conj_WJsw_in_WJ2[j]]*chi[j]*H_char_plus[conj_WJsw_in_Ws[j]];
+            value_minus:=rep[conj_WJsw_in_WJ2[j]]*chi[j]*H_char_minus[conj_WJsw_in_Ws[j]];
+            total_plus:=total_plus+value_plus;
+            total_plus_theta:=total_plus_theta+value_plus*dual_eta[j];
+            total_plus_theta2:=total_plus_theta2+value_plus*dual_eta[j]^2;
+            total_minus:=total_minus+value_minus;
+            total_minus_theta:=total_minus_theta+value_minus*dual_eta[j];
+            total_minus_theta2:=total_minus_theta2+value_minus*dual_eta[j]^2;
+        od;
+        multiplicities_plus[k]:=multiplicities_plus[k]+total_plus/Size(WJsw);
+        multiplicities_plus_theta[k]:=multiplicities_plus_theta[k]+total_plus_theta/Size(WJsw);
+        multiplicities_plus_theta2[k]:=multiplicities_plus_theta2[k]+total_plus_theta2/Size(WJsw);
+        multiplicities_minus[k]:=multiplicities_minus[k]+total_minus/Size(WJsw);
+        multiplicities_minus_theta[k]:=multiplicities_minus_theta[k]+total_minus_theta/Size(WJsw);
+        multiplicities_minus_theta2[k]:=multiplicities_minus_theta2[k]+total_minus_theta2/Size(WJsw);
+    od;
+od;
+
+for k in [1..Length(irrWJ2)] do
+    Print(multiplicities_plus[k],"   ",multiplicities_plus_theta[k],"   ",multiplicities_plus_theta2[k]);
+    Print("   ",multiplicities_minus[k],"   ",multiplicities_minus_theta[k],"   ",multiplicities_minus_theta2[k]);
+    Print("   ",tblWJ2.irredinfo[k].charname,"\n");
+od;
+
+
+
+
+## Parahoric restriction with respect to J_4
+
+WJ4:=ReflectionSubgroup(W,[1,2,3,5,6,36]);;
+classesWJ4:=List(ConjugacyClasses(WJ4), Elements);;
+tblWJ4:=CharTable(WJ4);;
+irrWJ4:=Irr(tblWJ4);;
+b4:=[2,3,4,6,4,2]/3;;
+
+cosets:=DoubleCosets(W,Ws,WJ4);;
+multiplicities_plus:=List([1..Length(irrWJ4)], i -> 0);;
+multiplicities_plus_theta:=List([1..Length(irrWJ4)], i -> 0);;
+multiplicities_plus_theta2:=List([1..Length(irrWJ4)], i -> 0);;
+multiplicities_minus:=List([1..Length(irrWJ4)], i -> 0);;
+multiplicities_minus_theta:=List([1..Length(irrWJ4)], i -> 0);;
+multiplicities_minus_theta2:=List([1..Length(irrWJ4)], i -> 0);;
+
+
+for c in cosets do
+    w:=Representative(c);
+    WMw:=WM^w;
+    Wsw:=Ws^w;
+    WJsw:=Intersection(Wsw,WJ4);
+    elementsWJsw:=Elements(WJsw);
+
+    conj_WJsw_in_WJ4:=List(elementsWJsw, g ->
+        First([1..Length(classesWJ4)], i -> g in classesWJ4[i]));
+    # Transport each element back to the original $W_s$ to evaluate H_char.
+    conj_WJsw_in_Ws:=List(elementsWJsw, g ->
+        First([1..Length(classesWs)], i -> (w*g*w^(-1)) in classesWs[i]));
+
+    # Evaluate $s$ on $w(b_4-v b_4)$ in simple-coroot coordinates.
+    cochars:=List(elementsWJsw, g -> act(w,b4-act(g,b4)));
+    chi:=List(cochars, x -> theta^(x[1]+x[6]));
+
+    # If $p_w(g)=\bar\omega^i$, the dual character has value $\theta^{-i}$.
+    coset_in_WMw_of_WJsw:=List(elementsWJsw, g ->
+        First([0..2], i -> g*(omega^w)^(-i) in WMw));
+    dual_eta:=List(coset_in_WMw_of_WJsw, i -> theta^(-i));
+
+    for k in [1..Length(irrWJ4)] do
+        rep:=ComplexConjugate(irrWJ4[k].values);
+        total_plus:=0;
+        total_plus_theta:=0;
+        total_plus_theta2:=0;
+        total_minus:=0;
+        total_minus_theta:=0;
+        total_minus_theta2:=0;
+        for j in [1..Length(elementsWJsw)] do
+            value_plus:=rep[conj_WJsw_in_WJ4[j]]*chi[j]*H_char_plus[conj_WJsw_in_Ws[j]];
+            value_minus:=rep[conj_WJsw_in_WJ4[j]]*chi[j]*H_char_minus[conj_WJsw_in_Ws[j]];
+            total_plus:=total_plus+value_plus;
+            total_plus_theta:=total_plus_theta+value_plus*dual_eta[j];
+            total_plus_theta2:=total_plus_theta2+value_plus*dual_eta[j]^2;
+            total_minus:=total_minus+value_minus;
+            total_minus_theta:=total_minus_theta+value_minus*dual_eta[j];
+            total_minus_theta2:=total_minus_theta2+value_minus*dual_eta[j]^2;
+        od;
+        multiplicities_plus[k]:=multiplicities_plus[k]+total_plus/Size(WJsw);
+        multiplicities_plus_theta[k]:=multiplicities_plus_theta[k]+total_plus_theta/Size(WJsw);
+        multiplicities_plus_theta2[k]:=multiplicities_plus_theta2[k]+total_plus_theta2/Size(WJsw);
+        multiplicities_minus[k]:=multiplicities_minus[k]+total_minus/Size(WJsw);
+        multiplicities_minus_theta[k]:=multiplicities_minus_theta[k]+total_minus_theta/Size(WJsw);
+        multiplicities_minus_theta2[k]:=multiplicities_minus_theta2[k]+total_minus_theta2/Size(WJsw);
+    od;
+od;
+
+for k in [1..Length(irrWJ4)] do
+    Print(multiplicities_plus[k],"   ",multiplicities_plus_theta[k],"   ",multiplicities_plus_theta2[k]);
+    Print("   ",multiplicities_minus[k],"   ",multiplicities_minus_theta[k],"   ",multiplicities_minus_theta2[k]);
+    Print("   ",tblWJ4.irredinfo[k].charname,"\n");
+od;
+
+

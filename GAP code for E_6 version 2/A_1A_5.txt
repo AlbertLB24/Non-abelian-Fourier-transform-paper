@@ -10,14 +10,16 @@ Ws:=WM;
 classesW:=ConjugacyClasses(W);;
 classesWM:=ConjugacyClasses(WM);;
 
-conj_WM_in_W:=List(Elements(WM),w->First([1..25],i->w in classesW[i]));
-conj_WM_in_WM:=List(Elements(WM),w->First([1..22],i->w in classesWM[i]));
+conj_WM_in_W:=List(Elements(WM),g->First([1..25],i->g in classesW[i]));;
+conj_WM_in_WM:=List(Elements(WM),g->First([1..22],i->g in classesWM[i]));;
 
 # Check the springer correspondence to get the WM-module structure of H(B^u_s)
 # u is regular in M
 
 H_plus_char:=irrM[22].values;
 # H_plus_minus is zero since this does not give an Iwahori-spherical representation.
+
+## Parahoric restriction with respect to J_0
 
 for k in [1..25] do
 rep:=Irr(CharTable(W))[k].values;
@@ -29,5 +31,82 @@ Print(total_plus/Size(Ws), "  ", CharTable(W).irredinfo[k].charname, "\n");
 od;
 
 
+## Parahoric restriction with respect to J_2
+
+WJ2:=ReflectionSubgroup(W,[1,3,4,5,6,36]);;
+classesWJ2:=ConjugacyClasses(WJ2);;
+elementsWJ2:=Elements(WJ2);;
+conj_WJ2_in_W:=List(elementsWJ2,g->First([1..25],i->g in classesW[i]));;
+conj_WJ2_in_WJ2:=List(elementsWJ2,g->First([1..Length(classesWJ2)],i->g in classesWJ2[i]));;
 
 
+cosets:=DoubleCosets(W,Ws,WJ2);;
+
+multiplicities:=List([1..Length(classesWJ2)],i->0);
+for c in cosets do
+    w:=Representative(c);
+    Wsw:=Ws^w;
+    classesWsw:=ConjugacyClasses(Wsw);
+    classesWsw:=ConjugacyClasses(Wsw);
+    WJsw:=Intersection(Wsw,WJ2);
+
+    conj_WJsw_in_WJ2:=List(Elements(WJsw),g->First([1..Length(classesWJ2)],i->g in classesWJ2[i]));
+    conj_WJsw_in_Wsw:=List(Elements(WJsw),g->First([1..Length(classesWsw)],i->g in classesWsw[i]));
+    
+    gens:=Filtered([1..36], i -> Reflections(W)[i] in WJsw);
+    WJsw0:=ReflectionSubgroup(W,gens);
+    n:=Index(WJsw,WJsw0); ## Fact: there are 3 double cosets, and n=1,2,1 for the three double cosets.
+    t:=First(Elements(WJsw), w -> ForAll([1..n-1], i -> not (w^i in WJsw0))); ## t is a generator of WJsw/WJsw0.
+    
+    ## ASSUME: When n=2, chi is the inflation of the sign character of WJsw/WJsw0.
+    chi:=List(Elements(WJsw), g -> E(n)^First([0..n-1], i -> g*t^(-i) in WJsw0));
+    Print(chi,"\n");
+
+    for k in [1..22] do
+        rep:=Irr(CharTable(WJ2))[k].values;
+        total:=0;
+        for j in [1..Length(Elements(WJsw))] do
+            total:=total + rep[conj_WJsw_in_WJ2[j]]*H_plus_char[conj_WJsw_in_Wsw[j]]*chi[j];
+        od;
+        multiplicities[k]:=multiplicities[k]+total/Size(WJsw);
+    od;
+od;
+
+
+## Parahoric restriction with respect to J_4
+
+WJ4:=ReflectionSubgroup(W,[1,2,3,5,6,36]);;
+classesWJ4:=ConjugacyClasses(WJ4);;
+elementsWJ4:=Elements(WJ4);;
+conj_WJ4_in_W:=List(elementsWJ4,g->First([1..25],i->g in classesW[i]));;
+conj_WJ4_in_WJ4:=List(elementsWJ4,g->First([1..Length(classesWJ4)],i->g in classesWJ4[i]));;
+
+
+cosets:=DoubleCosets(W,Ws,WJ4);;
+
+multiplicities:=List([1..Length(classesWJ4)],i->0);
+for c in cosets do
+    w:=Representative(c);
+    Wsw:=Ws^w;
+    classesWsw:=ConjugacyClasses(Wsw);
+    WJsw:=Intersection(Wsw,WJ4);
+    
+    conj_WJsw_in_WJ4:=List(Elements(WJsw),g->First([1..Length(classesWJ4)],i->g in classesWJ4[i]));
+    conj_WJsw_in_Wsw:=List(Elements(WJsw),g->First([1..Length(classesWsw)],i->g in classesWsw[i]));
+    
+    gens:=Filtered([1..36], i -> Reflections(W)[i] in WJsw);
+    WJsw0:=ReflectionSubgroup(W,gens);
+    n:=Index(WJsw,WJsw0);
+
+    ## In this case, in fact, WJsw/WJsw0 is trivial and n=1, so the character chi is always trivial.
+
+    for k in [1..27] do
+        rep:=Irr(CharTable(WJ4))[k].values;
+        total:=0;
+        for j in [1..Length(Elements(WJsw))] do
+            total:=total + rep[conj_WJsw_in_WJ4[j]]*H_plus_char[conj_WJsw_in_Wsw[j]];
+        od;
+        multiplicities[k]:=multiplicities[k]+total/Size(WJsw);
+    od;
+    Print(WJsw = WJsw0,"\n");
+od;

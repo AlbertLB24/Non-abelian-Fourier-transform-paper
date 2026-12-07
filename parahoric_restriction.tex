@@ -135,13 +135,30 @@ With this in mind, since $R_s(u)$ acts on $W_{M,\aff}$ by conjugation, we can co
     As $A_x\times W_{\aff}$-modules, we have
     $$H^*(\mathcal{B}^x)\cong\Ind_{A_x\ltimes W_{M,\aff}}^{A_x\times W_{\aff}} H^*(\mathcal{B}_s^u).$$
 \end{proposition}
-Let us now go back to representations of $p$-adic groups. Let $V_{(x,\phi)}$ be an Iwahori-spherical unipotent representation of $G$. Then $V_{(x,\phi)}^\mathcal{I}$ is a simple $\mathcal{H}(G,\mathcal{I},\mathbf{1})$-module, while $V_{(x,\phi),q=1}^\mathbf{1}$ is a simple $W_{\aff}$-module. We then have the following central result, due to Lusztig for adjoint groups \cite{Lusztig1995b} and extended by Aubert--Baum--Plymen--Solleveld \cite{AubertBaumPlymenSolleveld2015} for arbitrary isogenies.
+Let us now go back to representations of $p$-adic groups. Let $V_{(x,\phi)}$ be an Iwahori-spherical unipotent representation of $G$. Then $V_{(x,\phi)}^\mathcal{I}$ is a simple $\mathcal{H}(G,\mathcal{I},\mathbf{1})$-module, while $V_{(x,\phi),q=1}^\mathcal{I}$ is a semisimple $W_{\aff}$-module. We then have the following central result, due to Lusztig for adjoint groups \cite{Lusztig1995b}, but which can be extended to arbitrary isogenies due to the work of Reeder \cite{Reeder2002} and Aubert--Baum--Plymen--Solleveld \cite{AubertBaumPlymenSolleveld2015}.
 
 \begin{theorem}\label{thm:Kato_module}
     Let $V_{x,\phi}$ be a tempered Iwahori-spherical irreducible representation of $G$, which we assume is of simply connected type. After letting $q\rightarrow 1$ and then taking semisimplification, the simple $\mathcal{H}(G,I,\mathbf{1})$-module $V^\mathcal{I}_{(x,\phi)}$ becomes 
     $$V^\mathcal{I}_{(x,\phi),q=1}\cong\varepsilon\otimes H^*(\mathcal{B}^x)^\phi\quad\text{ as $W_{\aff}$-modules,}$$
-    where $H^*(\mathcal{B}^x)^\phi=\Hom_{A_x}(\phi,H^*(\mathcal{B}^x))$ and $\varepsilon$ is the sign representation of $W_{\aff}$.
+    where $H^*(\mathcal{B}^x)^\phi=\Hom_{A_x}(\phi,H^*(\mathcal{B}^x))$ and $\varepsilon$ is the sign representation of $W$ inflated to $W_{\aff}$.
 \end{theorem}
+
+\begin{proof}[Proof sketch]
+    Let us give a brief proof sketch of the above result that can be reconstructed from the literature. Write $x=su$, choose a homomorphism $\varphi_u:\SL_2(\CC)\to M^\vee$ with $\varphi_u\left(\begin{psmallmatrix}
+        1 & 1 \\
+        0 & 1
+    \end{psmallmatrix}\right)=u$, and set $\tau(v)=s\varphi_u(\mathrm{diag}(v,v^{-1}))$ for $v\in\RR^{>0}$. When $G^\vee$ is simply connected, Kazhdan and Lusztig \cite{KazhdanLusztig1987}*{Theorem 8.2} show  
+    \begin{equation*}
+        V^I_{(x,\phi)}\cong\Hom_{A_x}(\phi,K(\mathcal{B}^{\tau(\sqrt{q}),u}))=:K(\mathcal{B}^{\tau(\sqrt{q}),u})^\phi\quad\text{ as $\mathcal{H}(G,I,\mathbf{1})$-modules,}
+    \end{equation*}
+    while \cite{AubertBaumPlymenSolleveld2015}*{\S9} uses Clifford theoretic results in \cite{Reeder2002}*{\S3.5} to extend this result to arbitrary isogeny types. The $\mathcal{H}(G,I,\mathbf{1})$-module $K(\mathcal{B}^{\tau(\sqrt{q}),u})$ is the specialization at $v=\sqrt{q}$ of the generic module $\mathcal{K}_{u,s}$ over the generic Hecke algebra $\mathcal{H}(G,I,\mathbf{1})_v$, which is free over $\CC[v^{\pm1}]$ (\cite{BezrukavnikovKarpovKrylov2024}*{\S~5.2.2 and the proof of Lemma~5.3.1}). In \cite{Lusztig1989CellsIV}*{Theorem 6.4} Lusztig considers the specialization of this module at $v=1$, and states that, after semisimplification, the resulting $W_{\aff}$-module satisfies
+    \begin{equation}\label{eqn:comparison}
+        K(\mathcal{B}^{\tau(\sqrt{q}),u})_{q=1}=K(\mathcal{B}^{s,u})\cong\varepsilon\otimes H^*(\mathcal{B}^x),
+    \end{equation}
+    where the $W_{\aff}$-action on $H^*(\mathcal{B}^x)$ is given by the Springer correspondence. Lusztig proves the $W$-actions are compatible in \cite{Lusztig1995b} by a direct comparison between $W$-action on the singular cohomology and the $K$-theory of the Springer fibre $\mathcal{B}^{s,u}$, while Reeder \cite{Reeder2000}*{\S8} describes the $X$-action on $K(\mathcal{B}^{s,u})$ which, after semisimplification, agrees with Kato's $X$-action on $H^*(\mathcal{B}^x)$ \cite{Kato1983}*{\S3}. 
+    
+    Finally, the comparison \eqref{eqn:comparison} is compatible with the $A_x$-action, because both component-group actions are induced from conjugation on the Springer fibre $\mathcal{B}^{s,u}$ (\cite{Reeder2002}*{Lemma 2.4.1, Proposition 2.6.1}), and the map from $K$-theory to homology commutes with pushforward \cite{MirkovicRiche2015}*{Theorem 1.7.3}. We may therefore take $\Hom_{A_x}(\phi,--)$ on \eqref{eqn:comparison} to obtain the desired result.
+\end{proof}
 
 \iffalse
 \textcolor{red}{This is a proof of the first step: associate fixed points with the K-theory of some variety.}
